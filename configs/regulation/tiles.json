@@ -1,0 +1,24 @@
+{
+    "doc": "#01 地图「右上红门前整列近战专属(Col8: path0/path1/path2) + 右侧安全位(Col7→Col4)」站位（1280×720 拖拽视角）：path0~path2 限定仅真近战干员站位，严禁远程干员占位；安全位与扩展位严格从右往左排布（Cols 7→4），彻底移除打不到 BOSS 的左 3 列。",
+    "safe": [
+        { "pos": [802, 297], "dir": "right" },
+        { "pos": [810, 365], "dir": "right" },
+        { "pos": [721, 297], "dir": "right", "high_ground": true },
+        { "pos": [718, 233], "dir": "right" },
+        { "pos": [641, 233], "dir": "right" },
+        { "pos": [564, 233], "dir": "right" }
+    ],
+    "path": [
+        { "pos": [872, 233], "dir": "right" },
+        { "pos": [883, 297], "dir": "right" },
+        { "pos": [894, 365], "dir": "right" }
+    ],
+    "rear": [
+        { "pos": [795, 233], "dir": "right" }
+    ],
+    "extra_safe": [
+        { "pos": [559, 297], "dir": "right" },
+        { "pos": [557, 365], "dir": "right" },
+        { "pos": [555, 439], "dir": "right" }
+    ]
+}

@@ -1,0 +1,4197 @@
+diff --git a/resource/stronghold_protocol/regulation/economy.json b/resource/stronghold_protocol/regulation/economy.json
+new file mode 100644
+index 0000000..d731464
+--- /dev/null
++++ b/resource/stronghold_protocol/regulation/economy.json
+@@ -0,0 +1,19 @@
++{
++    "doc": "卫戍协议经济与升本决策配置（支持 economy_custom.json 覆写）。两个模式均以「保底 2 人后优先升 6 本」为核心主轴；独立模拟规程 1 在未凑齐精准/灵巧/奥术任一羁绊前允许止损刷新找羁绊，凑齐后停刷速冲 6 本，且支持差 1~2 费时卖低阶不破羁绊干员升本。",
++    "quick": {
++        "min_board_by_round": [2, 2, 2, 2, 2, 2],
++        "max_early_refresh": 0,
++        "max_lv5_refresh": 0,
++        "lv5_to_lv6_min_board": 2,
++        "sell_displaced_for_upgrade": false,
++        "min_gold_to_refresh": 4
++    },
++    "independent_lv1": {
++        "min_board_by_round": [2, 2, 2, 2, 2, 2],
++        "max_early_refresh": 3,
++        "max_lv5_refresh": 2,
++        "lv5_to_lv6_min_board": 2,
++        "sell_displaced_for_upgrade": true,
++        "min_gold_to_refresh": 4
++    }
++}
+diff --git a/resource/stronghold_protocol/regulation/operators.json b/resource/stronghold_protocol/regulation/operators.json
+new file mode 100644
+index 0000000..09fff7b
+--- /dev/null
++++ b/resource/stronghold_protocol/regulation/operators.json
+@@ -0,0 +1,149 @@
++{
++    "doc": "卫戍协议·规程全干员静态数据（来源：PRTS 卫戍协议·规程/PRTS盟约记录/干员数据库）。用于直接查表获取干员卫戍阶级(1-6)与盟约(含灵巧/精准/奥术/迅捷)，图标识别仅作自选干员兜底。",
++    "operators": {
++        "折桠": { "tier": 1, "covenants": ["乌萨斯", "不屈"] },
++        "艾丝黛尔": { "tier": 1, "covenants": ["萨尔贡", "独行"] },
++        "幽灵鲨": { "tier": 1, "covenants": ["阿戈尔", "不屈"] },
++        "野鬃": { "tier": 1, "covenants": ["卡西米尔", "助力"] },
++        "慕斯": { "tier": 1, "covenants": ["维多利亚"] },
++        "角峰": { "tier": 1, "covenants": ["谢拉格", "坚守"] },
++        "灰喉": { "tier": 1, "covenants": ["精准"] },
++        "深靛": { "tier": 1, "covenants": ["伊比利亚"] },
++        "卡达": { "tier": 1, "covenants": ["奥术", "灵巧"] },
++        "摆渡人": { "tier": 1, "covenants": ["坚守", "不屈"] },
++        "夏栎": { "tier": 1, "covenants": ["助力"] },
++        "杰克": { "tier": 1, "covenants": ["突袭"] },
++        "霜叶": { "tier": 1, "covenants": ["灵巧"] },
++        "拜松": { "tier": 1, "covenants": ["炎", "坚守"] },
++        "褐果": { "tier": 1, "covenants": ["聚合"] },
++        "烈夏": { "tier": 1, "covenants": ["乌萨斯"] },
++        "陨星": { "tier": 1, "covenants": ["迅捷", "灵巧"] },
++        "拉普兰德": { "tier": 1, "covenants": ["叙拉古", "独行"] },
++        "地灵": { "tier": 1, "covenants": ["莱塔尼亚", "独行"] },
++        "镜匠": { "tier": 1, "covenants": ["协防干员"] },
++        "折光": { "tier": 2, "covenants": ["莱塔尼亚", "精准"] },
++        "蓝毒": { "tier": 2, "covenants": ["伊比利亚"] },
++        "泡泡": { "tier": 2, "covenants": ["萨尔贡", "坚守"] },
++        "莎草": { "tier": 2, "covenants": ["萨尔贡", "聚合"] },
++        "雪猎": { "tier": 2, "covenants": ["谢拉格", "精准"] },
++        "砾": { "tier": 2, "covenants": ["卡西米尔", "不屈"] },
++        "复奏": { "tier": 2, "covenants": ["莱塔尼亚", "叙拉古", "奇迹"] },
++        "奥斯塔": { "tier": 2, "covenants": ["叙拉古"] },
++        "Miss.Christine": { "tier": 2, "covenants": ["维多利亚", "奥术"] },
++        "哈洛德": { "tier": 2, "covenants": ["维多利亚", "谢拉格"] },
++        "云迹": { "tier": 2, "covenants": ["灵巧", "奇迹"] },
++        "蛇屠箱": { "tier": 2, "covenants": ["坚守"] },
++        "波登可": { "tier": 2, "covenants": ["聚合", "迅捷"] },
++        "承曦格雷伊": { "tier": 2, "covenants": ["精准", "灵巧"] },
++        "锡人": { "tier": 2, "covenants": ["投资人"] },
++        "宴": { "tier": 2, "covenants": ["不屈"] },
++        "渡桥": { "tier": 2, "covenants": ["远见"] },
++        "星极": { "tier": 2, "covenants": ["奇迹"] },
++        "瑰盐": { "tier": 2, "covenants": ["伊比利亚", "聚合"] },
++        "真理": { "tier": 2, "covenants": ["乌萨斯", "奥术"] },
++        "铸铁": { "tier": 2, "covenants": ["突袭"] },
++        "星源": { "tier": 2, "covenants": ["助力", "奇迹"] },
++        "安哲拉": { "tier": 2, "covenants": ["阿戈尔", "助力"] },
++        "截云": { "tier": 2, "covenants": ["炎", "精准"] },
++        "车尔尼": { "tier": 3, "covenants": ["莱塔尼亚", "坚守"] },
++        "卡涅利安": { "tier": 3, "covenants": ["莱塔尼亚", "萨尔贡", "迅捷"] },
++        "乌啾": { "tier": 3, "covenants": ["乌萨斯", "聚合"] },
++        "海沫": { "tier": 3, "covenants": ["伊比利亚", "灵巧"] },
++        "旅骨": { "tier": 3, "covenants": ["伊比利亚", "精准"] },
++        "风絮": { "tier": 3, "covenants": ["炎", "聚合"] },
++        "极光": { "tier": 3, "covenants": ["谢拉格"] },
++        "耶拉": { "tier": 3, "covenants": ["谢拉格", "奇迹"] },
++        "初雪": { "tier": 3, "covenants": ["谢拉格", "协防干员", "迅捷"] },
++        "深巡": { "tier": 3, "covenants": ["阿戈尔", "坚守"] },
++        "斯卡蒂": { "tier": 3, "covenants": ["阿戈尔", "突袭"] },
++        "瑕光": { "tier": 3, "covenants": ["卡西米尔", "突袭"] },
++        "忍冬": { "tier": 3, "covenants": ["叙拉古", "迅捷"] },
++        "伺夜": { "tier": 3, "covenants": ["叙拉古", "精准"] },
++        "水灯心": { "tier": 3, "covenants": ["维多利亚", "独行", "灵巧"] },
++        "空弦": { "tier": 3, "covenants": ["精准", "远见"] },
++        "吉星": { "tier": 3, "covenants": ["奇迹"] },
++        "伊桑": { "tier": 3, "covenants": ["奥术", "突袭"] },
++        "罗比菈塔": { "tier": 3, "covenants": ["坚守", "助力"] },
++        "历阵锐枪芬": { "tier": 3, "covenants": ["卡西米尔", "远见"] },
++        "凯瑟琳": { "tier": 3, "covenants": ["维多利亚", "远见"] },
++        "盟约·辅助干员": { "tier": 3, "covenants": ["调和"] },
++        "风丸": { "tier": 3, "covenants": ["不屈"] },
++        "至简": { "tier": 3, "covenants": ["萨尔贡"] },
++        "奥尔佳": { "tier": 3, "covenants": ["乌萨斯", "灵巧"] },
++        "青枳": { "tier": 3, "covenants": ["坚守", "迅捷"] },
++        "诗怀雅": { "tier": 3, "covenants": ["炎"] },
++        "黑键": { "tier": 4, "covenants": ["莱塔尼亚"] },
++        "艾雅法拉": { "tier": 4, "covenants": ["莱塔尼亚", "奥术"] },
++        "赫拉格": { "tier": 4, "covenants": ["乌萨斯", "突袭"] },
++        "维伊": { "tier": 4, "covenants": ["乌萨斯"] },
++        "温蒂": { "tier": 4, "covenants": ["伊比利亚", "坚守"] },
++        "流明": { "tier": 4, "covenants": ["伊比利亚", "聚合"] },
++        "余": { "tier": 4, "covenants": ["炎"] },
++        "森蚺": { "tier": 4, "covenants": ["萨尔贡", "不屈"] },
++        "灵知": { "tier": 4, "covenants": ["谢拉格"] },
++        "归溟幽灵鲨": { "tier": 4, "covenants": ["阿戈尔"] },
++        "水月": { "tier": 4, "covenants": ["阿戈尔", "灵巧"] },
++        "远牙": { "tier": 4, "covenants": ["卡西米尔", "精准"] },
++        "玛恩纳": { "tier": 4, "covenants": ["卡西米尔"] },
++        "涤火杰西卡": { "tier": 4, "covenants": ["维多利亚", "坚守"] },
++        "白铁": { "tier": 4, "covenants": ["维多利亚", "助力"] },
++        "斥罪": { "tier": 4, "covenants": ["叙拉古", "不屈"] },
++        "W": { "tier": 4, "covenants": ["迅捷"] },
++        "霍尔海雅": { "tier": 4, "covenants": ["奥术", "精准"] },
++        "山": { "tier": 4, "covenants": ["投资人"] },
++        "淬羽赫默": { "tier": 4, "covenants": ["助力"] },
++        "赫德雷": { "tier": 4, "covenants": ["突袭"] },
++        "夜莺": { "tier": 4, "covenants": ["聚合", "协防干员"] },
++        "仇白": { "tier": 4, "covenants": ["炎", "灵巧"] },
++        "异客": { "tier": 4, "covenants": ["萨尔贡", "奥术"] },
++        "安洁莉娜": { "tier": 4, "covenants": ["叙拉古", "奇迹"] },
++        "华法琳": { "tier": 4, "covenants": ["灵巧", "聚合"] },
++        "寒檀": { "tier": 4, "covenants": ["远见"] },
++        "纯烬艾雅法拉": { "tier": 5, "covenants": ["聚合", "莱塔尼亚", "远见"] },
++        "怒潮凛冬": { "tier": 5, "covenants": ["乌萨斯", "奇迹"] },
++        "艾丽妮": { "tier": 5, "covenants": ["伊比利亚", "独行"] },
++        "棘刺": { "tier": 5, "covenants": ["伊比利亚", "奥术"] },
++        "黍": { "tier": 5, "covenants": ["炎", "远见"] },
++        "佩佩": { "tier": 5, "covenants": ["萨尔贡", "灵巧"] },
++        "圣聆初雪": { "tier": 5, "covenants": ["谢拉格", "奥术"] },
++        "凛御银灰": { "tier": 5, "covenants": ["谢拉格", "灵巧", "投资人"] },
++        "歌蕾蒂娅": { "tier": 5, "covenants": ["阿戈尔"] },
++        "乌尔比安": { "tier": 5, "covenants": ["阿戈尔"] },
++        "薇薇安娜": { "tier": 5, "covenants": ["莱塔尼亚", "卡西米尔", "奥术"] },
++        "铃兰": { "tier": 5, "covenants": ["叙拉古", "聚合"] },
++        "贝洛内": { "tier": 5, "covenants": ["叙拉古", "突袭"] },
++        "维娜·维多利亚": { "tier": 5, "covenants": ["维多利亚", "奇迹"] },
++        "迷迭香": { "tier": 5, "covenants": ["精准", "助力"] },
++        "隐德来希": { "tier": 5, "covenants": ["灵巧", "不屈"] },
++        "塞雷娅": { "tier": 5, "covenants": ["坚守", "协防干员"] },
++        "溯光星源": { "tier": 5, "covenants": ["奥术", "迅捷"] },
++        "老鲤": { "tier": 5, "covenants": ["投资人", "炎"] },
++        "Mon3tr": { "tier": 5, "covenants": ["协防干员"] },
++        "可露希尔": { "tier": 5, "covenants": ["投资人"] },
++        "“暴躁铁皮”": { "tier": 5, "covenants": ["协防干员"] },
++        "鸿雪": { "tier": 5, "covenants": ["萨尔贡", "精准"] },
++        "焰尾": { "tier": 5, "covenants": ["卡西米尔", "迅捷"] },
++        "冻河": { "tier": 5, "covenants": ["乌萨斯", "迅捷"] },
++        "阿米娅": { "tier": 5, "covenants": ["奇迹"] },
++        "引星棘刺": { "tier": 6, "covenants": ["伊比利亚", "迅捷"] },
++        "烛煌": { "tier": 6, "covenants": ["炎", "维多利亚", "迅捷"] },
++        "浊心斯卡蒂": { "tier": 6, "covenants": ["阿戈尔", "聚合"] },
++        "克莱门莎": { "tier": 6, "covenants": ["阿戈尔"] },
++        "耀骑士临光": { "tier": 6, "covenants": ["卡西米尔", "突袭"] },
++        "荒芜拉普兰德": { "tier": 6, "covenants": ["叙拉古", "奥术"] },
++        "酒神": { "tier": 6, "covenants": ["维多利亚"] },
++        "逻各斯": { "tier": 6, "covenants": ["奥术", "远见"] },
++        "真言": { "tier": 6, "covenants": ["萨尔贡"] },
++        "妮芙": { "tier": 6, "covenants": ["迅捷", "远见"] },
++        "遥": { "tier": 6, "covenants": ["聚合", "奇迹"] },
++        "魔王": { "tier": 6, "covenants": ["调和"] },
++        "史尔特尔": { "tier": 6, "covenants": ["突袭", "不屈"] },
++        "锏": { "tier": 6, "covenants": ["卡西米尔", "谢拉格", "莱塔尼亚"] },
++        "机械师": { "tier": 6, "covenants": ["协防干员", "坚守"] },
++        "塔露拉": { "tier": 6, "covenants": ["乌萨斯", "奥术", "协防干员"] },
++        "夕": { "tier": 6, "covenants": ["炎", "奥术"] },
++        "蕾缪安": { "tier": 6, "covenants": ["精准", "迅捷"] },
++        "缪尔赛思": { "tier": 6, "covenants": ["协防干员"] },
++        "帕拉斯": { "tier": 6, "covenants": ["灵巧", "助力"] }
++    }
++}
+diff --git a/resource/stronghold_protocol/regulation/purchase.json b/resource/stronghold_protocol/regulation/purchase.json
+index 9e3968f..dc5cee0 100644
+--- a/resource/stronghold_protocol/regulation/purchase.json
++++ b/resource/stronghold_protocol/regulation/purchase.json
+@@ -1,6 +1,19 @@
+ {
+-    "doc": "卫戍协议·规程。priority 按购买优先级从高到低排列，squad 表示编队时优先选入。自选编队跳过 squad_blacklist 中的干员。substitutes 中的替补同档。forms 指定本赛季采用的同名干员形态。干员 ID 取自 battle_data.json。",
+-    "squad_blacklist": ["char_2027_wang"],
++    "doc": "卫戍协议·规程。priority 按购买优先级从高到低排列（塔露拉→赤刃明霄陈→维什戴尔→斩业星熊→逻各斯→蕾缪安→圣聆初雪），不分 5/6 阶均稳居最高档；squad 表示编队时优先选入。tier5_core 为 5 阶主力白名单（仅买主力 5 阶与 6 阶，避免杂鱼占格）。自选编队跳过 squad_blacklist，商店购卡跳过 buy_blacklist。substitutes 中的替补同档。forms 指定本赛季采用的同名干员形态。干员 ID 取自 battle_data.json。",
++    "squad_blacklist": ["char_2027_wang", "char_4179_monstr", "char_4134_cetsyr"],
++    "buy_blacklist": ["char_4179_monstr", "char_4134_cetsyr", "char_492_quercu"],
++    "tier5_core": [
++        "char_1050_chen3",
++        "char_1035_wisdel",
++        "char_4244_tocka",
++        "char_4055_bgsnow",
++        "char_4228_closur",
++        "char_4010_etlchi",
++        "char_391_rosmon",
++        "char_1045_svash2",
++        "char_1046_sbell2",
++        "char_4058_pepe"
++    ],
+     "priority": [
+         { "id": "char_4247_oxi" },
+         { "id": "char_1050_chen3", "squad": true },
+@@ -8,7 +21,7 @@
+         { "id": "char_1044_hsgma2", "squad": true },
+         { "id": "char_4133_logos" },
+         { "id": "char_4193_lemuen" },
+-        { "id": "char_1046_sbell2" }
++        { "id": "char_1046_sbell2", "squad": true }
+     ],
+     "substitutes": [
+         "char_609_acguad",
+@@ -20,5 +33,5 @@
+         "char_615_acspec",
+         "char_613_acmedc"
+     ],
+-    "forms": ["char_1037_amiya3"]
++    "forms": ["char_1037_amiya3", "char_4228_closur", "char_4058_pepe"]
+ }
+diff --git a/resource/stronghold_protocol/regulation/tiles.json b/resource/stronghold_protocol/regulation/tiles.json
+index 546e846..dc78471 100644
+--- a/resource/stronghold_protocol/regulation/tiles.json
++++ b/resource/stronghold_protocol/regulation/tiles.json
+@@ -1,15 +1,24 @@
+ {
+-    "doc": "极速模拟部署格位（1280×720 拖拽视角）。path 按近战堵口顺序排列，safe 是敌人不经过的格子。rear 的首格 C7R1 在 C8R1 身后，仍会接敌，开局和后续都可使用。",
++    "doc": "#01 地图「右上红门前整列近战专属(Col8: path0/path1/path2) + 右侧安全位(Col7→Col4)」站位（1280×720 拖拽视角）：path0~path2 限定仅真近战干员站位，严禁远程干员占位；安全位与扩展位严格从右往左排布（Cols 7→4），彻底移除打不到 BOSS 的左 3 列。",
+     "safe": [
+-        [802, 297],
+-        [810, 365],
+-        [894, 365],
+-        [907, 439]
++        { "pos": [802, 297], "dir": "right" },
++        { "pos": [810, 365], "dir": "right" },
++        { "pos": [721, 297], "dir": "right", "high_ground": true },
++        { "pos": [718, 233], "dir": "right" },
++        { "pos": [641, 233], "dir": "right" },
++        { "pos": [564, 233], "dir": "right" }
+     ],
+     "path": [
+-        [872, 233],
+-        [883, 297],
+-        [995, 439]
++        { "pos": [872, 233], "dir": "right" },
++        { "pos": [883, 297], "dir": "right" },
++        { "pos": [894, 365], "dir": "right" }
+     ],
+-    "rear": [[795, 233]]
++    "rear": [
++        { "pos": [795, 233], "dir": "right" }
++    ],
++    "extra_safe": [
++        { "pos": [559, 297], "dir": "right" },
++        { "pos": [557, 365], "dir": "right" },
++        { "pos": [555, 439], "dir": "right" }
++    ]
+ }
+diff --git a/resource/tasks/StrongholdProtocol/StrongholdProtocol.json b/resource/tasks/StrongholdProtocol/StrongholdProtocol.json
+index 99a2809..d2c8a22 100644
+--- a/resource/tasks/StrongholdProtocol/StrongholdProtocol.json
++++ b/resource/tasks/StrongholdProtocol/StrongholdProtocol.json
+@@ -17,6 +17,49 @@
+         "roi": [707, 549, 166, 171],
+         "next": ["StrongholdProtocol@Nav@StartSimulation", "#self"]
+     },
++    "StrongholdProtocol@Nav@EnterIndependent": {
++        "doc": "活动主界面的 ｢独立模拟｣ 入口",
++        "algorithm": "OcrDetect",
++        "text": ["独立模拟"],
++        "action": "ClickSelf",
++        "roi": [970, 600, 295, 115],
++        "postDelay": 1000
++    },
++    "StrongholdProtocol@Independent@Title": {
++        "doc": "独立模拟难度选择页右上角标题",
++        "algorithm": "OcrDetect",
++        "text": ["请选择模拟难度", "模拟难度"],
++        "roi": [960, 8, 270, 65]
++    },
++    "StrongholdProtocol@Independent@LevelOcr": {
++        "doc": "独立模拟难度选择页左下角当前选中的难度名称（如 ｢规程等级1｣）",
++        "algorithm": "OcrDetect",
++        "text": [],
++        "ocrReplace": [
++            ["\\s+", ""],
++            ["規", "规"],
++            ["級", "级"],
++            ["[lI|]", "1"]
++        ],
++        "roi": [0, 660, 180, 58]
++    },
++    "StrongholdProtocol@Independent@LevelScroll": {
++        "doc": "独立模拟难度列表向上滑动（手指上划将底部 ｢规程等级1｣ 滚出）",
++        "algorithm": "JustReturn",
++        "action": "Swipe",
++        "specificRect": [1050, 560, 1, 1],
++        "rectMove": [1050, 120, 1, 1],
++        "specialParams": [200],
++        "postDelay": 600
++    },
++    "StrongholdProtocol@Independent@StartBtn": {
++        "doc": "独立模拟难度选择页右下角 ｢开始模拟｣ 按钮",
++        "algorithm": "OcrDetect",
++        "text": ["开始模拟"],
++        "action": "ClickSelf",
++        "roi": [1000, 610, 275, 100],
++        "postDelay": 1000
++    },
+     "StrongholdProtocol@Nav@StartSimulation": {
+         "template": "StrongholdProtocol@StartSimulation2.png",
+         "action": "ClickSelf",
+@@ -84,16 +127,82 @@
+     "StrongholdProtocol@BountyConfirmBtn": {
+         "algorithm": "OcrDetect",
+         "text": ["确认选择"],
+-        "fullMatch": true,
+-        "roi": [505, 440, 270, 100],
++        "roi": [220, 420, 860, 180],
+         "action": "ClickSelf",
+         "postDelay": 800
+     },
++    "StrongholdProtocol@TacticalTitle": {
++        "doc": "独立模拟回合中的 ｢战术决策 / 道具补给 / 更换指令｣ 等二选一或三选一弹窗（兼容所有含 ｢选定后将无法更改｣ 副标题的选择界面）",
++        "algorithm": "OcrDetect",
++        "text": ["战术决策", "道具补给", "装备补给", "更换指令", "选定后将无法更改"],
++        "ocrReplace": [
++            ["戰", "战"],
++            ["術", "术"],
++            ["決", "决"],
++            ["補", "补"],
++            ["給", "给"],
++            ["選", "选"],
++            ["無", "无"]
++        ],
++        "roi": [125, 12, 480, 82],
++        "next": ["StrongholdProtocol@BountyConfirmBtn", "StrongholdProtocol@TacticalMiddleClick"]
++    },
++    "StrongholdProtocol@TacticalMiddleClick": {
++        "doc": "点击战术决策三选一的中间卡片后等待确认选择按钮",
++        "algorithm": "JustReturn",
++        "action": "ClickRect",
++        "specificRect": [600, 320, 120, 80],
++        "postDelay": 500,
++        "next": ["StrongholdProtocol@BountyConfirmBtn"]
++    },
+     "StrongholdProtocol@ConfirmInfo": {
+         "algorithm": "OcrDetect",
+         "roi": [400, 8, 405, 65],
+         "text": ["确认本局信息"]
+     },
++    "StrongholdProtocol@ConfirmCovenantsLeft": {
++        "doc": "1/3 确认本局信息页左侧 4 个核心盟约名称",
++        "algorithm": "OcrDetect",
++        "text": [],
++        "ocrReplace": [["\\s+", ""]],
++        "roi": [80, 210, 340, 270]
++    },
++    "StrongholdProtocol@ConfirmCovenantsRight": {
++        "doc": "1/3 确认本局信息页右侧 4 个核心盟约名称",
++        "algorithm": "OcrDetect",
++        "text": [],
++        "ocrReplace": [["\\s+", ""]],
++        "roi": [490, 210, 340, 270]
++    },
++    "StrongholdProtocol@ConfirmSelectRightGroup": {
++        "doc": "1/3 确认本局信息页切换到右侧核心盟约组",
++        "algorithm": "JustReturn",
++        "action": "ClickRect",
++        "specificRect": [610, 310, 120, 60],
++        "postDelay": 400
++    },
++    "StrongholdProtocol@StrategyExitBtn": {
++        "doc": "2/3 选择策略页左上角退出按钮（用于切换核心盟约组重进）",
++        "algorithm": "JustReturn",
++        "action": "ClickRect",
++        "specificRect": [28, 22, 42, 42],
++        "postDelay": 600
++    },
++    "StrongholdProtocol@StrategyExitConfirm": {
++        "doc": "选择策略页退出确认弹窗",
++        "algorithm": "OcrDetect",
++        "text": ["确认退出模拟"],
++        "roi": [400, 260, 480, 120],
++        "next": ["StrongholdProtocol@StrategyExitConfirmBtn"]
++    },
++    "StrongholdProtocol@StrategyExitConfirmBtn": {
++        "doc": "选择策略页退出弹窗右侧红色确认按钮",
++        "algorithm": "OcrDetect",
++        "text": ["确认"],
++        "roi": [650, 445, 580, 80],
++        "action": "ClickSelf",
++        "postDelay": 1500
++    },
+     "StrongholdProtocol@CustomSquadTitle": {
+         "baseTask": "StrongholdProtocol@ConfirmInfo",
+         "text": ["确定自选编队"]
+@@ -179,17 +288,17 @@
+         "ocrReplace": [["[^\\d]", ""]]
+     },
+     "StrongholdProtocol@ShopRoundOcr": {
+-        "doc": "当前回合号",
++        "doc": "当前回合号（加宽兼容独立模拟 10~14 两位数回合）",
+         "baseTask": "NumberOcrReplace",
+-        "roi": [485, 21, 33, 31],
++        "roi": [472, 20, 52, 33],
+         "ocrReplace": [["[^\\d]", ""]]
+     },
+     "StrongholdProtocol@ShopSlotsOcr": {
+-        "doc": "剩余可放置角色数。确认朝向后若读数不符合一次部署的变化，按重试次数和间隔重新取图。",
++        "doc": "剩余可放置角色数（加宽兼容策略突破 10 人口的两位数显示）。确认朝向后若读数不符合一次部署的变化，按重试次数和间隔重新取图。",
+         "baseTask": "NumberOcrReplace",
+         "specialParams": [3],
+         "postDelay": 150,
+-        "roi": [1241, 377, 24, 28],
++        "roi": [1232, 376, 40, 30],
+         "ocrReplace": [["[^\\d]", ""]]
+     },
+     "StrongholdProtocol@ShopUpgradeCostOcr": {
+@@ -217,6 +326,10 @@
+         "ocrReplace": [
+             ["^[oO]$", "0"],
+             ["^.*NO INFO.*$", "empty"],
++            ["^.*(?:灵巧|靈巧).*$", "pact_lingqiao"],
++            ["^.*(?:精准|精準).*$", "pact_jingzhun"],
++            ["^.*(?:奥术|奧術).*$", "pact_aoshu"],
++            ["^.*(?:迅捷).*$", "pact_xunjie"],
+             ["^.*[一-鿿].*$", "pact"]
+         ],
+         "roi": [120, 513, 1013, 153]
+@@ -350,8 +463,8 @@
+     },
+     "StrongholdProtocol@SimulationHud": {
+         "algorithm": "OcrDetect",
+-        "text": ["极速模拟"],
+-        "roi": [100, 7, 155, 63]
++        "text": ["极速模拟", "规程等级", "独立模拟", "标准模拟"],
++        "roi": [95, 7, 185, 63]
+     },
+     "StrongholdProtocol@BattleRound": {
+         "algorithm": "OcrDetect",
+@@ -372,11 +485,10 @@
+         "roi": [1168, 160, 102, 70]
+     },
+     "StrongholdProtocol@SimulationLoading": {
+-        "doc": "关卡载入画面中央的关卡名称。",
++        "doc": "关卡载入画面中央的关卡名称或编号。",
+         "algorithm": "OcrDetect",
+-        "text": ["极速模拟"],
+-        "fullMatch": true,
+-        "roi": [475, 420, 325, 120]
++        "text": ["极速模拟", "规程等级", "AC-SP", "AC-TB"],
++        "roi": [430, 330, 420, 220]
+     },
+     "StrongholdProtocol@StrategyGridProbe": {
+         "doc": "点击任意策略格，使网格左移到固定位置",
+@@ -609,11 +721,11 @@
+         "roi": [0, 527, 1, 8]
+     },
+     "StrongholdProtocol@Roi@ShopPactY": {
+-        "doc": "商店卡牌盟约标签 y 区间",
++        "doc": "商店卡牌盟约标签 y 区间（覆盖 1~3 行盟约，确保多标签干员也能识别精准/迅捷/奥术）",
+         "algorithm": "OcrDetect",
+         "text": [],
+         "action": "DoNothing",
+-        "roi": [0, 645, 1, 20]
++        "roi": [0, 608, 1, 58]
+     },
+     "StrongholdProtocol@Roi@ShopNameY": {
+         "doc": "商店卡牌干员名 y 区间",
+diff --git a/src/MaaCore/Config/ResourceLoader.cpp b/src/MaaCore/Config/ResourceLoader.cpp
+index 3413565..6361e9b 100644
+--- a/src/MaaCore/Config/ResourceLoader.cpp
++++ b/src/MaaCore/Config/ResourceLoader.cpp
+@@ -273,7 +273,7 @@ bool asst::ResourceLoader::load(const std::filesystem::path& path)
+     }
+ 
+     const auto regulation_dir = "stronghold_protocol"_p / "regulation"_p;
+-    for (const auto& file : { "purchase.json"_p, "tiles.json"_p, "strategy_grid.json"_p, "tier_badges.json"_p }) {
++    for (const auto& file : { "purchase.json"_p, "tiles.json"_p, "strategy_grid.json"_p, "tier_badges.json"_p, "economy.json"_p, "operators.json"_p }) {
+         if (!load_with_custom.template operator()<StrongholdProtocolConfig>(
+                 regulation_dir / file,
+                 "StrongholdProtocolConfig")) {
+diff --git a/src/MaaCore/Config/StrongholdProtocol/StrongholdProtocolConfig.cpp b/src/MaaCore/Config/StrongholdProtocol/StrongholdProtocolConfig.cpp
+index 3db5172..f04b349 100644
+--- a/src/MaaCore/Config/StrongholdProtocol/StrongholdProtocolConfig.cpp
++++ b/src/MaaCore/Config/StrongholdProtocol/StrongholdProtocolConfig.cpp
+@@ -56,6 +56,30 @@ bool asst::StrongholdProtocolConfig::is_six_star(const std::string& name) const
+     return !opers.empty() && std::ranges::all_of(opers, [](const auto& oper) { return oper->rarity == 6; });
+ }
+ 
++int asst::StrongholdProtocolConfig::oper_tier(const std::string& name) const
++{
++    if (const auto it = m_operators.find(name); it != m_operators.end()) {
++        return it->second.tier;
++    }
++    return 0;
++}
++
++int asst::StrongholdProtocolConfig::oper_synergy_mask(const std::string& name) const
++{
++    if (const auto it = m_operators.find(name); it != m_operators.end()) {
++        return it->second.synergy_mask;
++    }
++    return 0;
++}
++
++bool asst::StrongholdProtocolConfig::has_covenant(const std::string& name, std::string_view covenant) const
++{
++    if (const auto it = m_operators.find(name); it != m_operators.end()) {
++        return std::ranges::any_of(it->second.covenants, [&](const std::string& c) { return c == covenant; });
++    }
++    return false;
++}
++
+ bool asst::StrongholdProtocolConfig::parse_purchase(const json::value& json, bool custom)
+ {
+     if (!json.is_object()) {
+@@ -63,7 +87,7 @@ bool asst::StrongholdProtocolConfig::parse_purchase(const json::value& json, boo
+         return false;
+     }
+     Purchase purchase = custom ? m_purchase : Purchase {};
+-    for (const std::string key : { "priority", "substitutes", "forms", "squad_blacklist" }) {
++    for (const std::string key : { "priority", "substitutes", "forms", "squad_blacklist", "buy_blacklist", "tier5_core" }) {
+         const auto entries = json.find(key);
+         if (!entries) {
+             continue;
+@@ -112,6 +136,26 @@ bool asst::StrongholdProtocolConfig::parse_purchase(const json::value& json, boo
+         if (key == "squad_blacklist") {
+             purchase.squad_blacklist = std::move(names);
+         }
++        else if (key == "buy_blacklist") {
++            purchase.buy_blacklist = std::move(names);
++        }
++        else if (key == "tier5_core") {
++            purchase.tier5_core = std::move(names);
++        }
++    }
++    if (const auto covenants = json.find("preferred_covenants")) {
++        if (!covenants->is_array()) {
++            LogError << __FUNCTION__ << "expected an array for preferred_covenants";
++            return false;
++        }
++        purchase.preferred_covenants.clear();
++        for (const auto& entry : covenants->as_array()) {
++            if (!entry.is_string() || entry.as_string().empty()) {
++                LogError << __FUNCTION__ << "invalid entry in preferred_covenants" << entry;
++                return false;
++            }
++            purchase.preferred_covenants.emplace_back(entry.as_string());
++        }
+     }
+     m_purchase = std::move(purchase);
+     return true;
+@@ -186,6 +230,114 @@ bool asst::StrongholdTierBadgeConfig::check_json(const json::value& json) const
+            cfg.min_contrast <= 255 && cfg.max_background_value >= 0 && cfg.max_background_value <= 255;
+ }
+ 
++bool asst::StrongholdProtocolConfig::parse_economy(const json::value& json, bool custom)
++{
++    if (!json.is_object()) {
++        LogError << __FUNCTION__ << "expected an economy configuration object";
++        return false;
++    }
++    StrongholdEconomyConfig economy = custom ? m_economy : StrongholdEconomyConfig {};
++    auto parse_profile = [](const json::value& obj, StrongholdEconomyProfile& out) -> bool {
++        if (!obj.is_object()) {
++            return false;
++        }
++        if (const auto arr = obj.find("min_board_by_round")) {
++            if (!arr->is_array()) {
++                return false;
++            }
++            std::vector<int> floors;
++            for (const auto& v : arr->as_array()) {
++                if (!v.is_number() || v.as_integer() < 0) {
++                    return false;
++                }
++                floors.emplace_back(v.as_integer());
++            }
++            if (!floors.empty()) {
++                out.min_board_by_round = std::move(floors);
++            }
++        }
++        if (const auto v = obj.find<int>("max_early_refresh"); v && *v >= 0) {
++            out.max_early_refresh = *v;
++        }
++        if (const auto v = obj.find<int>("max_lv5_refresh"); v && *v >= 0) {
++            out.max_lv5_refresh = *v;
++        }
++        if (const auto v = obj.find<int>("lv5_to_lv6_min_board"); v && *v >= 0) {
++            out.lv5_to_lv6_min_board = *v;
++        }
++        if (const auto v = obj.find<bool>("sell_displaced_for_upgrade")) {
++            out.sell_displaced_for_upgrade = *v;
++        }
++        if (const auto v = obj.find<int>("min_gold_to_refresh"); v && *v >= 1) {
++            out.min_gold_to_refresh = *v;
++        }
++        return true;
++    };
++    if (const auto q = json.find("quick"); q && !parse_profile(*q, economy.quick)) {
++        LogError << __FUNCTION__ << "invalid quick economy profile";
++        return false;
++    }
++    if (const auto ind = json.find("independent_lv1"); ind && !parse_profile(*ind, economy.independent_lv1)) {
++        LogError << __FUNCTION__ << "invalid independent_lv1 economy profile";
++        return false;
++    }
++    m_economy = std::move(economy);
++    return true;
++}
++
++bool asst::StrongholdProtocolConfig::parse_operators(const json::value& json, bool custom)
++{
++    if (!json.is_object()) {
++        LogError << __FUNCTION__ << "expected an operators configuration object";
++        return false;
++    }
++    const auto opers = json.find("operators");
++    if (!opers || !opers->is_object()) {
++        LogError << __FUNCTION__ << "expected an object for operators";
++        return false;
++    }
++    auto table = custom ? m_operators : std::unordered_map<std::string, StrongholdOperEntry> {};
++    for (const auto& [name, entry] : opers->as_object()) {
++        if (name.empty() || !entry.is_object()) {
++            LogError << __FUNCTION__ << "invalid operator entry for" << name;
++            return false;
++        }
++        const auto tier = entry.find<int>("tier");
++        if (!tier || *tier < 1 || *tier > 6) {
++            LogError << __FUNCTION__ << "invalid tier for" << name;
++            return false;
++        }
++        StrongholdOperEntry parsed {};
++        parsed.tier = *tier;
++        if (const auto covs = entry.find("covenants")) {
++            if (!covs->is_array()) {
++                LogError << __FUNCTION__ << "expected covenants array for" << name;
++                return false;
++            }
++            for (const auto& c : covs->as_array()) {
++                if (!c.is_string() || c.as_string().empty()) {
++                    continue;
++                }
++                const auto& cname = c.as_string();
++                parsed.covenants.emplace_back(cname);
++                if (cname == "精准") {
++                    parsed.synergy_mask |= 4;
++                }
++                else if (cname == "奥术") {
++                    parsed.synergy_mask |= 2;
++                }
++                else if (cname == "迅捷") {
++                    parsed.synergy_mask |= 1;
++                }
++            }
++        }
++        table[name] = std::move(parsed);
++    }
++    m_operators = std::move(table);
++    LogInfo << __FUNCTION__ << "loaded PRTS stronghold operators:" << m_operators.size();
++    return true;
++}
++
+ bool asst::StrongholdProtocolConfig::parse(const json::value& json)
+ {
+     LogTraceFunction;
+@@ -205,6 +357,16 @@ bool asst::StrongholdProtocolConfig::parse(const json::value& json)
+         return parse_purchase(json, custom);
+     }
+ 
++    const bool custom_economy = m_path.filename() == utils::path("economy_custom.json");
++    if (custom_economy || m_path.filename() == utils::path("economy.json")) {
++        return parse_economy(json, custom_economy);
++    }
++
++    const bool custom_operators = m_path.filename() == utils::path("operators_custom.json");
++    if (custom_operators || m_path.filename() == utils::path("operators.json")) {
++        return parse_operators(json, custom_operators);
++    }
++
+     if (m_path.filename() == utils::path("strategy_grid.json") ||
+         m_path.filename() == utils::path("strategy_grid_custom.json")) {
+         if (!json.is<StrongholdStrategyGrid>()) {
+@@ -226,7 +388,25 @@ bool asst::StrongholdProtocolConfig::parse(const json::value& json)
+         out = Point { item.as_array()[0].as_integer(), item.as_array()[1].as_integer() };
+         return true;
+     };
+-    auto parse_point_array = [&json, &parse_point](const std::string& key, std::vector<Point>& out) {
++    auto parse_direction = [](const std::string& dir, StrongholdDirection& out) {
++        if (dir == "right") {
++            out = StrongholdDirection::Right;
++        }
++        else if (dir == "left") {
++            out = StrongholdDirection::Left;
++        }
++        else if (dir == "up") {
++            out = StrongholdDirection::Up;
++        }
++        else if (dir == "down") {
++            out = StrongholdDirection::Down;
++        }
++        else {
++            return false;
++        }
++        return true;
++    };
++    auto parse_tile_array = [&json, &parse_point, &parse_direction](const std::string& key, std::vector<StrongholdTile>& out) {
+         const auto arr = json.find(key);
+         if (!arr) {
+             return true;
+@@ -236,18 +416,41 @@ bool asst::StrongholdProtocolConfig::parse(const json::value& json)
+             return false;
+         }
+         for (const auto& item : arr->as_array()) {
+-            Point point;
+-            if (!parse_point(item, point)) {
+-                LogError << "invalid point in tiles field:" << key;
++            StrongholdTile tile;
++            if (item.is_array()) {
++                if (!parse_point(item, tile.point)) {
++                    LogError << "invalid point in tiles field:" << key;
++                    return false;
++                }
++            }
++            else if (item.is_object()) {
++                const auto pos = item.find("pos");
++                if (!pos || !parse_point(*pos, tile.point)) {
++                    LogError << "invalid pos in tiles object:" << key;
++                    return false;
++                }
++                if (const auto dir = item.find<std::string>("dir")) {
++                    if (!parse_direction(*dir, tile.dir)) {
++                        LogError << "invalid dir in tiles object:" << key << *dir;
++                        return false;
++                    }
++                }
++                if (const auto hg = item.find<bool>("high_ground")) {
++                    tile.high_ground = *hg;
++                }
++            }
++            else {
++                LogError << "invalid item in tiles field:" << key;
+                 return false;
+             }
+-            out.emplace_back(point);
++            out.emplace_back(tile);
+         }
+         return true;
+     };
+     StrongholdTiles tiles;
+-    if (!parse_point_array("safe", tiles.safe) || !parse_point_array("path", tiles.path) ||
+-        !parse_point_array("rear", tiles.rear) || tiles.safe.empty() || tiles.path.empty() || tiles.rear.empty()) {
++    if (!parse_tile_array("safe", tiles.safe) || !parse_tile_array("path", tiles.path) ||
++        !parse_tile_array("rear", tiles.rear) || !parse_tile_array("extra_safe", tiles.extra_safe) ||
++        tiles.safe.empty() || tiles.path.empty() || tiles.rear.empty()) {
+         return false;
+     }
+     m_tiles = std::move(tiles);
+diff --git a/src/MaaCore/Config/StrongholdProtocol/StrongholdProtocolConfig.h b/src/MaaCore/Config/StrongholdProtocol/StrongholdProtocolConfig.h
+index d93a77a..1dc6b68 100644
+--- a/src/MaaCore/Config/StrongholdProtocol/StrongholdProtocolConfig.h
++++ b/src/MaaCore/Config/StrongholdProtocol/StrongholdProtocolConfig.h
+@@ -3,6 +3,7 @@
+ #include "StrongholdStrategyGrid.h"
+ #include "StrongholdTierBadgeConfig.h"
+ 
++#include <algorithm>
+ #include <string>
+ #include <unordered_map>
+ #include <unordered_set>
+@@ -13,12 +14,74 @@
+ 
+ namespace asst
+ {
+-// 卫戍协议极速模拟部署格位（1280x720 基准）
++enum class StrongholdSimulationMode
++{
++    Quick,          // 极速模拟（快速模式）
++    IndependentLv1, // 独立模拟 · 规程等级 1（全策略）
++};
++
++enum class StrongholdDirection
++{
++    Right,
++    Left,
++    Up,
++    Down,
++};
++
++struct StrongholdTile
++{
++    Point point;
++    StrongholdDirection dir = StrongholdDirection::Right;
++    bool high_ground = false;
++};
++
++// 卫戍协议 #01 地图部署格位（1280x720 基准）
+ struct StrongholdTiles
+ {
+-    std::vector<Point> safe; // 敌人不经过的格子
+-    std::vector<Point> path; // 近战堵口顺序，首格是开局前排
+-    std::vector<Point> rear; // 首格在开局前排身后，仍会接敌
++    std::vector<StrongholdTile> safe;       // 敌人不经过的格子
++    std::vector<StrongholdTile> path;       // 近战堵口顺序，首格是开局前排
++    std::vector<StrongholdTile> rear;       // 首格在开局前排身后，仍会接敌
++    std::vector<StrongholdTile> extra_safe; // 策略突破 8 人口时的扩展安全位
++};
++
++struct StrongholdEconomyProfile
++{
++    std::vector<int> min_board_by_round { 2, 2, 2, 2, 2, 2 };
++    int max_early_refresh = 0;
++    int max_lv5_refresh = 0;
++    int lv5_to_lv6_min_board = 2;
++    bool sell_displaced_for_upgrade = false;
++    int min_gold_to_refresh = 4;
++
++    int min_board_for_round(int round) const noexcept
++    {
++        if (min_board_by_round.empty()) {
++            return 2;
++        }
++        const int idx = std::clamp(round - 1, 0, static_cast<int>(min_board_by_round.size()) - 1);
++        return min_board_by_round[static_cast<size_t>(idx)];
++    }
++};
++
++struct StrongholdEconomyConfig
++{
++    StrongholdEconomyProfile quick;
++    StrongholdEconomyProfile independent_lv1 {
++        .min_board_by_round = { 2, 2, 2, 2, 2, 2 },
++        .max_early_refresh = 0,
++        .max_lv5_refresh = 0,
++        .lv5_to_lv6_min_board = 2,
++        .sell_displaced_for_upgrade = true,
++        .min_gold_to_refresh = 4,
++    };
++};
++
++// 卫戍协议 PRTS 静态干员条目（阶级与盟约）
++struct StrongholdOperEntry
++{
++    int tier = 0;         // 1~6 阶
++    int synergy_mask = 0; // 精准(4) | 奥术(2) | 迅捷(1)
++    std::vector<std::string> covenants;
+ };
+ 
+ // 卫戍协议赛季配置
+@@ -34,6 +97,12 @@ public:
+ 
+     bool is_squad_blacklisted(const std::string& name) const { return m_purchase.squad_blacklist.contains(name); }
+ 
++    bool is_buy_blacklisted(const std::string& name) const { return m_purchase.buy_blacklist.contains(name); }
++
++    bool is_tier5_core(const std::string& name) const { return m_purchase.tier5_core.contains(name); }
++
++    bool has_tier5_core_whitelist() const { return !m_purchase.tier5_core.empty(); }
++
+     bool is_six_star(const std::string& name) const;
+ 
+     // 同名干员有多个职业时取赛季指定的职业，无法确定时返回 Unknown。
+@@ -45,6 +114,22 @@ public:
+ 
+     const StrongholdStrategyGrid& get_strategy_grid() const { return m_strategy_grid; }
+ 
++    const StrongholdEconomyProfile& get_economy(StrongholdSimulationMode mode) const
++    {
++        return mode == StrongholdSimulationMode::IndependentLv1 ? m_economy.independent_lv1 : m_economy.quick;
++    }
++
++    const std::vector<std::string>& preferred_covenants() const { return m_purchase.preferred_covenants; }
++
++    // 查 PRTS 静态干员表：未收录（如自选编队干员/替补）返回 0。
++    int oper_tier(const std::string& name) const;
++
++    int oper_synergy_mask(const std::string& name) const;
++
++    bool has_covenant(const std::string& name, std::string_view covenant) const;
++
++    bool has_oper_data(const std::string& name) const { return m_operators.contains(name); }
++
+ protected:
+     virtual bool parse(const json::value& json) override;
+ 
+@@ -57,14 +142,21 @@ private:
+         NamedOpers substitutes;
+         NamedOpers forms;
+         std::unordered_set<std::string> squad_blacklist;
++        std::unordered_set<std::string> buy_blacklist;
++        std::unordered_set<std::string> tier5_core;
++        std::vector<std::string> preferred_covenants;
+     };
+ 
+     Purchase::Oper season_oper(const std::string& name) const;
+     bool parse_purchase(const json::value& json, bool custom);
++    bool parse_economy(const json::value& json, bool custom);
++    bool parse_operators(const json::value& json, bool custom);
+     Purchase m_purchase;
+     StrongholdTierBadgeConfig m_tier_badges;
+     StrongholdTiles m_tiles;
+     StrongholdStrategyGrid m_strategy_grid {};
++    StrongholdEconomyConfig m_economy {};
++    std::unordered_map<std::string, StrongholdOperEntry> m_operators;
+ };
+ 
+ inline static auto& StrongholdProtocol = StrongholdProtocolConfig::get_instance();
+diff --git a/src/MaaCore/Task/Interface/StrongholdProtocolTask.cpp b/src/MaaCore/Task/Interface/StrongholdProtocolTask.cpp
+index 89c0d1d..7c08ba7 100644
+--- a/src/MaaCore/Task/Interface/StrongholdProtocolTask.cpp
++++ b/src/MaaCore/Task/Interface/StrongholdProtocolTask.cpp
+@@ -1,5 +1,6 @@
+ #include "StrongholdProtocolTask.h"
+ 
++#include "Config/StrongholdProtocol/StrongholdProtocolConfig.h"
+ #include "Task/ProcessTask.h"
+ #include "Task/Stronghold/StrongholdProtocolTaskPlugin.h"
+ #include "Utils/Logger.hpp"
+@@ -59,8 +60,21 @@ bool asst::StrongholdProtocolTask::set_params(const json::value& params)
+         Log.error("set_params failed, invalid stronghold protocol attempts:", attempts);
+         return false;
+     }
++    if (params.exists("simulation") && !params.at("simulation").is_string()) {
++        Log.error("set_params failed, expected stronghold protocol simulation string");
++        return false;
++    }
++    const std::string simulation = params.get("simulation", std::string("quick"));
++    StrongholdSimulationMode sim_mode = StrongholdSimulationMode::Quick;
++    if (simulation == "independent_lv1") {
++        sim_mode = StrongholdSimulationMode::IndependentLv1;
++    }
++    else if (simulation != "quick") {
++        Log.error("set_params failed, invalid stronghold protocol simulation:", simulation);
++        return false;
++    }
+ 
+     m_stronghold_task_ptr->set_tasks({ "StrongholdProtocol@Farm@Begin" });
+-    m_plugin_ptr->set_target(target).set_runs(runs).set_attempts(attempts);
++    m_plugin_ptr->set_target(target).set_runs(runs).set_attempts(attempts).set_simulation_mode(sim_mode);
+     return true;
+ }
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+index a7c2196..77905ae 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+@@ -20,6 +20,7 @@
+ #include <MaaUtils/NoWarningCV.hpp>
+ 
+ #include <algorithm>
++#include <array>
+ #include <chrono>
+ #include <tuple>
+ 
+@@ -78,6 +79,13 @@ StrongholdProtocolTaskPlugin& StrongholdProtocolTaskPlugin::set_attempts(int att
+     return *this;
+ }
+ 
++StrongholdProtocolTaskPlugin&
++    StrongholdProtocolTaskPlugin::set_simulation_mode(StrongholdSimulationMode mode) noexcept
++{
++    m_simulation_mode = mode;
++    return *this;
++}
++
+ bool StrongholdProtocolTaskPlugin::_run()
+ {
+     LogTraceFunction;
+@@ -85,6 +93,10 @@ bool StrongholdProtocolTaskPlugin::_run()
+     BoardState board;
+     m_bench_shop_unconfirmed = false;
+     m_last_tile.reset();
++    m_active_covenants.clear();
++    m_exhausted_covenants.clear();
++    m_prefer_right_covenant = false;
++    m_covenant_rerolls = 0;
+     // 选定策略、推进到新回合或结算时刷新进度，战斗和过场保留原来的计时。
+     constexpr auto stall_timeout = std::chrono::minutes(10);
+     // 连续看不到活动界面时提前停止。
+@@ -100,8 +112,8 @@ bool StrongholdProtocolTaskPlugin::_run()
+ 
+         bool progressed = false;
+         const auto image = ctrler()->get_image();
+-        if (m_last_tile && has_facing_cancel(image, *m_last_tile)) {
+-            if (set_facing(*m_last_tile)) {
++        if (m_last_tile && has_facing_cancel(image, m_last_tile->point)) {
++            if (set_facing(m_last_tile->point, m_last_tile->dir)) {
+                 m_last_tile.reset();
+             }
+             last_in_garrison = std::chrono::steady_clock::now();
+@@ -126,19 +138,41 @@ bool StrongholdProtocolTaskPlugin::_run()
+                 callback(AsstMsg::SubTaskExtraInfo, info);
+                 return true;
+             }
++            if (result == StrategyResult::NeedAlternateCovenant) {
++                exit_strategy_for_reroll();
++                last_progress = std::chrono::steady_clock::now();
++                sleep(600);
++                continue;
++            }
+             progressed = true;
+         }
+         switch (scene) {
+         case Scene::Navigate:
+-            // 活动主界面：走 @Nav 链导航到策略选择页（链停在策略页，不代选策略）
+-            ProcessTask(*this, { "StrongholdProtocol@Nav" }).run();
++            if (m_simulation_mode == StrongholdSimulationMode::IndependentLv1) {
++                ProcessTask(*this, { "StrongholdProtocol@Nav@EnterIndependent" }).set_retry_times(1).run();
++            }
++            else {
++                // 活动主界面：走 @Nav 链导航到策略选择页（链停在策略页，不代选策略）
++                ProcessTask(*this, { "StrongholdProtocol@Nav" }).run();
++            }
++            break;
++        case Scene::IndependentSetup:
++            handle_independent_setup();
+             break;
+         case Scene::StartSimulation:
+-            ProcessTask(*this, { "StrongholdProtocol@Nav@StartSimulation" }).run();
++            if (m_simulation_mode == StrongholdSimulationMode::IndependentLv1) {
++                handle_independent_setup();
++            }
++            else {
++                ProcessTask(*this, { "StrongholdProtocol@Nav@StartSimulation" }).run();
++            }
+             break;
+         case Scene::BountySelect:
+             ProcessTask(*this, { "StrongholdProtocol@BountyTitle" }).set_retry_times(1).run();
+             break;
++        case Scene::TacticalChoice:
++            ProcessTask(*this, { "StrongholdProtocol@TacticalTitle" }).set_retry_times(1).run();
++            break;
+         case Scene::Reconnect:
+             ProcessTask(*this, { "StrongholdProtocol@ReconnectAvailable" }).set_retry_times(0).run();
+             break;
+@@ -146,7 +180,7 @@ bool StrongholdProtocolTaskPlugin::_run()
+             ProcessTask(*this, { "StrongholdProtocol@BattleTimeout" }).set_retry_times(0).run();
+             break;
+         case Scene::ConfirmInfo:
+-            click_template("StrongholdProtocol@Nav@ReadyScreen");
++            handle_confirm_info();
+             break;
+         case Scene::CustomSquad:
+             // 自选编队页：pick_squad 按权重选人后自行点确认
+@@ -206,10 +240,13 @@ StrongholdProtocolTaskPlugin::Scene StrongholdProtocolTaskPlugin::detect_scene(c
+     if (has("ReturnHome")) {
+         return Scene::Settlement;
+     }
+-    // 悬赏和确认弹窗可能露出背景页的按钮，须先识别弹窗。
++    // 悬赏、战术决策和确认弹窗可能露出背景页的按钮，须先识别弹窗。
+     if (has("BountyTitle")) {
+         return has("BountyMiddleCard") ? Scene::BountySelect : Scene::Unknown;
+     }
++    if (has("TacticalTitle")) {
++        return Scene::TacticalChoice;
++    }
+     if (has("ConfirmReadyOcr")) {
+         return Scene::ConfirmPopup;
+     }
+@@ -233,10 +270,13 @@ StrongholdProtocolTaskPlugin::Scene StrongholdProtocolTaskPlugin::detect_scene(c
+     if (has("ReconnectAvailable")) {
+         return has("Reconnect") ? Scene::Reconnect : Scene::Unknown;
+     }
+-    if (has("Nav@EnterQuickly")) {
++    if (has("Independent@Title")) {
++        return has("Independent@StartBtn") || has("Nav@StartSimulation") ? Scene::IndependentSetup : Scene::Unknown;
++    }
++    if (has("Nav@EnterQuickly") || has("Nav@EnterIndependent")) {
+         return Scene::Navigate;
+     }
+-    if (has("Nav@StartSimulation")) {
++    if (has("Nav@StartSimulation") || has("Independent@StartBtn")) {
+         return Scene::StartSimulation;
+     }
+     if (has("SimulationHud")) {
+@@ -261,17 +301,24 @@ bool StrongholdProtocolTaskPlugin::click_template(const std::string& task_name)
+ 
+ static int opening_front_priority(const std::string& name)
+ {
+-    switch (StrongholdProtocol.get_role(name)) {
++    const auto role = StrongholdProtocol.get_role(name);
++    if (role == battle::Role::Medic || role == battle::Role::Unknown || role == battle::Role::Drone) {
++        return -1;
++    }
++    const auto oper = BattleData.find_first_oper(role, name, true);
++    // 严格按干员真实部署位判定近战/远程：远程先锋（如伺夜、缪尔赛思、豆苗）与高台特种（如阿、陷阱师）绝不视为近战堵门。
++    if (oper && oper->location_type == battle::LocationType::Ranged) {
++        return 0;
++    }
++    switch (role) {
+     case battle::Role::Tank:
+-        return 3;
++        return 4;
+     case battle::Role::Warrior:
+-        return 2;
++        return 3;
+     case battle::Role::Pioneer:
+-        return 1;
+-    case battle::Role::Medic:
+-    case battle::Role::Unknown:
+-    case battle::Role::Drone:
+-        return -1;
++        return 2;
++    case battle::Role::Special:
++        return oper && oper->location_type == battle::LocationType::Melee ? 1 : 0;
+     default:
+         return 0;
+     }
+@@ -282,6 +329,11 @@ bool StrongholdProtocolTaskPlugin::is_medic(const std::string& name)
+     return StrongholdProtocol.get_role(name) == battle::Role::Medic;
+ }
+ 
++static bool is_juhe_medic(const std::string& name)
++{
++    return StrongholdProtocol.get_role(name) == battle::Role::Medic && StrongholdProtocol.has_covenant(name, "聚合");
++}
++
+ std::optional<int> StrongholdProtocolTaskPlugin::measure_grid_shift(const cv::Mat& before, const cv::Mat& after)
+ {
+     // 用滚动前的一条横带（Roi@StrategyGridStrip）在滚动后的网格可见区（Roi@StrategyGrid）里找位置，
+@@ -306,6 +358,113 @@ std::optional<int> StrongholdProtocolTaskPlugin::measure_grid_shift(const cv::Ma
+     return strip_cv.y - (grid_cv.y + max_loc.y);
+ }
+ 
++bool StrongholdProtocolTaskPlugin::handle_independent_setup()
++{
++    LogTraceFunction;
++
++    auto is_level_one = [](const cv::Mat& image) {
++        OCRer ocr(image);
++        ocr.set_task_info("StrongholdProtocol@Independent@LevelOcr");
++        if (const auto rows = ocr.analyze()) {
++            for (const auto& row : *rows) {
++                if (row.text == "规程等级1") {
++                    return true;
++                }
++            }
++        }
++        return false;
++    };
++
++    // 独立模拟难度列表从高到低排列，最底端为「规程等级1」。
++    constexpr int max_scrolls = 8;
++    for (int attempt = 0; attempt <= max_scrolls && !need_exit(); ++attempt) {
++        const auto image = ctrler()->get_image();
++        if (is_level_one(image)) {
++            LogInfo << __FUNCTION__ << "confirmed Regulation Level 1, starting simulation";
++            return ProcessTask(*this, { "StrongholdProtocol@Independent@StartBtn" }).set_retry_times(1).run() ||
++                   click_template("StrongholdProtocol@Nav@StartSimulation");
++        }
++        if (attempt == max_scrolls) {
++            break;
++        }
++        LogInfo << __FUNCTION__ << "scrolling difficulty list toward Regulation Level 1, step" << attempt + 1;
++        ProcessTask(*this, { "StrongholdProtocol@Independent@LevelScroll" }).set_retry_times(0).run();
++    }
++    LogWarn << __FUNCTION__ << "could not confirm Regulation Level 1 after scrolling";
++    return false;
++}
++
++bool StrongholdProtocolTaskPlugin::handle_confirm_info()
++{
++    LogTraceFunction;
++
++    if (m_simulation_mode == StrongholdSimulationMode::IndependentLv1) {
++        static constexpr std::array<std::string_view, 8> kKnownCovenants = {
++            "叙拉古", "伊比利亚", "炎", "谢拉格", "乌萨斯", "维多利亚", "莱塔尼亚", "萨尔贡",
++        };
++        const auto image = ctrler()->get_image();
++        auto read_group = [&](const char* task_name) {
++            std::vector<std::string> found;
++            OCRer ocr(image);
++            ocr.set_task_info(task_name);
++            if (const auto rows = ocr.analyze()) {
++                for (const auto& row : *rows) {
++                    for (const auto name : kKnownCovenants) {
++                        if (row.text.find(name) != std::string::npos &&
++                            std::ranges::find(found, name) == found.end()) {
++                            found.emplace_back(name);
++                        }
++                    }
++                }
++            }
++            return found;
++        };
++
++        const auto left_covenants = read_group("StrongholdProtocol@ConfirmCovenantsLeft");
++        const auto right_covenants = read_group("StrongholdProtocol@ConfirmCovenantsRight");
++        const auto& preferred = StrongholdProtocol.preferred_covenants();
++
++        auto score_group = [&](const std::vector<std::string>& group) {
++            int score = 0;
++            for (const auto& cov : group) {
++                if (std::ranges::find(preferred, cov) != preferred.end()) {
++                    score += 100;
++                }
++                if (!m_exhausted_covenants.contains(cov)) {
++                    score += 10;
++                }
++            }
++            return score;
++        };
++
++        const int left_score = score_group(left_covenants);
++        const int right_score = score_group(right_covenants);
++        const bool choose_right = right_score > left_score || (right_score == left_score && m_prefer_right_covenant);
++
++        LogInfo << __FUNCTION__ << "covenants left_count" << left_covenants.size() << "score" << left_score
++                << "right_count" << right_covenants.size() << "score" << right_score << "choose_right" << choose_right;
++
++        if (choose_right) {
++            ProcessTask(*this, { "StrongholdProtocol@ConfirmSelectRightGroup" }).set_retry_times(0).run();
++            m_active_covenants = right_covenants;
++        }
++        else {
++            m_active_covenants = left_covenants;
++        }
++    }
++    return click_template("StrongholdProtocol@Nav@ReadyScreen");
++}
++
++bool StrongholdProtocolTaskPlugin::exit_strategy_for_reroll()
++{
++    LogTraceFunction;
++
++    if (!ProcessTask(*this, { "StrongholdProtocol@StrategyExitBtn" }).set_retry_times(0).run()) {
++        return false;
++    }
++    return ProcessTask(*this, { "StrongholdProtocol@StrategyExitConfirm" }).set_retry_times(2).run();
++}
++
+ // ---------------- 局外：选策略 / 自选编队 ----------------
+ 
+ static std::optional<int> read_strategy_passed(const cv::Mat& panel)
+@@ -461,7 +620,7 @@ StrongholdProtocolTaskPlugin::StrategyResult StrongholdProtocolTaskPlugin::pick_
+     };
+ 
+     // 按立绘和角标定位可选卡，即使卡框或滑块识别不全也能继续选策略。
+-    auto detect_grid_cells = [&](const cv::Mat& img, std::vector<Rect>& completed) {
++    auto detect_grid_cells = [&](const cv::Mat& img, std::vector<Rect>& completed, std::vector<Rect>& disabled) {
+         const cv::Rect grid_cv = make_rect<cv::Rect>(task_roi("StrongholdProtocol@Roi@StrategyGrid"));
+         if (grid_cv.empty() || (grid_cv & cv::Rect(0, 0, img.cols, img.rows)) != grid_cv) {
+             return std::vector<Point> {};
+@@ -495,7 +654,7 @@ StrongholdProtocolTaskPlugin::StrategyResult StrongholdProtocolTaskPlugin::pick_
+             evidence.emplace_back(grid_cv.x + rc.x + rc.width / 2.0, grid_cv.y + rc.y + rc.height / 2.0);
+         }
+ 
+-        const auto match_markers = [&](const char* name, bool meets_target) {
++        const auto match_markers = [&](const char* name, std::vector<Rect>* bucket) {
+             const auto task = Task.get<MatchTaskInfo>(name);
+             if (!task || task->roi.empty() || task->rect_move.empty()) {
+                 return;
+@@ -506,16 +665,16 @@ StrongholdProtocolTaskPlugin::StrategyResult StrongholdProtocolTaskPlugin::pick_
+                 for (const auto& hit : *hits) {
+                     const Rect cell = hit.rect.move(task->rect_move);
+                     evidence.emplace_back(cell.x + cell.width / 2.0, cell.y + cell.height / 2.0);
+-                    if (meets_target) {
+-                        completed.emplace_back(cell);
++                    if (bucket) {
++                        bucket->emplace_back(cell);
+                     }
+                 }
+             }
+         };
+-        match_markers("StrongholdProtocol@StrategyNewMarker", false);
+-        match_markers("StrongholdProtocol@StrategyGoldMarker", m_target <= 3);
+-        match_markers("StrongholdProtocol@StrategyColorMarker", true);
+-        match_markers("StrongholdProtocol@StrategyDisabledMarker", false);
++        match_markers("StrongholdProtocol@StrategyNewMarker", nullptr);
++        match_markers("StrongholdProtocol@StrategyGoldMarker", m_target <= 3 ? &completed : nullptr);
++        match_markers("StrongholdProtocol@StrategyColorMarker", &completed);
++        match_markers("StrongholdProtocol@StrategyDisabledMarker", &disabled);
+ 
+         // 列心吸附过滤杂散（顶栏图标/左栏暗红横幅/详情面板亮块的证据落不到列心附近），再按卡去重
+         std::ranges::sort(evidence, [](const Ev& a, const Ev& b) { return a.y != b.y ? a.y < b.y : a.x < b.x; });
+@@ -610,7 +769,7 @@ StrongholdProtocolTaskPlugin::StrategyResult StrongholdProtocolTaskPlugin::pick_
+                sleep(scroll_task->post_delay);
+     };
+ 
+-    constexpr int max_pages = 8;
++    constexpr int max_pages = 12;
+     auto image = ctrler()->get_image();
+     auto thumb = scrollbar(image);
+     for (int page = 0; thumb && thumb->y > track_top + 2 && page < max_pages; ++page) {
+@@ -624,6 +783,7 @@ StrongholdProtocolTaskPlugin::StrategyResult StrongholdProtocolTaskPlugin::pick_
+         }
+     }
+     bool verified = thumb && std::abs(thumb->y - track_top) <= 2;
++    bool has_uncompleted_disabled = false;
+     std::vector<std::string> tried;
+     std::vector<Point> covered_top;
+     for (int page = 0; page < max_pages && !need_exit(); ++page) {
+@@ -632,7 +792,8 @@ StrongholdProtocolTaskPlugin::StrategyResult StrongholdProtocolTaskPlugin::pick_
+             return StrategyResult::IncompleteScan;
+         }
+         std::vector<Rect> completed;
+-        auto cells = detect_grid_cells(image, completed);
++        std::vector<Rect> disabled;
++        auto cells = detect_grid_cells(image, completed, disabled);
+         if (thumb) {
+             auto frames = detect_card_frames(image, *thumb, verified);
+             verified &= !frames.empty();
+@@ -663,7 +824,14 @@ StrongholdProtocolTaskPlugin::StrategyResult StrongholdProtocolTaskPlugin::pick_
+             if (need_exit()) {
+                 return StrategyResult::IncompleteScan;
+             }
+-            if (std::ranges::any_of(completed, [&](const Rect& cell) { return cell.include(pt); })) {
++            const bool is_completed =
++                std::ranges::any_of(completed, [&](const Rect& cell) { return cell.include(pt); });
++            const bool is_disabled = std::ranges::any_of(disabled, [&](const Rect& cell) { return cell.include(pt); });
++            if (is_completed) {
++                continue;
++            }
++            if (is_disabled) {
++                has_uncompleted_disabled = true;
+                 continue;
+             }
+ 
+@@ -729,11 +897,12 @@ StrongholdProtocolTaskPlugin::StrategyResult StrongholdProtocolTaskPlugin::pick_
+                     return StrategyResult::IncompleteScan;
+                 }
+                 scene = detect_scene(ctrler()->get_image());
+-                if ((scene == Scene::CustomSquad || scene == Scene::BountySelect || scene == Scene::ConfirmInfo ||
+-                     scene == Scene::RoundPrepare) &&
++                if ((scene == Scene::CustomSquad || scene == Scene::BountySelect || scene == Scene::TacticalChoice ||
++                     scene == Scene::ConfirmInfo || scene == Scene::RoundPrepare) &&
+                     !need_exit()) {
+                     next_scene = scene;
+                     m_current_strategy = strategy_name;
++                    m_covenant_rerolls = 0;
+                     LogInfo << "select strategy:" << strategy_name << "passed" << passed << "target" << m_target;
+                     auto info = basic_info_with_what("StrongholdStrategy");
+                     info["details"]["name"] = strategy_name;
+@@ -749,6 +918,23 @@ StrongholdProtocolTaskPlugin::StrategyResult StrongholdProtocolTaskPlugin::pick_
+             }
+         }
+         if (thumb && std::abs(thumb->br().y - track_bottom) <= 2) {
++            if (has_uncompleted_disabled && m_simulation_mode == StrongholdSimulationMode::IndependentLv1 &&
++                m_covenant_rerolls < 4) {
++                for (const auto& cov : m_active_covenants) {
++                    m_exhausted_covenants.emplace(cov);
++                }
++                if (m_exhausted_covenants.size() < 8 || m_covenant_rerolls == 0) {
++                    m_prefer_right_covenant = !m_prefer_right_covenant;
++                    ++m_covenant_rerolls;
++                    LogInfo << __FUNCTION__
++                            << "only disabled uncompleted strategies remain under current covenant group, switching "
++                               "group (reroll"
++                            << m_covenant_rerolls << "/4, exhausted" << m_exhausted_covenants.size() << ")";
++                    return StrategyResult::NeedAlternateCovenant;
++                }
++                LogWarn << __FUNCTION__
++                        << "uncompleted disabled strategies remain after checking all core covenants, stopping";
++            }
+             if (!verified) {
+                 LogWarn << "reached the end of the strategy list with unverified cards";
+             }
+@@ -910,10 +1096,10 @@ bool StrongholdProtocolTaskPlugin::pick_squad(BoardState& board)
+ 
+ // ---------------- 局内：商店读取与操作 ----------------
+ 
+-std::optional<int> StrongholdProtocolTaskPlugin::read_number(
++static std::optional<std::pair<int, double>> read_number_with_score(
+     const cv::Mat& image,
+     const std::string& task_name,
+-    const std::optional<Rect>& roi) const
++    const std::optional<Rect>& roi = std::nullopt)
+ {
+     // 任务自身的 [^\d] 剔除表会整体覆盖 baseTask NumberOcrReplace 的纠错表（baseTask 不合并数组），
+     // 串联回纠错表让 O→0、l→1 等误识别先纠正再剔除，而不是被删掉
+@@ -939,7 +1125,41 @@ std::optional<int> StrongholdProtocolTaskPlugin::read_number(
+     if (!ocr.analyze() || !utils::chars_to_number(ocr.get_result().text, value)) {
+         return std::nullopt;
+     }
+-    return value;
++    return std::pair { value, ocr.get_result().score };
++}
++
++static std::optional<int> read_gold_once(const cv::Mat& img)
++{
++    constexpr double kMinHighConfidence = 0.75;
++    const auto narrow = read_number_with_score(img, "StrongholdProtocol@ShopGoldOcr");
++    if (narrow && narrow->second >= kMinHighConfidence && narrow->first >= 0 && narrow->first <= 99) {
++        return narrow->first;
++    }
++    const auto wide = read_number_with_score(img, "StrongholdProtocol@ShopGoldWideOcr");
++    if (wide && wide->second >= kMinHighConfidence && wide->first >= 0 && wide->first <= 99) {
++        return wide->first;
++    }
++    // 卫戍协议资金归 0 时，带中空斜线的艺术字 "0" 经常被 CharOcr 以低置信度（~0.46）误识为 "8"
++    // （真实数字 "8" 置信度 >0.99），识别到此特征时直接归零，避免误判买卡失败或反复误触发资金不足。
++    if ((narrow && (narrow->first == 0 || narrow->first == 8)) || (wide && (wide->first == 0 || wide->first == 8))) {
++        return 0;
++    }
++    if (narrow && narrow->first >= 0 && narrow->first <= 99) {
++        return narrow->first;
++    }
++    if (wide && wide->first >= 0 && wide->first <= 99) {
++        return wide->first;
++    }
++    return std::nullopt;
++}
++
++std::optional<int> StrongholdProtocolTaskPlugin::read_number(
++    const cv::Mat& image,
++    const std::string& task_name,
++    const std::optional<Rect>& roi) const
++{
++    const auto res = read_number_with_score(image, task_name, roi);
++    return res ? std::optional<int> { res->first } : std::nullopt;
+ }
+ 
+ std::optional<int> StrongholdProtocolTaskPlugin::read_gold(const cv::Mat& image)
+@@ -948,11 +1168,7 @@ std::optional<int> StrongholdProtocolTaskPlugin::read_gold(const cv::Mat& image)
+     constexpr int tries = 3;
+     for (int attempt = 0; attempt < tries && !need_exit(); ++attempt) {
+         const cv::Mat img = attempt == 0 ? image : ctrler()->get_image();
+-        auto gold = read_number(img, "StrongholdProtocol@ShopGoldOcr");
+-        if (!gold) {
+-            gold = read_number(img, "StrongholdProtocol@ShopGoldWideOcr");
+-        }
+-        if (gold && *gold >= 0 && *gold <= 99) {
++        if (const auto gold = read_gold_once(img)) {
+             return gold;
+         }
+         if (attempt + 1 < tries) {
+@@ -971,6 +1187,7 @@ StrongholdProtocolTaskPlugin::ShopInfo StrongholdProtocolTaskPlugin::read_shop(c
+     if (board.maxed_shop_x) {
+         info.maxed = true;
+         info.upgrade_x = board.maxed_shop_x;
++        board.shop_level = 6;
+         m_upgrade_x = info.upgrade_x;
+         return info;
+     }
+@@ -986,6 +1203,7 @@ StrongholdProtocolTaskPlugin::ShopInfo StrongholdProtocolTaskPlugin::read_shop(c
+                 info.maxed = true;
+                 info.upgrade_x = tr.rect.x + tr.rect.width / 2;
+                 board.maxed_shop_x = info.upgrade_x;
++                board.shop_level = 6;
+                 break;
+             }
+         }
+@@ -1023,37 +1241,45 @@ static std::vector<Rect> locate_tier_badges(const cv::Mat& image, const Rect& sc
+         return {};
+     }
+ 
+-    cv::Mat gray, dark;
++    cv::Mat gray;
+     cv::cvtColor(image(roi), gray, cv::COLOR_BGR2GRAY);
+-    cv::threshold(gray, dark, dark_limit, 255, cv::THRESH_BINARY_INV);
+-    std::vector<std::vector<cv::Point>> contours;
+-    cv::findContours(dark, contours, cv::RETR_LIST, cv::CHAIN_APPROX_SIMPLE);
+ 
++    // 6 阶橙色 VI 方牌内发光会使暗区灰度略高于 60（约 61~73），双阈值扫描可兼顾暗背景分离与 6 阶方牌完整轮廓。
++    const std::array<int, 2> thresholds { dark_limit, std::min(dark_limit + 16, 90) };
+     std::vector<Rect> badges;
+-    for (const auto& contour : contours) {
+-        const auto face = cv::boundingRect(contour);
+-        if (std::abs(face.width - (width - 2 * rim)) > size_tolerance ||
+-            std::abs(face.height - (height - 2 * rim)) > size_tolerance ||
+-            cv::contourArea(contour) < face.area() * min_area || face.width <= 2 * inset || face.height <= 2 * inset) {
+-            continue;
+-        }
+-        // 同一灰色字在阴影下会变暗，按牌内的明暗差保留可点选的席位。
+-        const cv::Rect inner(face.x + inset, face.y + inset, face.width - 2 * inset, face.height - 2 * inset);
+-        if (cv::countNonZero(dark(inner)) == 0) {
+-            continue;
+-        }
+-        const auto background = cv::mean(gray(inner), dark(inner))[0];
+-        if (cv::countNonZero(gray(inner) > background + min_contrast) < inner.area() * min_ink) {
+-            continue;
+-        }
+-        const Rect frame { roi.x + face.x + face.width / 2 - width / 2,
+-                           roi.y + face.y + face.height / 2 - height / 2,
+-                           width,
+-                           height };
+-        if (scan.include(frame) && std::ranges::none_of(badges, [&](const Rect& other) {
+-                return std::abs(other.x - frame.x) <= size_tolerance && std::abs(other.y - frame.y) <= size_tolerance;
+-            })) {
+-            badges.emplace_back(frame);
++    for (const int limit : thresholds) {
++        cv::Mat dark;
++        cv::threshold(gray, dark, limit, 255, cv::THRESH_BINARY_INV);
++        std::vector<std::vector<cv::Point>> contours;
++        cv::findContours(dark, contours, cv::RETR_LIST, cv::CHAIN_APPROX_SIMPLE);
++
++        for (const auto& contour : contours) {
++            const auto face = cv::boundingRect(contour);
++            if (std::abs(face.width - (width - 2 * rim)) > size_tolerance ||
++                std::abs(face.height - (height - 2 * rim)) > size_tolerance ||
++                cv::contourArea(contour) < face.area() * min_area || face.width <= 2 * inset ||
++                face.height <= 2 * inset) {
++                continue;
++            }
++            // 同一灰色字在阴影下会变暗，按牌内的明暗差保留可点选的席位。
++            const cv::Rect inner(face.x + inset, face.y + inset, face.width - 2 * inset, face.height - 2 * inset);
++            if (cv::countNonZero(dark(inner)) == 0) {
++                continue;
++            }
++            const auto background = cv::mean(gray(inner), dark(inner))[0];
++            if (cv::countNonZero(gray(inner) > background + min_contrast) < inner.area() * min_ink) {
++                continue;
++            }
++            const Rect frame { roi.x + face.x + face.width / 2 - width / 2,
++                               roi.y + face.y + face.height / 2 - height / 2,
++                               width,
++                               height };
++            if (scan.include(frame) && std::ranges::none_of(badges, [&](const Rect& other) {
++                    return std::abs(other.x - frame.x) <= size_tolerance &&
++                           std::abs(other.y - frame.y) <= size_tolerance;
++                })) {
++                badges.emplace_back(frame);
++            }
+         }
+     }
+     return badges;
+@@ -1072,6 +1298,38 @@ std::vector<StrongholdProtocolTaskPlugin::ShopCard>
+     }
+ 
+     const auto& oper_names = BattleData.get_all_oper_names();
++    // 商店卡底部的职业图标（尤其是狙击准星常被 OCR 粘连成「入/人/△/◇/口」等 1~2 个前缀字符，如「入维什戴尔」「入鸿雪」），
++    // 精确匹配失败时尝试剥离 1~2 个前导 UTF-8 字符再匹配干员全名。
++    const auto match_shop_oper_name = [&](const std::string& raw) -> std::string {
++        if (oper_names.contains(raw)) {
++            return raw;
++        }
++        static const std::unordered_set<std::string> icon_prefixes {
++            "入", "人", "八", "水", "十", "△", "◇", "口", "日", "目", "X", "x", "+", "*", "I", "l", "1", "5", "6", "A", "V", "v", "^"
++        };
++        size_t pos = 0;
++        for (int skipped = 1; skipped <= 2 && pos < raw.size(); ++skipped) {
++            const unsigned char c = static_cast<unsigned char>(raw[pos]);
++            size_t char_len = 1;
++            if ((c & 0xE0) == 0xC0) char_len = 2;
++            else if ((c & 0xF0) == 0xE0) char_len = 3;
++            else if ((c & 0xF8) == 0xF0) char_len = 4;
++            if (pos + char_len >= raw.size()) {
++                break;
++            }
++            const std::string lead = raw.substr(pos, char_len);
++            pos += char_len;
++            const std::string suffix = raw.substr(pos);
++            if (!oper_names.contains(suffix)) {
++                continue;
++            }
++            // 至少 2 个汉字或 >=4 字节直接采信；单字干员（如「天」「望」）仅在单前导为已知图标误识字符时采信。
++            if (suffix.size() >= 4 || (skipped == 1 && icon_prefixes.contains(lead))) {
++                return suffix;
++            }
++        }
++        return {};
++    };
+     const auto parse_cost = [](std::string_view text) -> std::optional<int> {
+         unsigned value = 0;
+         if (text.size() <= 2 && utils::chars_to_number<unsigned, true>(text, value)) {
+@@ -1141,7 +1399,8 @@ std::vector<StrongholdProtocolTaskPlugin::ShopCard>
+             for (const auto& tr : results) {
+                 const int dx = tr.rect.x - old.name_left;
+                 const int cy = center_y(tr.rect);
+-                if (tr.text != old.name || std::abs(dx) > name_distance || cy < name_lo2 || cy > name_hi2) {
++                if (match_shop_oper_name(tr.text) != old.name || std::abs(dx) > name_distance || cy < name_lo2 ||
++                    cy > name_hi2) {
+                     continue;
+                 }
+                 const int x = old.x + dx;
+@@ -1180,14 +1439,41 @@ std::vector<StrongholdProtocolTaskPlugin::ShopCard>
+                 card.empty = true;
+                 continue;
+             }
+-            if (cy >= pact_lo && cy <= pact_hi && tr.text == "pact") {
+-                card.is_oper = true;
+-                continue;
++            if (cy >= pact_lo && cy <= pact_hi) {
++                if (tr.text == "pact") {
++                    card.is_oper = true;
++                    continue;
++                }
++                if (tr.text == "pact_lingqiao") {
++                    card.is_oper = true;
++                    continue;
++                }
++                if (tr.text == "pact_jingzhun") {
++                    card.is_oper = true;
++                    card.synergy_mask |= 4;
++                    continue;
++                }
++                if (tr.text == "pact_aoshu") {
++                    card.is_oper = true;
++                    card.synergy_mask |= 2;
++                    continue;
++                }
++                if (tr.text == "pact_xunjie") {
++                    card.is_oper = true;
++                    card.synergy_mask |= 1;
++                    continue;
++                }
+             }
+-            if (cy >= name_lo2 && cy <= name_hi2 && card.name.empty() && oper_names.contains(tr.text)) {
+-                card.name = tr.text;
+-                card.name_left = tr.rect.x;
+-                LogTrace << "shop name matched" << tr.text << "card" << x;
++            if (cy >= name_lo2 && cy <= name_hi2 && card.name.empty()) {
++                if (auto matched = match_shop_oper_name(tr.text); !matched.empty()) {
++                    card.name = std::move(matched);
++                    card.name_left = tr.rect.x;
++                    if (StrongholdProtocol.has_oper_data(card.name)) {
++                        card.is_oper = true;
++                        card.synergy_mask |= StrongholdProtocol.oper_synergy_mask(card.name);
++                    }
++                    LogTrace << "shop name matched" << card.name << "from" << tr.text << "card" << x;
++                }
+             }
+         }
+         if (const auto it = recovered.find(x); it != recovered.end()) {
+@@ -1204,12 +1490,13 @@ std::vector<StrongholdProtocolTaskPlugin::ShopCard>
+             card.cost = read_card_cost(x);
+         }
+         if (!card.empty) {
+-            card.tier = stronghold::match_tier_badge(image, card_rect(tier_frame, x));
++            const int prts_tier = card.name.empty() ? 0 : StrongholdProtocol.oper_tier(card.name);
++            card.tier = prts_tier > 0 ? prts_tier : stronghold::match_tier_badge(image, card_rect(tier_frame, x));
+         }
+         card.is_oper = card.is_oper && !card.empty;
+         cards.emplace_back(card);
+         LogTrace << "shop card x" << x << "cost" << card.cost << "tier" << card.tier << "oper" << card.is_oper
+-                 << "empty" << card.empty << "name" << card.name;
++                 << "syn" << card.synergy_mask << "empty" << card.empty << "name" << card.name;
+     }
+     // 普通商店的费用徽章可能只读出一小段像 0 的笔画；混有付费卡时，单独的 0 需要补读。
+     if (std::ranges::any_of(cards, [](const ShopCard& c) { return !c.empty && c.cost > 0; }) &&
+@@ -1248,6 +1535,56 @@ static bool improves_field_medic(std::optional<int> field, int tier)
+     return !field || (*field > 0 && *field < 5 && tier > *field);
+ }
+ 
++static int synergy_mask_of(const std::unordered_map<std::string, int>& known, const std::string& name, int card_mask = 0)
++{
++    if (name.empty()) {
++        return card_mask;
++    }
++    const int static_mask = StrongholdProtocol.oper_synergy_mask(name);
++    const auto it = known.find(name);
++    return static_mask | card_mask | (it == known.end() ? 0 : it->second);
++}
++
++static std::array<int, 3> board_synergy_counts(
++    const std::map<std::string, std::pair<std::string, int>>& occ,
++    const std::unordered_map<std::string, int>& known)
++{
++    std::array<int, 3> counts { 0, 0, 0 }; // 0:精准(4), 1:奥术(2), 2:迅捷(1)
++    std::unordered_set<std::string> seen;
++    for (const auto& [key, entry] : occ) {
++        if (entry.first.empty() || !seen.emplace(entry.first).second) {
++            continue;
++        }
++        const int mask = synergy_mask_of(known, entry.first);
++        if (mask & 4) {
++            ++counts[0];
++        }
++        if (mask & 2) {
++            ++counts[1];
++        }
++        if (mask & 1) {
++            ++counts[2];
++        }
++    }
++    return counts;
++}
++
++static int covenant_tier_score(const std::array<int, 3>& counts)
++{
++    // 优先三精准（3 精准权值 16，远高于 2 精准/奥术/迅捷，且成型后死保不拆），其次奥术(3/阶) > 迅捷(1/阶)。
++    const int jingzhun = counts[0] >= 5 ? 24 : (counts[0] >= 3 ? 16 : (counts[0] >= 2 ? 6 : 0));
++    return jingzhun + (counts[1] / 2) * 3 + (counts[2] / 2) * 1;
++}
++
++static bool has_jla_synergy(
++    const std::map<std::string, std::pair<std::string, int>>& occ,
++    const std::unordered_map<std::string, int>& known)
++{
++    // 优先凑满 3 精准（或先凑出 2 奥术保底）才算核心羁绊成型停刷。
++    const auto counts = board_synergy_counts(occ, known);
++    return counts[0] >= 3 || counts[1] >= 2;
++}
++
+ bool StrongholdProtocolTaskPlugin::can_buy_card(
+     const BoardState& board,
+     const ShopCard& card,
+@@ -1260,18 +1597,19 @@ bool StrongholdProtocolTaskPlugin::can_buy_card(
+     if (phase == ShopPhase::FillVacancy) {
+         return vacancy_purchase_tile(board, card, slots).has_value();
+     }
++    if (StrongholdProtocol.is_buy_blacklisted(card.name)) {
++        return false;
++    }
+     const auto role = StrongholdProtocol.get_role(card.name);
+     if (role == battle::Role::Unknown || role == battle::Role::Drone ||
+         (phase == ShopPhase::Maxed && card.cost > 0 && card.tier < 5)) {
+         return false;
+     }
+-    if (card.cost > 0) {
+-        const auto copies = board.purchases.find(card.name);
+-        if (copies != board.purchases.end() && copies->second.unmerged == 2) {
+-            return true;
+-        }
+-    }
+     if (role == battle::Role::Medic) {
++        // 只抓聚合奶（褐果/莎草/瑰盐/乌啾/风絮/流明/夜莺/华法琳/纯烬艾雅法拉），非聚合奶一律不花钱买。
++        if (card.cost > 0 && !is_juhe_medic(card.name)) {
++            return false;
++        }
+         const auto field = field_medic_tier(board);
+         if (!improves_field_medic(field, card.tier) || std::ranges::any_of(board.bench_known, [&](const auto& copy) {
+                 return is_medic(copy.name) && improves_field_medic(field, copy.tier);
+@@ -1279,8 +1617,25 @@ bool StrongholdProtocolTaskPlugin::can_buy_card(
+             return false;
+         }
+     }
++    if (card.cost > 0) {
++        const auto copies = board.purchases.find(card.name);
++        if (copies != board.purchases.end() && copies->second.unmerged == 2) {
++            return true;
++        }
++        // 5 阶主力白名单：冻河、鸿雪、可露希尔、隐德来希、迷迭香、凛御银灰、圣聆初雪、佩佩（以及 5 阶聚合奶纯烬艾雅法拉）。
++        // 非主力 5 阶仅在尚未凑满 3 精准/奥术且自身带对应羁绊时允许兜底，其余一律不买。
++        if (card.tier == 5 && StrongholdProtocol.has_tier5_core_whitelist() && !card.name.empty()) {
++            const bool is_core = StrongholdProtocol.is_tier5_core(card.name) ||
++                                 StrongholdProtocol.priority(card.name) > 0 || board.squad.contains(card.name) ||
++                                 is_juhe_medic(card.name);
++            const int syn = synergy_mask_of(board.synergy_opers, card.name, card.synergy_mask);
++            if (!is_core && !(syn > 0 && !has_jla_synergy(board.occ, board.synergy_opers))) {
++                return false;
++            }
++        }
++    }
+     return phase == ShopPhase::Opening || card.cost == 0 ||
+-           choose_tile(board, card.name, { card.tier, false }, {}, slots).has_value();
++           choose_tile(board, card.name, { card.tier, false }, {}, slots, false, card.synergy_mask).has_value();
+ }
+ 
+ bool StrongholdProtocolTaskPlugin::is_reward_shop(const std::vector<ShopCard>& cards)
+@@ -1412,52 +1767,106 @@ std::optional<StrongholdProtocolTaskPlugin::ShopCard> StrongholdProtocolTaskPlug
+ {
+     enum class Group
+     {
++        Blacklisted,
+         Low,
+         Five,
+         Substitute,
++        Tier5Core,
+         Six,
+         SquadFive,
+         SquadSix,
+         Priority
+     };
+     const auto rank = [&](const ShopCard& card) {
++        if (!card.name.empty() && StrongholdProtocol.is_buy_blacklisted(card.name)) {
++            return std::tuple { Group::Blacklisted, 0, 0 };
++        }
++        const int syn = synergy_mask_of(board.synergy_opers, card.name, card.synergy_mask);
+         if (card.tier > 0 && card.tier < 5) {
+-            return std::pair { Group::Low, card.tier };
++            return std::tuple { Group::Low, card.tier, syn };
+         }
+-        if (const int priority = StrongholdProtocol.priority(card.name)) {
+-            return std::pair { Group::Priority, priority };
++        const int prio = StrongholdProtocol.priority(card.name);
++        // 顶级优先（不分 5/6 阶）：塔露拉 → 赤刃明霄陈 → 维什戴尔 → 斩业星熊 → 逻各斯 → 蕾缪安 → 圣聆初雪
++        if (prio > 0) {
++            return std::tuple { Group::Priority, prio, syn };
+         }
++        // 其余按：自选 VI 阶 → 自选 V 阶 → 普通 VI 阶 → 5 阶主力白名单 → 账号替补 → 普通 V 阶
+         if (const auto it = board.squad.find(card.name); it != board.squad.end()) {
+-            // 自选档取编队页的行等阶，卡面实测等阶另用于付费筛选和部署。
+-            return std::pair { it->second == 6 ? Group::SquadSix : Group::SquadFive, 0 };
++            return std::tuple { it->second == 6 ? Group::SquadSix : Group::SquadFive, syn, 0 };
++        }
++        if (card.tier == 6) {
++            return std::tuple { Group::Six, syn, 0 };
+         }
+         if (card.tier == 0) {
+-            return std::pair { Group::Low, 0 };
++            return std::tuple { Group::Low, syn, 0 };
++        }
++        if (StrongholdProtocol.is_tier5_core(card.name)) {
++            return std::tuple { Group::Tier5Core, syn, 0 };
+         }
+         if (StrongholdProtocol.is_substitute(card.name)) {
+-            return std::pair { Group::Substitute, 0 };
++            return std::tuple { Group::Substitute, 0, 0 };
+         }
+-        return std::pair { card.tier == 6 ? Group::Six : Group::Five, 0 };
++        return std::tuple { Group::Five, 0, 0 };
+     };
++    const auto syn_counts = board_synergy_counts(board.occ, board.synergy_opers);
++    const int deployed_count = (slots >= 0 && slots <= board.max_slots)
++                                   ? std::max(static_cast<int>(board.occ.size()), board.max_slots - slots)
++                                   : static_cast<int>(board.occ.size());
++    const auto path0_it = board.occ.find("path0");
++    const int path0_melee_tier =
++        (path0_it != board.occ.end() && opening_front_priority(path0_it->second.first) > 0) ? path0_it->second.second : 0;
++    const bool need_strong_front = path0_melee_tier < 5;
+     std::optional<ShopCard> best;
+     const bool missing_medic = !field_medic_tier(board);
+-    std::tuple<bool, bool, std::pair<Group, int>, bool, int> best_score;
++    std::tuple<bool, bool, int, bool, std::tuple<Group, int, int>, bool, int> best_score;
+     for (const auto& card : cards) {
+         const bool free = card.cost == 0;
+         if (!card.is_oper || card.empty || card.cost < 0 || card.cost > gold || (!free && card.tier < 5)) {
+             continue;
+         }
++        const auto copies = board.purchases.find(card.name);
++        const int unmerged = copies == board.purchases.end() ? 0 : copies->second.unmerged;
++        const int syn = synergy_mask_of(board.synergy_opers, card.name, card.synergy_mask);
++        // 5 阶匿名卡在场上人数已够且无精/灵/迅/奥羁绊时直接跳过，避免浪费点击翻看非主力 5 阶面板。
++        if (!free && card.tier == 5 && card.name.empty() && deployed_count >= 5 && syn == 0) {
++            continue;
++        }
++        if (!free && card.tier == 5 && !card.name.empty() && StrongholdProtocol.has_tier5_core_whitelist() &&
++            unmerged < 2) {
++            const bool is_core = StrongholdProtocol.is_tier5_core(card.name) ||
++                                 StrongholdProtocol.priority(card.name) > 0 || board.squad.contains(card.name) ||
++                                 is_juhe_medic(card.name);
++            if (!is_core && !(syn > 0 && !has_jla_synergy(board.occ, board.synergy_opers))) {
++                continue;
++            }
++        }
+         const bool suitable = can_buy_card(board, card, ShopPhase::Maxed, slots);
+         if (!free && !card.name.empty() && !suitable) {
+             continue;
+         }
+-        const auto copies = board.purchases.find(card.name);
+-        // 免费三选一必须领走一张。有合适的赠卡时才跳过多余的医疗。
++        const bool on_board = !card.name.empty() &&
++                              std::ranges::any_of(board.occ, [&](const auto& e) { return e.second.first == card.name; });
++        int activates_tier = 0;
++        if (suitable && !on_board && syn > 0) {
++            if (syn & 4) {
++                if (syn_counts[0] == 2) activates_tier += 16;      // 凑满 3 精准最高优先
++                else if (syn_counts[0] == 1) activates_tier += 6;  // 开 2 精准
++                else if (syn_counts[0] == 4) activates_tier += 8;  // 升 5 精准
++            }
++            if ((syn & 2) && (syn_counts[1] % 2 == 1)) activates_tier += 3;
++            if ((syn & 1) && (syn_counts[2] % 2 == 1)) activates_tier += 1;
++        }
++        // 右上红门第一格（path0）若缺少 5/6 阶近战守门，优先补高阶近战防突破。
++        const bool fills_front =
++            need_strong_front && suitable && card.tier >= 5 && opening_front_priority(card.name) > 0;
++        // 免费三选一必须领走一张；优先凑满三精准/羁绊升阶；缺强力守门近战时优先补近战；奶只认聚合奶。
+         const auto score = std::tuple { free,
+                                         !free || suitable,
++                                        activates_tier,
++                                        fills_front,
+                                         rank(card),
+-                                        missing_medic && suitable && is_medic(card.name),
+-                                        copies == board.purchases.end() ? 0 : copies->second.unmerged };
++                                        missing_medic && suitable && is_juhe_medic(card.name),
++                                        unmerged };
+         if (!best || score > best_score) {
+             best = card;
+             best_score = score;
+@@ -1466,56 +1875,106 @@ std::optional<StrongholdProtocolTaskPlugin::ShopCard> StrongholdProtocolTaskPlug
+     return best;
+ }
+ 
+-static constexpr int MinGoldToRefresh = 4;
+-
+-std::optional<StrongholdProtocolTaskPlugin::DeployTile>
+-    StrongholdProtocolTaskPlugin::vacancy_purchase_tile(const BoardState& board, const ShopCard& card, int slots)
+-{
+-    if (!card.is_oper || card.empty || card.name.empty() || card.tier < 1 || card.tier >= 5 || card.cost <= 0) {
+-        return std::nullopt;
+-    }
+-    const auto tile = known_empty_tile(board, card.name, { card.tier, false }, slots);
+-    if (!tile) {
+-        return std::nullopt;
+-    }
+-    const bool medic = is_medic(card.name);
+-    for (const auto& copy : board.bench_known) {
+-        if (copy.fill_vacancy || copy.name == card.name || (medic && is_medic(copy.name))) {
+-            return std::nullopt;
+-        }
+-        const auto reserved = known_empty_tile(board, copy.name, { copy.tier, false }, slots);
+-        if (reserved && (slots == 1 || reserved->key == tile->key)) {
+-            return std::nullopt;
+-        }
+-    }
+-    return tile;
+-}
+-
+-std::optional<StrongholdProtocolTaskPlugin::ShopCard> StrongholdProtocolTaskPlugin::vacancy_pick(
++std::optional<StrongholdProtocolTaskPlugin::ShopCard> StrongholdProtocolTaskPlugin::early_pick(
+     const std::vector<ShopCard>& cards,
+     const BoardState& board,
+     int gold,
+-    int slots)
++    int slots,
++    int round,
++    bool prefer_refresh_for_jla)
+ {
+-    if (gold <= 0 || gold >= MinGoldToRefresh || slots <= 0) {
+-        return std::nullopt;
+-    }
++    const int deployed_count = (slots >= 0 && slots <= board.max_slots)
++                                   ? std::max(static_cast<int>(board.occ.size()), board.max_slots - slots)
++                                   : static_cast<int>(board.occ.size());
++    const auto syn_counts = board_synergy_counts(board.occ, board.synergy_opers);
++    const bool activated = std::ranges::any_of(syn_counts, [](int c) { return c >= 2; });
++    // 场上满 4 人且精/灵/迅/奥已至少开出 1 个羁绊时，若已无空部署位则停手；否则保底到 5 人。
++    const int stop_count = activated ? 4 : 5;
++    const bool has_vacancy = slots > 0 || (slots < 0 && deployed_count < board.max_slots);
++    const bool need_front = !board.occ.contains("path0");
++    const bool need_medic = round >= 3 && !field_medic_tier(board);
+     std::optional<ShopCard> best;
+-    std::tuple<bool, bool, bool, int, int> best_score;
+-    for (const auto& card : cards) {
+-        if (card.cost > gold) {
++    std::tuple<bool, bool, int, bool, bool, int, int, bool, int, int, int> best_score {};
++
++    for (size_t i = 0; i < cards.size(); ++i) {
++        const auto& card = cards[i];
++        const bool free = card.cost == 0;
++        if (!card.is_oper || card.empty || card.cost < 0 || card.cost > gold) {
+             continue;
+         }
+-        const auto tile = vacancy_purchase_tile(board, card, slots);
+-        if (!tile) {
++        if (!free && !card.name.empty() && !can_buy_card(board, card, ShopPhase::Early, slots)) {
+             continue;
+         }
+-        const bool melee = opening_front_priority(card.name) > 0;
+-        const auto score = std::tuple { melee && tile->key.starts_with("path"),
+-                                        !melee && tile->key.starts_with("safe"),
+-                                        tile->key.starts_with("rear"),
++        const auto copies = board.purchases.find(card.name);
++        const int unmerged = copies == board.purchases.end() ? 0 : copies->second.unmerged;
++        const int prio = StrongholdProtocol.priority(card.name);
++        const bool in_squad = board.squad.contains(card.name);
++        const int syn = synergy_mask_of(board.synergy_opers, card.name, card.synergy_mask);
++        const bool on_board = !card.name.empty() &&
++                              std::ranges::any_of(board.occ, [&](const auto& e) { return e.second.first == card.name; });
++        const bool activates_now =
++            !on_board && (((syn & 4) && (syn_counts[0] == 1 || syn_counts[0] == 2)) ||
++                          (!activated && (((syn & 2) && syn_counts[1] == 1) || ((syn & 1) && syn_counts[2] == 1))));
++        const bool completes_triple = unmerged == 2 && (card.tier >= 2 || prio > 0 || in_squad || syn > 0);
++        const bool has_pair = unmerged == 1 && (card.tier >= 2 || syn > 0);
++        int urgent = 0;
++        if (need_front && opening_front_priority(card.name) > 0) {
++            urgent = 2;
++        }
++        else if (need_medic && is_juhe_medic(card.name)) {
++            urgent = 2;
++        }
++
++        // 尚未凑出三精准或奥术且本回合还有刷新额度与余钱时，不先买无精准/奥术羁绊的低阶杂卡，留钱刷新找三精准/奥术。
++        if (prefer_refresh_for_jla && !free && !completes_triple && urgent == 0 && card.tier < 5 && prio == 0 &&
++            !in_squad && (on_board || (syn & 6) == 0)) {
++            continue;
++        }
++
++        // 无法升本且回合末余钱清零：只要场上仍有空部署位（has_vacancy），就用当前货架余钱把人口上满（不刷店）；
++        // 场上已上满（无空位）且达标后，不再买低阶卡占备战席，只捡现成的 5/6 阶主力、三连、凑三精准或紧急前排/聚合奶。
++        if (!free && !has_vacancy && deployed_count >= stop_count && !completes_triple && !activates_now &&
++            urgent == 0 && card.tier < 5 && prio == 0 && !in_squad && (activated || syn == 0)) {
++            continue;
++        }
++
++        // 余钱清零机制下，评估买下此卡后是否能与其他卡凑满本回合资金（减少 1~2 费浪费）。
++        int knapsack_fit = 0;
++        if (card.cost == gold) {
++            knapsack_fit = 2;
++        }
++        else if (card.cost > 0) {
++            const int rem = gold - card.cost;
++            for (size_t j = 0; j < cards.size(); ++j) {
++                if (j == i) {
++                    continue;
++                }
++                const auto& other = cards[j];
++                if (!other.is_oper || other.empty || other.cost <= 0 || other.cost > rem) {
++                    continue;
++                }
++                if (other.cost == rem) {
++                    knapsack_fit = 2;
++                    break;
++                }
++                if (other.cost == rem - 1) {
++                    knapsack_fit = std::max(knapsack_fit, 1);
++                }
++            }
++        }
++
++        const int fresh_syn = on_board ? 0 : syn;
++        const auto score = std::tuple { free,
++                                        completes_triple,
++                                        urgent,
++                                        prio > 0 || in_squad,
++                                        activates_now,
++                                        fresh_syn,
+                                         card.tier,
+-                                        -card.cost };
++                                        has_pair,
++                                        syn,
++                                        knapsack_fit,
++                                        prio };
+         if (!best || score > best_score) {
+             best = card;
+             best_score = score;
+@@ -1524,7 +1983,142 @@ std::optional<StrongholdProtocolTaskPlugin::ShopCard> StrongholdProtocolTaskPlug
+     return best;
+ }
+ 
+-static int panel_tier(const cv::Mat& preview)
++bool StrongholdProtocolTaskPlugin::should_upgrade_shop(
++    const BoardState& board,
++    const ShopInfo& shop,
++    const std::vector<ShopCard>& cards,
++    int round,
++    int slots) const
++{
++    if (shop.maxed || !shop.gold || !shop.upgrade_cost || *shop.gold < *shop.upgrade_cost) {
++        return false;
++    }
++    const int gold = *shop.gold;
++    const int cost = *shop.upgrade_cost;
++    if (cost <= 1) {
++        return true;
++    }
++
++    // 若商店中已有可立刻触发三连的中高阶/核心素材：
++    // 钱够「先升本再买」时先升本以白嫖更高阶赠卡；否则先买下凑三连（低阶杂卡不拖慢升 6 本节奏）。
++    for (const auto& card : cards) {
++        if (!card.is_oper || card.empty || card.cost <= 0 || card.cost > gold || card.name.empty()) {
++            continue;
++        }
++        const auto copies = board.purchases.find(card.name);
++        if (copies != board.purchases.end() && copies->second.unmerged == 2 &&
++            (card.tier >= 3 || StrongholdProtocol.priority(card.name) > 0 || board.squad.contains(card.name))) {
++            return gold >= cost + card.cost;
++        }
++    }
++
++    const int deployed_count = (slots >= 0 && slots <= board.max_slots)
++                                   ? std::max(static_cast<int>(board.occ.size()), board.max_slots - slots)
++                                   : static_cast<int>(board.occ.size());
++    const auto& eco = StrongholdProtocol.get_economy(m_simulation_mode);
++    const int floor = eco.min_board_for_round(round);
++    int min_card_cost = 2;
++    bool has_buyable = false;
++    for (const auto& card : cards) {
++        if (card.is_oper && !card.empty && card.cost > 0 && card.cost <= gold &&
++            (card.name.empty() || can_buy_card(board, card, ShopPhase::Early, slots))) {
++            if (!has_buyable || card.cost < min_card_cost) {
++                min_card_cost = card.cost;
++                has_buyable = true;
++            }
++        }
++    }
++    // 场上人数低于本回合保底人数（默认 2 人）且升完连 1 张卡都买不起时，暂缓升本；一旦满足保底，优先冲 6 本。
++    if (has_buyable && deployed_count < floor && (gold - cost) < min_card_cost) {
++        LogInfo << __FUNCTION__ << "defer upgrade to meet board floor:" << deployed_count << "/" << floor << "round"
++                << round << "gold" << gold << "upgrade" << cost;
++        return false;
++    }
++
++    // 5 本升 6 本阶段：仅当场上人数仍低于保底且无余钱补人时暂缓，否则直接升 6 本搜 V/VI 核心。
++    if (board.shop_level == 5 && deployed_count < eco.lv5_to_lv6_min_board && cost > 2 && (gold - cost) < 3) {
++        LogInfo << __FUNCTION__ << "stay at shop lv5 to stabilize board:" << deployed_count << "/"
++                << eco.lv5_to_lv6_min_board << "gold" << gold << "upgrade" << cost;
++        return false;
++    }
++    return true;
++}
++
++void StrongholdProtocolTaskPlugin::sync_max_slots(BoardState& board, std::optional<int> slots)
++{
++    if (!slots || *slots < 0 || *slots > 20) {
++        return;
++    }
++    if (!board.opening_finished && board.occ.empty() && *slots > 0) {
++        board.max_slots = *slots;
++    }
++    else {
++        const int observed = static_cast<int>(board.occ.size()) + *slots;
++        if (observed > board.max_slots && observed <= 20) {
++            board.max_slots = observed;
++            LogInfo << "max deployment slots updated to" << board.max_slots;
++        }
++    }
++}
++
++std::optional<StrongholdProtocolTaskPlugin::DeployTile>
++    StrongholdProtocolTaskPlugin::vacancy_purchase_tile(const BoardState& board, const ShopCard& card, int slots)
++{
++    if (!card.is_oper || card.empty || card.name.empty() || card.tier < 1 || card.tier >= 5 || card.cost <= 0) {
++        return std::nullopt;
++    }
++    const auto tile = known_empty_tile(board, card.name, { card.tier, false }, slots);
++    if (!tile) {
++        return std::nullopt;
++    }
++    const bool medic = is_medic(card.name);
++    for (const auto& copy : board.bench_known) {
++        if (copy.fill_vacancy || copy.name == card.name || (medic && is_medic(copy.name))) {
++            return std::nullopt;
++        }
++        const auto reserved = known_empty_tile(board, copy.name, { copy.tier, false }, slots);
++        if (reserved && (slots == 1 || reserved->key == tile->key)) {
++            return std::nullopt;
++        }
++    }
++    return tile;
++}
++
++std::optional<StrongholdProtocolTaskPlugin::ShopCard> StrongholdProtocolTaskPlugin::vacancy_pick(
++    const std::vector<ShopCard>& cards,
++    const BoardState& board,
++    int gold,
++    int slots,
++    int min_gold_to_refresh)
++{
++    if (gold <= 0 || gold >= min_gold_to_refresh || slots <= 0) {
++        return std::nullopt;
++    }
++    std::optional<ShopCard> best;
++    std::tuple<bool, bool, bool, int, int> best_score;
++    for (const auto& card : cards) {
++        if (card.cost > gold) {
++            continue;
++        }
++        const auto tile = vacancy_purchase_tile(board, card, slots);
++        if (!tile) {
++            continue;
++        }
++        const bool melee = opening_front_priority(card.name) > 0;
++        const auto score = std::tuple { melee && tile->key.starts_with("path"),
++                                        !melee && tile->key.starts_with("safe"),
++                                        tile->key.starts_with("rear"),
++                                        card.tier,
++                                        -card.cost };
++        if (!best || score > best_score) {
++            best = card;
++            best_score = score;
++        }
++    }
++    return best;
++}
++
++static int panel_tier(const cv::Mat& preview)
+ {
+     return stronghold::match_tier_badge(preview, task_roi("StrongholdProtocol@Roi@DragTierFrame"));
+ }
+@@ -1543,7 +2137,8 @@ StrongholdProtocolTaskPlugin::PurchaseResult StrongholdProtocolTaskPlugin::buy_o
+         return PurchaseResult::Skipped;
+     }
+     const auto gold0 = card.cost == 0 ? std::nullopt : read_gold(before);
+-    if (phase == ShopPhase::FillVacancy && (!gold0 || *gold0 >= MinGoldToRefresh || *gold0 < card.cost)) {
++    const int min_refresh_gold = StrongholdProtocol.get_economy(m_simulation_mode).min_gold_to_refresh;
++    if (phase == ShopPhase::FillVacancy && (!gold0 || *gold0 >= min_refresh_gold || *gold0 < card.cost)) {
+         return PurchaseResult::Skipped;
+     }
+     const auto selected_name = card.name;
+@@ -1566,9 +2161,6 @@ StrongholdProtocolTaskPlugin::PurchaseResult StrongholdProtocolTaskPlugin::buy_o
+         trait.set_task_info("StrongholdProtocol@ShopTraitOcr");
+         if (trait.analyze()) {
+             saw_trait = true;
+-            if (const int tier = panel_tier(img)) {
+-                card.tier = tier;
+-            }
+             if (const auto task = Task.get<OcrTaskInfo>("StrongholdProtocol@DragNameOcr");
+                 task && !task->special_params.empty()) {
+                 OCRer name(img);
+@@ -1579,6 +2171,15 @@ StrongholdProtocolTaskPlugin::PurchaseResult StrongholdProtocolTaskPlugin::buy_o
+                     card.name = rows->front().text;
+                 }
+             }
++            if (const int prts_tier = card.name.empty() ? 0 : StrongholdProtocol.oper_tier(card.name); prts_tier > 0) {
++                card.tier = prts_tier;
++            }
++            else if (const int tier = panel_tier(img)) {
++                card.tier = tier;
++            }
++            if (!card.name.empty()) {
++                card.synergy_mask |= StrongholdProtocol.oper_synergy_mask(card.name);
++            }
+             if (card.name.empty() && !reward) {
+                 continue;
+             }
+@@ -1625,7 +2226,7 @@ StrongholdProtocolTaskPlugin::PurchaseResult StrongholdProtocolTaskPlugin::buy_o
+         if (card.cost == 0) {
+             break; // 免费晋升赠送不走资金比对
+         }
+-        gold1 = read_number(img, "StrongholdProtocol@ShopGoldOcr");
++        gold1 = read_gold_once(img);
+         if (gold0 && gold1 && *gold1 < *gold0) {
+             break; // 降价即成交
+         }
+@@ -1659,7 +2260,7 @@ std::optional<StrongholdProtocolTaskPlugin::ShopCard> StrongholdProtocolTaskPlug
+     const BoardState& board)
+ {
+     std::optional<ShopCard> best;
+-    std::tuple<int, int, int, int> best_score {};
++    std::tuple<int, int, int, int, int, int> best_score {};
+     const auto eligible = [&](const ShopCard& c) {
+         return c.is_oper && !c.empty && c.cost > 0 &&
+                (c.name.empty() || can_buy_card(board, c, ShopPhase::Opening, -1));
+@@ -1677,9 +2278,14 @@ std::optional<StrongholdProtocolTaskPlugin::ShopCard> StrongholdProtocolTaskPlug
+             }
+             const int melee =
+                 (opening_front_priority(first.name) > 0) + (second && opening_front_priority(second->name) > 0);
++            const int syn_pair =
++                (second && !first.name.empty() && first.name != second->name && (first.synergy_mask & second->synergy_mask) != 0)
++                    ? 1
++                    : 0;
++            const int syn_sum = first.synergy_mask + (second ? second->synergy_mask : 0);
+             // 匿名卡可能在详情面板被限购，优先采用两名都已确认的组合。评分相同保留商店顺序。
+             const int known = !first.name.empty() + (second && !second->name.empty());
+-            const auto score = std::tuple { second ? 2 : 1, known, gold < 0 ? -cost : 0, melee };
++            const auto score = std::tuple { second ? 2 : 1, known, gold < 0 ? -cost : 0, melee > 0 ? 1 : 0, syn_pair, syn_sum };
+             if (!best || score > best_score) {
+                 best = first;
+                 best_score = score;
+@@ -1734,8 +2340,12 @@ StrongholdProtocolTaskPlugin::PurchaseResult StrongholdProtocolTaskPlugin::buy_a
+             auto& copies = board.purchases[card.name];
+             count = ++copies.total;
+             ++copies.unmerged;
++            if (card.synergy_mask > 0) {
++                board.synergy_opers[card.name] |= card.synergy_mask;
++            }
+         }
+-        LogInfo << "bought:" << card.name << "cost" << card.cost << "tier" << card.tier << "purchases" << count;
++        LogInfo << "bought:" << card.name << "cost" << card.cost << "tier" << card.tier << "synergy_mask"
++                << card.synergy_mask << "purchases" << count;
+         if (!is_reward_shop(cards_after)) {
+             break;
+         }
+@@ -1819,10 +2429,25 @@ void StrongholdProtocolTaskPlugin::assign_opening_tiles(std::vector<OpeningOper>
+     std::stable_sort(opening.begin(), opening.end(), [](const OpeningOper& a, const OpeningOper& b) {
+         return opening_front_priority(a.name) > opening_front_priority(b.name);
+     });
++    const auto& tiles = StrongholdProtocol.get_tiles();
++    int melee_idx = 0;
++    int ranged_idx = 0;
+     for (size_t i = 0; i < opening.size(); ++i) {
+         const auto role = StrongholdProtocol.get_role(opening[i].name);
+-        if (role != battle::Role::Unknown && role != battle::Role::Drone) {
+-            opening[i].tile = i == 0 && role != battle::Role::Medic ? "path0" : "rear0";
++        if (role == battle::Role::Unknown || role == battle::Role::Drone) {
++            continue;
++        }
++        // 右上红门前这一列（path0~path2）限定仅真近战干员站位，严禁远程占位。
++        if (opening_front_priority(opening[i].name) > 0 && melee_idx < static_cast<int>(tiles.path.size())) {
++            opening[i].tile = "path" + std::to_string(melee_idx++);
++        }
++        else if (ranged_idx == 0) {
++            opening[i].tile = "safe0";
++            ++ranged_idx;
++        }
++        else {
++            opening[i].tile = "rear0";
++            ++ranged_idx;
+         }
+     }
+ }
+@@ -1873,12 +2498,11 @@ void StrongholdProtocolTaskPlugin::deploy_opening(BoardState& board, std::vector
+     board.pending_deploy |= !opening.empty();
+ }
+ 
+-static constexpr int MaxDeploymentSlots = 8;
+-
+ bool StrongholdProtocolTaskPlugin::is_opening(BoardState& board, std::optional<int> slots)
+ {
+-    board.opening_finished |= !board.occ.empty() || (slots && *slots >= 0 && *slots < MaxDeploymentSlots);
+-    return !board.opening_finished && slots == MaxDeploymentSlots && board.unconfirmed_tiles.empty() &&
++    sync_max_slots(board, slots);
++    board.opening_finished |= !board.occ.empty() || (slots && *slots >= 0 && *slots < board.max_slots);
++    return !board.opening_finished && slots == board.max_slots && board.unconfirmed_tiles.empty() &&
+            board.promotion_tiles.empty() && !board.unknown_displaced && board.displaced.empty();
+ }
+ 
+@@ -1902,6 +2526,13 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+     }
+ 
+     LogInfo << "round" << round << "gold" << shop.gold.value_or(-1) << "maxed" << shop.maxed;
++    // 右上红门前整列（path0~path2）是核心近战堵门列，新回合解除上一回合的未确认锁，避免整局空门。
++    for (size_t pi = 0; pi < StrongholdProtocol.get_tiles().path.size(); ++pi) {
++        const std::string pkey = "path" + std::to_string(pi);
++        if (board.unconfirmed_tiles.erase(pkey) > 0) {
++            LogInfo << "cleared stale unconfirmed lock on" << pkey << "for new round" << round;
++        }
++    }
+ 
+     std::vector<OpeningOper> opening;
+     auto slots = slots_left(image);
+@@ -1963,8 +2594,13 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+         }
+     }
+     if (opening.empty() && std::ranges::any_of(board.bench_roster, [&](const BenchSlot& slot) {
+-            return slot.name && slot.rank &&
+-                   choose_tile(board, *slot.name, *slot.rank, {}, slots.value_or(-1), slot.level_unread);
++            if (!slot.name || slot.name->empty() || !slot.rank) {
++                return false;
++            }
++            const bool empty_only = slot.level_unread ||
++                                    (!(slot.rank->elite && slot.rank->tier >= 5) &&
++                                     (board.unknown_displaced || board.displaced.contains(*slot.name)));
++            return choose_tile(board, *slot.name, *slot.rank, {}, slots.value_or(-1), empty_only).has_value();
+         })) {
+         board.pending_deploy = deploy_bench(board);
+         shop_changed = true;
+@@ -2019,15 +2655,83 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+             }
+             return 0;
+         };
++
++        const auto& eco = StrongholdProtocol.get_economy(m_simulation_mode);
+         bool upgrade_pending = false;
+         auto button = settled_button(false);
+         shop = read_shop(image, board);
+-        for (int i = 0; i < 8 && button && !shop.maxed && !need_exit(); ++i) {
+-            if (shop.gold && shop.upgrade_cost && *shop.gold < *shop.upgrade_cost) {
++        if (button) {
++            if (const int lv = level(*button); lv >= 1 && lv <= 6) {
++                board.shop_level = lv;
++            }
++        }
++
++        // 单步门控升本循环：每次只升 1 级后重读余额、等级与卡架，避免独立模拟低资金盲目梭哈升本。
++        for (int i = 0; i < 6 && button && !shop.maxed && !need_exit(); ++i) {
++            auto cards = read_shop_cards(image);
++            if (const auto reward = promotion_reward(cards, board)) {
++                buy_and_deploy(board, *reward, ShopPhase::PromotionReward);
++                if (m_bench_shop_unconfirmed) {
++                    return false;
++                }
++                button = settled_button(false);
++                shop = read_shop(image, board);
++                continue;
++            }
++            const auto cur_slots = slots_left(image);
++            sync_max_slots(board, cur_slots);
++
++            // 差 1~2 费升本：先卖备战席换下杂卡凑费；若仍差 1~2 费且场上 >= 5 人并已激活精/灵/奥，再卖低阶不破羁绊的场上干员升本。
++            if (eco.sell_displaced_for_upgrade && shop.gold && shop.upgrade_cost) {
++                int deficit = *shop.upgrade_cost - *shop.gold;
++                if (deficit >= 1 && deficit <= 2) {
++                    ShopInfo hypothetical = shop;
++                    hypothetical.gold = *shop.upgrade_cost;
++                    if (should_upgrade_shop(board, hypothetical, cards, round, cur_slots.value_or(-1))) {
++                        while (deficit >= 1 && !board.displaced.empty() &&
++                               try_sell_displaced_for_upgrade(board, image, *shop.gold)) {
++                            if (m_bench_shop_unconfirmed) {
++                                return false;
++                            }
++                            button = settled_button(false);
++                            shop = read_shop(image, board);
++                            cards = read_shop_cards(image);
++                            if (!shop.gold || !shop.upgrade_cost) {
++                                break;
++                            }
++                            deficit = *shop.upgrade_cost - *shop.gold;
++                        }
++                        if (shop.gold && shop.upgrade_cost) {
++                            deficit = *shop.upgrade_cost - *shop.gold;
++                            const auto cur_slots2 = slots_left(image);
++                            const int deployed_now =
++                                (cur_slots2 && *cur_slots2 >= 0 && *cur_slots2 <= board.max_slots)
++                                    ? std::max(static_cast<int>(board.occ.size()), board.max_slots - *cur_slots2)
++                                    : static_cast<int>(board.occ.size());
++                            if (deficit >= 1 && deficit <= 2 && deployed_now >= 5 &&
++                                has_jla_synergy(board.occ, board.synergy_opers) &&
++                                try_sell_board_for_upgrade(board, *shop.gold, deficit)) {
++                                if (m_bench_shop_unconfirmed) {
++                                    return false;
++                                }
++                                button = settled_button(false);
++                                shop = read_shop(image, board);
++                                cards = read_shop_cards(image);
++                            }
++                        }
++                    }
++                }
++            }
++
++            if (!should_upgrade_shop(board, shop, cards, round, cur_slots.value_or(-1))) {
+                 break;
+             }
++
+             const ShopInfo before = shop;
+             const int old_level = level(*button);
++            if (old_level >= 1 && old_level <= 6) {
++                board.shop_level = old_level;
++            }
+             ProcessTask confirm(*this, { "StrongholdProtocol@UpgradeConfirmClick" });
+             if (button->text == "confirm") {
+                 confirm.set_reusable_image(image);
+@@ -2043,13 +2747,25 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+                 button = settled_button(true);
+                 shop = read_shop(image, board);
+                 if (!button || shop.maxed) {
++                    if (shop.maxed) {
++                        board.shop_level = 6;
++                        upgrade_pending = false;
++                    }
+                     break;
+                 }
++                const int new_level = level(*button);
+                 if ((before.gold && shop.gold && *shop.gold < *before.gold) ||
+                     (before.upgrade_cost && shop.upgrade_cost && *shop.upgrade_cost != *before.upgrade_cost) ||
+-                    (old_level > 0 && level(*button) > old_level)) {
++                    (old_level > 0 && new_level > old_level)) {
+                     upgrade_pending = false;
+-                    LogInfo << "shop upgraded, gold" << before.gold.value_or(-1) << "->" << shop.gold.value_or(-1);
++                    if (new_level >= 1 && new_level <= 6) {
++                        board.shop_level = new_level;
++                    }
++                    else if (board.shop_level < 6) {
++                        ++board.shop_level;
++                    }
++                    LogInfo << "shop upgraded to lv" << board.shop_level << ", gold" << before.gold.value_or(-1) << "->"
++                            << shop.gold.value_or(-1);
+                     break;
+                 }
+             }
+@@ -2057,26 +2773,114 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+                 break;
+             }
+         }
++
++        // 未满级（1~5 本）智能选卡 + 有限次止损刷新（取代原版从左到右盲买）
+         if (!shop.maxed && !upgrade_pending && shop.gold != 0) {
+-            // 剩余资金买干员（资金不跨回合，不买装备）
+-            for (const auto& card : read_shop_cards(image)) {
++            const bool lv5_mode = board.shop_level == 5;
++            const int max_refreshes = lv5_mode ? eco.max_lv5_refresh : eco.max_early_refresh;
++            int refreshes_used = 0;
++            std::vector<int> skipped_slots;
++            std::string last_signature;
++            int same_count = 0;
++            bool refreshed = false;
++
++            for (int step = 0; step < 24 && !need_exit(); ++step) {
+                 image = ctrler()->get_image();
+                 const auto gold = read_gold(image);
+-                if (gold == 0) {
++                if (!gold || *gold == 0) {
+                     break;
+                 }
+-                if (!card.is_oper || card.cost < 0 || (gold && card.cost > *gold)) {
++                auto cards = read_shop_cards(image);
++                std::string signature;
++                for (const auto& card : cards) {
++                    signature += card.name + ":" + std::to_string(card.cost) + ",";
++                }
++                if (refreshed && signature != last_signature) {
++                    skipped_slots.clear();
++                }
++                refreshed = false;
++                if (signature == last_signature) {
++                    if (++same_count >= 2) {
++                        break;
++                    }
++                }
++                else {
++                    same_count = 0;
++                }
++                last_signature = signature;
++
++                if (!is_reward_shop(cards)) {
++                    std::erase_if(cards, [&](const ShopCard& c) {
++                        return std::ranges::any_of(skipped_slots, [&](int x) { return std::abs(c.x - x) < 30; });
++                    });
++                }
++
++                const auto cur_slots = slots_left(image);
++                sync_max_slots(board, cur_slots);
++                const int available = cur_slots.value_or(-1);
++                const bool jla_active = has_jla_synergy(board.occ, board.synergy_opers);
++                const int effective_max_refresh = jla_active ? 0 : max_refreshes;
++                const int min_refresh_budget = round <= 2 ? 3 : eco.min_gold_to_refresh;
++                const bool prefer_refresh =
++                    !jla_active && refreshes_used < effective_max_refresh && *gold >= min_refresh_budget;
++
++                std::optional<ShopCard> pick;
++                auto phase = ShopPhase::Early;
++                if (is_reward_shop(cards)) {
++                    pick = shop_pick(cards, board, 0, -1);
++                    phase = ShopPhase::PromotionReward;
++                }
++                else if (lv5_mode) {
++                    // 5 本先拿当前货架上的 5 阶主力/6 阶/免费三连；未凑齐精/灵/奥时允许刷新找羁绊，凑齐后停刷只补空位。
++                    pick = shop_pick(cards, board, *gold, available);
++                    phase = ShopPhase::Maxed;
++                    const int deployed_count =
++                        (available >= 0 && available <= board.max_slots)
++                            ? std::max(static_cast<int>(board.occ.size()), board.max_slots - available)
++                            : static_cast<int>(board.occ.size());
++                    const bool has_vacancy = available > 0 || (available < 0 && deployed_count < board.max_slots);
++                    if (!pick && (has_vacancy || !jla_active)) {
++                        pick = early_pick(cards, board, *gold, available, round, prefer_refresh);
++                        phase = ShopPhase::Early;
++                    }
++                }
++                else {
++                    pick = early_pick(cards, board, *gold, available, round, prefer_refresh);
++                    phase = ShopPhase::Early;
++                }
++
++                if (pick) {
++                    LogInfo << "smart buy (lv" << board.shop_level << "):" << pick->name << "tier" << pick->tier
++                            << "cost" << pick->cost;
++                    const auto result = buy_and_deploy(board, *pick, phase);
++                    if (m_bench_shop_unconfirmed) {
++                        return false;
++                    }
++                    if (result == PurchaseResult::Failed) {
++                        skipped_slots.emplace_back(pick->x);
++                    }
++                    else if (result == PurchaseResult::Skipped) {
++                        skipped_slots.emplace_back(pick->x);
++                    }
++                    last_signature.clear();
+                     continue;
+                 }
+-                buy_and_deploy(board, card, ShopPhase::Early);
+-                if (m_bench_shop_unconfirmed) {
+-                    return false;
++
++                // 未凑齐精准/灵巧/奥术任一羁绊且有余钱时，执行有限次刷新找羁绊；凑齐后立刻停刷。
++                if (jla_active || refreshes_used >= effective_max_refresh || *gold < min_refresh_budget) {
++                    break;
+                 }
++                LogInfo << "early JLA-search refresh (lv" << board.shop_level << "), gold" << *gold << "used"
++                        << refreshes_used + 1 << "/" << effective_max_refresh;
++                ProcessTask(*this, { "StrongholdProtocol@RefreshClick" }).run();
++                ++refreshes_used;
++                refreshed = true;
+             }
+         }
+     }
+ 
+     if (shop.maxed) {
++        const int min_refresh_gold = StrongholdProtocol.get_economy(m_simulation_mode).min_gold_to_refresh;
+         // 满级先领赠卡，再按本局偏好购买 V/VI 阶干员。
+         std::string last_signature;
+         std::vector<int> skipped_slots;
+@@ -2110,12 +2914,14 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+                     return std::ranges::any_of(skipped_slots, [&](int x) { return std::abs(c.x - x) < 30; });
+                 });
+             }
+-            const int available = slots_left(image).value_or(-1);
++            const auto cur_slots = slots_left(image);
++            sync_max_slots(board, cur_slots);
++            const int available = cur_slots.value_or(-1);
+             auto phase = ShopPhase::Maxed;
+             auto pick = shop_pick(cards, board, gold.value_or(99), available);
+             if (!pick && gold) {
+                 phase = ShopPhase::FillVacancy;
+-                pick = vacancy_pick(cards, board, *gold, available);
++                pick = vacancy_pick(cards, board, *gold, available, min_refresh_gold);
+             }
+             if (pick) {
+                 LogInfo << (phase == ShopPhase::FillVacancy ? "buy to fill vacancy:" : "buy V/VI:") << pick->name
+@@ -2134,7 +2940,7 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+                 last_signature.clear();
+                 continue;
+             }
+-            if (gold && *gold < MinGoldToRefresh) {
++            if (gold && *gold < min_refresh_gold) {
+                 break;
+             }
+             ProcessTask(*this, { "StrongholdProtocol@RefreshClick" }).run();
+@@ -2153,6 +2959,16 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+     if (m_bench_shop_unconfirmed) {
+         return false;
+     }
++    // 每回合开战前先将后排近战前移填满红门前专属列（path0~path2），
++    // 再把因此或因换人腾出的前排格位（safe0/safe1/rear0/safe2/safe3）用后排远程干员往前补位。
++    if (!need_exit()) {
++        ensure_melee_frontline(board);
++        refill_ranged_frontline(board);
++    }
++    // 第 14 回合（BOSS 回合）准备就绪前，若 path1/path2 仍有空位，将最靠后的高战力干员前移集火打 BOSS。
++    if (round >= 14 && !board.boss_repositioned && !need_exit()) {
++        reposition_for_boss(board);
++    }
+     board.round_done = round;
+     // 等 ｢资金不足｣ 等提示消散，避免挡住准备按钮（≤1.5s）
+     for (int i = 0; i < 8 && !need_exit(); ++i) {
+@@ -2337,7 +3153,7 @@ static std::optional<BenchIdentity> read_bench_identity(const cv::Mat& image, bo
+ }
+ 
+ std::vector<Point> StrongholdProtocolTaskPlugin::ordered_bench(
+-    const BoardState& board,
++    BoardState& board,
+     const cv::Mat& rest,
+     const std::vector<Point>& slots)
+ {
+@@ -2346,23 +3162,53 @@ std::vector<Point> StrongholdProtocolTaskPlugin::ordered_bench(
+         })) {
+         return slots;
+     }
+-    std::vector<std::pair<std::pair<int, bool>, Point>> ranked;
++    std::vector<std::pair<std::tuple<bool, int, bool, int, int>, Point>> ranked;
+     for (const auto& slot : slots) {
+         if (need_exit()) {
+             return {};
+         }
++        // 优先复用 bench_roster 已有缓存，避免为了排序把备战席全员反复点开查看浪费时间。
++        const auto cached = std::ranges::find_if(board.bench_roster, [&](const BenchSlot& entry) {
++            return same_bench_slot(entry.point, slot);
++        });
++        if (cached != board.bench_roster.end() && cached->name) {
++            if (cached->name->empty()) {
++                ranked.push_back({ { false, 0, false, 0, 0 }, slot });
++                continue;
++            }
++            if (cached->rank && !cached->level_unread) {
++                const int prio = StrongholdProtocol.priority(*cached->name);
++                const int eff_tier = prio > 0 ? std::max(cached->rank->tier, 6) : cached->rank->tier;
++                ranked.push_back(
++                    { { cached->rank->elite && cached->rank->tier >= 5, eff_tier, cached->rank->elite, prio,
++                        cached->rank->tier },
++                      slot });
++                continue;
++            }
++        }
+         const auto preview = inspect_bench(slot, ctrler()->get_image());
+         if (m_bench_shop_unconfirmed) {
+             return {};
+         }
+         int tier = 0;
++        int prio = 0;
+         const auto identity = read_bench_identity(preview, false);
+         bool elite = false;
+         if (identity && !identity->name.empty()) {
+             tier = selected_bench_tier(preview, rest, slot);
+-            elite = may_have_bench_elite(board, identity->name) && panel_is_elite(preview, tier).value_or(false);
++            prio = StrongholdProtocol.priority(identity->name);
++            const auto read_elite = (tier >= 5 || may_have_bench_elite(board, identity->name))
++                                        ? panel_is_elite(preview, tier)
++                                        : std::optional<bool> { false };
++            elite = read_elite.value_or(false);
++            if (cached != board.bench_roster.end() && identity->verified && tier > 0) {
++                cached->name = identity->name;
++                cached->rank = DeployRank { tier, elite };
++                cached->level_unread = !read_elite.has_value();
++            }
+         }
+-        ranked.push_back({ { tier, elite }, slot });
++        const int eff_tier = prio > 0 ? std::max(tier, 6) : tier;
++        ranked.push_back({ { elite && tier >= 5, eff_tier, elite, prio, tier }, slot });
+     }
+     std::stable_sort(ranked.begin(), ranked.end(), [](const auto& a, const auto& b) { return a.first > b.first; });
+     std::vector<Point> ordered;
+@@ -2487,11 +3333,12 @@ std::optional<StrongholdProtocolTaskPlugin::DeployTile> StrongholdProtocolTaskPl
+     DeployRank rank,
+     const std::string& opening_tile,
+     int slots,
+-    bool empty_only)
++    bool empty_only,
++    int card_synergy_mask)
+ {
+     const auto& tiles = StrongholdProtocol.get_tiles();
+     const auto role = StrongholdProtocol.get_role(name);
+-    if (slots < 0 || slots > MaxDeploymentSlots || role == battle::Role::Unknown || role == battle::Role::Drone) {
++    if (slots < 0 || slots > board.max_slots || role == battle::Role::Unknown || role == battle::Role::Drone) {
+         return std::nullopt;
+     }
+     const bool medic = role == battle::Role::Medic;
+@@ -2506,32 +3353,73 @@ std::optional<StrongholdProtocolTaskPlugin::DeployTile> StrongholdProtocolTaskPl
+     std::optional<DeployTile> promotion_fallback;
+     std::optional<DeployTile> medic_swap;
+     DeployRank medic_swap_rank { 5, false };
++    const int new_syn = synergy_mask_of(board.synergy_opers, name, card_synergy_mask);
++    const auto before_syn_counts = board_synergy_counts(board.occ, board.synergy_opers);
++    const int before_syn_score = covenant_tier_score(before_syn_counts);
++    const auto simulated_syn_score = [&](const std::string& replace_key) {
++        std::array<int, 3> counts { 0, 0, 0 };
++        std::unordered_set<std::string> seen;
++        const auto add_oper = [&](const std::string& op, int mask) {
++            if (op.empty() || !seen.emplace(op).second) {
++                return;
++            }
++            if (mask & 4) ++counts[0];
++            if (mask & 2) ++counts[1];
++            if (mask & 1) ++counts[2];
++        };
++        for (const auto& [k, entry] : board.occ) {
++            if (k == replace_key) {
++                continue;
++            }
++            add_oper(entry.first, synergy_mask_of(board.synergy_opers, entry.first));
++        }
++        add_oper(name, new_syn);
++        return covenant_tier_score(counts);
++    };
++    const auto tile_power = [&](const std::string& oper_name, DeployRank oper_rank, int extra_syn = 0) {
++        const bool blacklisted = StrongholdProtocol.is_buy_blacklisted(oper_name);
++        const int prio = StrongholdProtocol.priority(oper_name);
++        const int syn = synergy_mask_of(board.synergy_opers, oper_name, extra_syn);
++        const int effective_tier = prio > 0 ? std::max(oper_rank.tier, 6) : oper_rank.tier;
++        const int core_tier = blacklisted ? -1
++                              : (prio > 0 ? 3
++                                          : (StrongholdProtocol.is_tier5_core(oper_name) || board.squad.contains(oper_name)
++                                                 ? 2
++                                                 : (syn > 0 ? 1 : 0)));
++        // 保护 V/VI 阶精锐；7 大顶级优先（含 5 阶火陈/维什戴尔/圣聆初雪）视同 VI 阶且高于普通 VI 阶；
++        // 其余普通 VI 阶 > 普通 V 阶；同阶按主力/自选 > 灵巧(8) > 精准(4) > 奥术(2) > 迅捷(1) > 无羁绊；黑名单垫底。
++        return std::tuple { !blacklisted, oper_rank.elite && oper_rank.tier >= 5, effective_tier, oper_rank.elite,
++                            core_tier,    prio,                                   syn };
++    };
++    const auto new_power = tile_power(name, rank, card_synergy_mask);
+     const bool melee = opening_front_priority(name) > 0;
+-    const auto pick_group = [&](const std::string& group,
+-                                const std::vector<Point>& points) -> std::optional<DeployTile> {
+-        std::optional<DeployTile> promotion;
+-        std::optional<DeployTile> swap;
+-        auto weakest = rank;
++    std::optional<DeployTile> best_swap;
++    int best_syn_score = -1;
++    std::optional<std::remove_const_t<decltype(new_power)>> weakest;
++    const auto scan_group = [&](const std::string& group,
++                                const std::vector<StrongholdTile>& points) -> std::optional<DeployTile> {
+         for (size_t i = 0; i < points.size(); ++i) {
+-            DeployTile tile { group + std::to_string(i), points[i] };
++            if (melee && points[i].high_ground) {
++                continue;
++            }
++            DeployTile tile { group + std::to_string(i), points[i].point, points[i].dir };
+             if (board.unconfirmed_tiles.contains(tile.key) || (!opening_tile.empty() && tile.key != opening_tile)) {
+                 continue;
+             }
+-            if (tile.key == "path0" && !melee && (opening_tile.empty() || role == battle::Role::Medic)) {
++            if (group == "path" && !melee) {
+                 continue;
+             }
+             const auto occupant = board.occ.find(tile.key);
+             if (board.promotion_tiles.contains(tile.key)) {
+-                // 合成素材可能还占着该格。优先用本组已知空格，仅在有名额且能辨认原干员时试放。
+-                if (!promotion && slots > 0 && !field && !(empty_only && board.unknown_displaced) &&
++                // 合成素材可能还占着该格。优先用已知空格，仅在有名额且能辨认原干员时记为候选。
++                if (!promotion_fallback && slots > 0 && !field && !(empty_only && board.unknown_displaced) &&
+                     occupant != board.occ.end()) {
+                     const auto& [old_name, old_tier] = occupant->second;
+-                    // 配对格恰有一个空位。试放换下精锐时，名额会确认另一空格，供精锐补位。
+                     const auto old_role = StrongholdProtocol.get_role(old_name);
+                     if (old_role != battle::Role::Unknown && old_role != battle::Role::Drone &&
+                         old_role != battle::Role::Medic && old_tier > 0 &&
+                         (board.promotion_partners.contains(tile.key) || rank >= DeployRank { old_tier, false })) {
+-                        promotion = tile;
++                        promotion_fallback = tile;
+                     }
+                 }
+                 continue;
+@@ -2548,9 +3436,7 @@ std::optional<StrongholdProtocolTaskPlugin::DeployTile> StrongholdProtocolTaskPl
+             const auto& [old_name, old_tier] = occupant->second;
+             const auto old_role = StrongholdProtocol.get_role(old_name);
+             const DeployRank old_rank { old_tier, board.elite_tiles.contains(tile.key) };
+-            if (old_tier <= 0 || old_role == battle::Role::Unknown || old_role == battle::Role::Drone ||
+-                ((rank.elite || old_rank.elite) && rank < old_rank) ||
+-                (old_tier >= 5 && ((!rank.elite && !old_rank.elite) || rank <= old_rank))) {
++            if (old_tier <= 0 || old_role == battle::Role::Unknown || old_role == battle::Role::Drone) {
+                 continue;
+             }
+             if (old_role == battle::Role::Medic) {
+@@ -2568,38 +3454,61 @@ std::optional<StrongholdProtocolTaskPlugin::DeployTile> StrongholdProtocolTaskPl
+                 }
+                 continue;
+             }
+-            if (group == "path" && melee && (!old_melee || tier >= 5)) {
+-                // 堵路格按接敌顺序补强。新近战接替低阶远程，高阶近战也接替低阶近战。
+-                return tile;
++            const int after_syn_score = simulated_syn_score(tile.key);
++            const bool old_blacklisted = StrongholdProtocol.is_buy_blacklisted(old_name);
++            if (!old_blacklisted && after_syn_score < before_syn_score) {
++                // 羁绊成型大于干员等级：严禁替换会拆掉或降级已成型「灵巧/精准/奥术/迅捷」羁绊的干员。
++                continue;
+             }
+-            const bool keep_melee = group == "path" || (group == "rear" && tier < 5);
+-            if ((!melee && old_melee && keep_melee) || (melee && !old_melee && group == "safe")) {
++            const auto old_power = tile_power(old_name, old_rank);
++            const bool upgrades_synergy = after_syn_score > before_syn_score && !(old_rank.elite && old_rank.tier >= 5);
++            // 红框堵门位（path0）优先放近战：若当前占着非近战且非 5/6 阶精锐，新来的真近战可直接接管 path0。
++            const bool melee_claims_path =
++                group == "path" && melee && !old_melee && !(old_rank.elite && old_rank.tier >= 5);
++            if (!upgrades_synergy && !melee_claims_path && old_power >= new_power) {
+                 continue;
+             }
+-            if (old_rank < weakest) {
+-                weakest = old_rank;
+-                swap = tile;
++            const bool keep_melee = group == "path" || (group == "rear" && tier < 5);
++            const bool priority_override =
++                StrongholdProtocol.priority(name) > 0 && StrongholdProtocol.priority(old_name) == 0;
++            if (!upgrades_synergy && !melee_claims_path && !priority_override &&
++                !(group == "path" && melee && (!old_melee || tier >= 5)) && tier <= old_tier &&
++                ((!melee && old_melee && keep_melee) || (melee && !old_melee && group == "safe"))) {
++                continue;
+             }
+-        }
+-        if (empty_only) {
+-            // 先看其余职业兼容的已知空格，避免为补位换下仍留在合成格中的干员。
+-            if (!promotion_fallback) {
+-                promotion_fallback = promotion;
++            const bool better_swap = !best_swap || after_syn_score > best_syn_score ||
++                                     (after_syn_score == best_syn_score && old_power < *weakest);
++            if (better_swap) {
++                best_syn_score = after_syn_score;
++                weakest = old_power;
++                best_swap = tile;
+             }
+-            return std::nullopt;
+         }
+-        return promotion ? promotion : swap;
++        return std::nullopt;
+     };
+-    if (auto tile = melee ? pick_group("path", tiles.path) : pick_group("safe", tiles.safe)) {
++    // 空格严格按职业与从右到左顺序优先返回；满员换人则跨全组（含 extra_safe）挑全局最弱位，避免放过扩展位上的 1 阶低星而误换主力。
++    if (auto tile = melee ? scan_group("path", tiles.path) : scan_group("safe", tiles.safe)) {
+         return tile;
+     }
+-    if (auto tile = pick_group("rear", tiles.rear)) {
++    if (auto tile = scan_group("rear", tiles.rear)) {
+         return tile;
+     }
+-    if (auto tile = melee ? pick_group("safe", tiles.safe) : pick_group("path", tiles.path)) {
++    if (auto tile = melee ? scan_group("safe", tiles.safe) : scan_group("path", tiles.path)) {
+         return tile;
+     }
+-    return empty_only ? promotion_fallback : medic_swap;
++    const bool has_extra_occ = std::ranges::any_of(board.occ, [](const auto& e) { return e.first.starts_with("extra"); });
++    if (!tiles.extra_safe.empty() && (board.max_slots > 8 || has_extra_occ)) {
++        if (auto tile = scan_group("extra", tiles.extra_safe)) {
++            return tile;
++        }
++    }
++    if (empty_only) {
++        return promotion_fallback;
++    }
++    if (promotion_fallback) {
++        return promotion_fallback;
++    }
++    return best_swap ? best_swap : medic_swap;
+ }
+ 
+ std::optional<StrongholdProtocolTaskPlugin::DeployTile> StrongholdProtocolTaskPlugin::known_empty_tile(
+@@ -2608,7 +3517,7 @@ std::optional<StrongholdProtocolTaskPlugin::DeployTile> StrongholdProtocolTaskPl
+     DeployRank rank,
+     int slots)
+ {
+-    if (slots <= 0 || std::ssize(board.occ) + slots != MaxDeploymentSlots) {
++    if (slots <= 0 || std::ssize(board.occ) + slots != board.max_slots) {
+         return std::nullopt;
+     }
+     const auto tile = choose_tile(board, name, rank, {}, slots, true);
+@@ -2616,8 +3525,10 @@ std::optional<StrongholdProtocolTaskPlugin::DeployTile> StrongholdProtocolTaskPl
+     return tile && !board.promotion_tiles.contains(tile->key) ? tile : std::nullopt;
+ }
+ 
+-StrongholdProtocolTaskPlugin::Placement
+-    StrongholdProtocolTaskPlugin::drag_from_bench(const Point& bench, const Point& tile)
++StrongholdProtocolTaskPlugin::Placement StrongholdProtocolTaskPlugin::drag_from_bench(
++    const Point& bench,
++    const Point& tile,
++    StrongholdDirection dir)
+ {
+     if (!swipe_from_bench(bench, tile)) {
+         return Placement::Unconfirmed;
+@@ -2625,11 +3536,11 @@ StrongholdProtocolTaskPlugin::Placement
+     for (int i = 0; i < 10 && !need_exit(); ++i) {
+         sleep(200);
+         if (has_facing_cancel(ctrler()->get_image(), tile)) {
+-            if (set_facing(tile)) {
++            if (set_facing(tile, dir)) {
+                 m_last_tile.reset();
+                 return Placement::Confirmed;
+             }
+-            m_last_tile = tile;
++            m_last_tile = StrongholdTile { tile, dir };
+             return Placement::FacingPending;
+         }
+     }
+@@ -2651,7 +3562,7 @@ std::optional<StrongholdProtocolTaskPlugin::BoardDrop> StrongholdProtocolTaskPlu
+             slot = { slot.point, std::nullopt, std::nullopt };
+         }
+     }
+-    const auto placement = drag_from_bench(bench, tile.point);
++    const auto placement = drag_from_bench(bench, tile.point, tile.dir);
+     auto after = ctrler()->get_image();
+     auto remaining = slots_left(after);
+     const auto valid_capacity = [&] {
+@@ -2668,7 +3579,7 @@ std::optional<StrongholdProtocolTaskPlugin::BoardDrop> StrongholdProtocolTaskPlu
+         }
+     }
+     if (placement == Placement::Unconfirmed && slots > 0 && remaining == slots &&
+-        std::ssize(board.occ) + slots == MaxDeploymentSlots && !board.occ.contains(tile.key) &&
++        std::ssize(board.occ) + slots == board.max_slots && !board.occ.contains(tile.key) &&
+         board.unconfirmed_tiles.empty() && board.promotion_tiles.empty() && !board.unknown_displaced && !need_exit() &&
+         is_bench_shop(after) && bench_badge_at(after, bench)) {
+         // 已知空格没有消耗名额，原席仍是同一干员时，回合内可重新尝试这个格子。
+@@ -2740,13 +3651,24 @@ bool StrongholdProtocolTaskPlugin::can_sell_displaced_non_medic(
+     const std::string& name,
+     DeployRank rank)
+ {
+-    return !is_medic(name) && rank.tier > 0 && rank.tier < 5 && !rank.elite && StrongholdProtocol.priority(name) == 0 &&
+-           BattleData.get_all_oper_names().contains(name) && !BattleData.find_first_oper(battle::Role::Drone, name) &&
+-           !board.unknown_displaced && board.displaced.count(name) == 1 &&
+-           std::ranges::count(board.bench_roster, name, &BenchSlot::name) <= 1 &&
+-           std::ranges::none_of(
+-               board.bench_known,
+-               [&](const auto& copy) { return copy.name == name; }) &&
++    if (is_medic(name) || rank.tier <= 0 || rank.elite || StrongholdProtocol.priority(name) > 0 ||
++        !BattleData.get_all_oper_names().contains(name) || BattleData.find_first_oper(battle::Role::Drone, name)) {
++        return false;
++    }
++    if (std::ranges::any_of(board.bench_known, [&](const auto& copy) { return copy.name == name; })) {
++        return false;
++    }
++    // 1~4 阶被换下的非精锐杂卡随时可卖（即使存在 unknown_displaced 或多份同名也清理，避免把替补席占满）；
++    // 5~6 阶非顶级非精锐仅在 6 本且替补席已较满（>= 5 人）时允许清理，防止替补席爆仓。
++    if (rank.tier < 5) {
++        if (board.shop_level < 5 &&
++            std::ranges::any_of(board.occ, [&](const auto& entry) { return entry.second.first == name; })) {
++            return false;
++        }
++        return true;
++    }
++    return board.shop_level >= 6 && board.bench_roster.size() >= 5 && !StrongholdProtocol.is_tier5_core(name) &&
++           board.displaced.contains(name) &&
+            std::ranges::none_of(board.occ, [&](const auto& entry) { return entry.second.first == name; });
+ }
+ 
+@@ -2759,7 +3681,8 @@ bool StrongholdProtocolTaskPlugin::sell_displaced(
+ {
+     const auto [name, rank] = *copy;
+     const bool replaced_medic = can_sell_replaced_medic(board, name, rank);
+-    const int tier = panel_tier(preview);
++    const int prts_tier = StrongholdProtocol.oper_tier(name);
++    const int tier = prts_tier > 0 ? prts_tier : panel_tier(preview);
+     if ((tier && rank.tier && tier != rank.tier) || (!replaced_medic && (!tier || !rank.tier))) {
+         return false;
+     }
+@@ -2787,14 +3710,17 @@ bool StrongholdProtocolTaskPlugin::sell_displaced(
+     OCRer drawer(shop);
+     drawer.set_task_info("StrongholdProtocol@ShopExpanded");
+     const auto buttons = drawer.analyze();
++    const auto current_gold = read_gold_once(shop);
+     if (!buttons || !sell.include(buttons->front().rect) ||
+         !has_bench_control(shop, "StrongholdProtocol@ReadyButton") ||
+-        read_number(shop, "StrongholdProtocol@ShopGoldWideOcr") != gold || need_exit() ||
++        (current_gold && *current_gold != gold) || need_exit() ||
+         !swipe_from_bench(bench, { sell.x + sell.width / 2, sell.y + sell.height / 2 })) {
+         return false;
+     }
+     // 发出手势就核销退场记录。原席是否还在由下次方牌检测确认，其他席位的身份仍然有效。
+-    board.displaced.erase(copy);
++    if (copy != board.displaced.end()) {
++        board.displaced.erase(copy);
++    }
+     for (auto& slot : board.bench_roster) {
+         if (same_bench_slot(slot.point, bench)) {
+             slot = { slot.point, std::nullopt, std::nullopt };
+@@ -2818,6 +3744,480 @@ bool StrongholdProtocolTaskPlugin::sell_displaced(
+     return true;
+ }
+ 
++bool StrongholdProtocolTaskPlugin::try_sell_displaced_for_upgrade(
++    BoardState& board,
++    const cv::Mat& image,
++    int gold)
++{
++    if (board.unknown_displaced || board.displaced.empty() || m_bench_shop_unconfirmed) {
++        return false;
++    }
++    const auto slots = detect_bench_opers(image);
++    for (const auto& pt : slots) {
++        if (need_exit() || m_bench_shop_unconfirmed) {
++            return false;
++        }
++        const auto preview = inspect_bench(pt, ctrler()->get_image());
++        if (m_bench_shop_unconfirmed) {
++            return false;
++        }
++        const auto identity = read_bench_identity(preview, false);
++        if (!identity || !identity->verified || identity->name.empty()) {
++            continue;
++        }
++        const auto [first, last] = board.displaced.equal_range(identity->name);
++        if (first == last || !can_sell_displaced_non_medic(board, identity->name, first->second)) {
++            continue;
++        }
++        if (sell_displaced(board, first, pt, gold, preview)) {
++            LogInfo << __FUNCTION__ << "sold displaced op to fund upgrade:" << identity->name;
++            return true;
++        }
++    }
++    return false;
++}
++
++static std::optional<Point> tile_drag_point(const std::string& key)
++{
++    const auto& tiles = StrongholdProtocol.get_tiles();
++    const auto lookup = [&](const std::string& prefix, const std::vector<StrongholdTile>& vec) -> std::optional<Point> {
++        if (!key.starts_with(prefix)) {
++            return std::nullopt;
++        }
++        int idx = -1;
++        if (!utils::chars_to_number<int, true>(key.substr(prefix.size()), idx) || idx < 0 ||
++            static_cast<size_t>(idx) >= vec.size()) {
++            return std::nullopt;
++        }
++        return vec[static_cast<size_t>(idx)].point;
++    };
++    if (auto p = lookup("path", tiles.path)) return p;
++    if (auto p = lookup("rear", tiles.rear)) return p;
++    if (auto p = lookup("safe", tiles.safe)) return p;
++    if (auto p = lookup("extra", tiles.extra_safe)) return p;
++    return std::nullopt;
++}
++
++static Point board_prep_point(const Point& drag_pt)
++{
++    // 商店展开静止休整视角精确映射（经 1280×720 实测全 13 格像素对齐校准，误差 ≤2px）。
++    const int x = static_cast<int>(std::lround(528.0 + (drag_pt.x - 564.0) * (272.0 / 308.0)));
++    const int y = static_cast<int>(std::lround(182.0 + (drag_pt.y - 233.0) * (113.0 / 132.0)));
++    return { x, y };
++}
++
++bool StrongholdProtocolTaskPlugin::sell_board_oper(BoardState& board, const std::string& key, int& cur_gold)
++{
++    const auto it = board.occ.find(key);
++    if (it == board.occ.end() || board.unconfirmed_tiles.contains(key) || board.promotion_tiles.contains(key) ||
++        board.elite_tiles.contains(key) || need_exit()) {
++        return false;
++    }
++    const auto [name, tier] = it->second;
++    if (is_medic(name)) {
++        return false;
++    }
++    const auto drag_pt = tile_drag_point(key);
++    if (!drag_pt) {
++        return false;
++    }
++    const Rect sell = task_roi("StrongholdProtocol@Roi@ShopSell");
++    const Point sell_center { sell.x + sell.width / 2, sell.y + sell.height / 2 };
++    const auto shop_img = ctrler()->get_image();
++    OCRer drawer(shop_img);
++    drawer.set_task_info("StrongholdProtocol@ShopExpanded");
++    const auto buttons = drawer.analyze();
++    if (!buttons || !sell.include(buttons->front().rect) ||
++        !has_bench_control(shop_img, "StrongholdProtocol@ReadyButton")) {
++        return false;
++    }
++    const auto slots_before = slots_left(shop_img);
++    const Point start = board_prep_point(*drag_pt);
++    LogInfo << __FUNCTION__ << "selling board op" << name << "tier" << tier << "from" << key << start << "to sell zone"
++            << sell_center;
++    if (!swipe_from_bench(start, sell_center)) {
++        return false;
++    }
++    sleep(800);
++    const auto after_img = ctrler()->get_image();
++    const auto after_gold = read_gold(after_img);
++    const auto slots_after = slots_left(after_img);
++    const bool confirmed =
++        (after_gold && *after_gold > cur_gold) || (slots_before && slots_after && *slots_after > *slots_before);
++    if (!confirmed) {
++        LogWarn << __FUNCTION__ << "board sale unconfirmed for" << name << key;
++        return false;
++    }
++    board.occ.erase(key);
++    board.elite_tiles.erase(key);
++    if (auto held = board.purchases.find(name); held != board.purchases.end() && held->second.unmerged > 0) {
++        --held->second.unmerged;
++    }
++    LogInfo << "sold board operator:" << name << "tier" << tier << "from" << key << "gold" << cur_gold << "->"
++            << after_gold.value_or(cur_gold + 1);
++    cur_gold = after_gold.value_or(cur_gold + 1);
++    return true;
++}
++
++bool StrongholdProtocolTaskPlugin::try_sell_board_for_upgrade(BoardState& board, int gold, int deficit)
++{
++    if (deficit <= 0 || deficit > 2 || m_bench_shop_unconfirmed || board.occ.size() < 5 ||
++        !has_jla_synergy(board.occ, board.synergy_opers)) {
++        return false;
++    }
++
++    struct Victim
++    {
++        std::string key;
++        std::string name;
++        int tier = 0;
++        int syn = 0;
++        Point drag_pt;
++    };
++    std::vector<Victim> candidates;
++    for (const auto& [key, entry] : board.occ) {
++        const auto& [name, tier] = entry;
++        if (key.starts_with("path") || board.unconfirmed_tiles.contains(key) || board.promotion_tiles.contains(key) ||
++            board.unread_level_tiles.contains(key) || board.elite_tiles.contains(key)) {
++            continue;
++        }
++        if (tier <= 0 || tier >= 5 || is_medic(name) || StrongholdProtocol.priority(name) > 0 ||
++            StrongholdProtocol.is_tier5_core(name)) {
++            continue;
++        }
++        const auto pt = tile_drag_point(key);
++        if (!pt) {
++            continue;
++        }
++        candidates.push_back({ key, name, tier, synergy_mask_of(board.synergy_opers, name), *pt });
++    }
++    // 低阶优先，其次无羁绊优先，其次最靠左（x 最小）优先。
++    std::ranges::sort(candidates, [](const Victim& a, const Victim& b) {
++        return std::tuple { a.tier, a.syn, a.drag_pt.x } < std::tuple { b.tier, b.syn, b.drag_pt.x };
++    });
++
++    const int before_score = covenant_tier_score(board_synergy_counts(board.occ, board.synergy_opers));
++    auto sim_occ = board.occ;
++    std::vector<Victim> selected;
++    for (const auto& cand : candidates) {
++        if (static_cast<int>(selected.size()) >= deficit) {
++            break;
++        }
++        auto next_occ = sim_occ;
++        next_occ.erase(cand.key);
++        if (next_occ.size() < 3) {
++            break;
++        }
++        const auto next_counts = board_synergy_counts(next_occ, board.synergy_opers);
++        const bool next_jla = next_counts[0] >= 3 || next_counts[1] >= 2;
++        if (next_jla && covenant_tier_score(next_counts) >= before_score) {
++            sim_occ = std::move(next_occ);
++            selected.push_back(cand);
++        }
++    }
++    // 必须能安全凑齐所需张数才动手卖，避免差 2 块时只卖了 1 个却仍升不了本。
++    if (static_cast<int>(selected.size()) < deficit) {
++        return false;
++    }
++
++    int cur_gold = gold;
++    int sold_count = 0;
++    for (const auto& victim : selected) {
++        if (!sell_board_oper(board, victim.key, cur_gold)) {
++            break;
++        }
++        ++sold_count;
++    }
++    return sold_count > 0;
++}
++
++void StrongholdProtocolTaskPlugin::ensure_melee_frontline(BoardState& board)
++{
++    const auto& path_tiles = StrongholdProtocol.get_tiles().path;
++    if (path_tiles.empty() || m_bench_shop_unconfirmed || need_exit()) {
++        return;
++    }
++    const auto is_empty_path = [&](const std::string& pkey) {
++        return !board.occ.contains(pkey) && !board.unconfirmed_tiles.contains(pkey) &&
++               !board.promotion_tiles.contains(pkey);
++    };
++    std::vector<DeployTile> empty_paths;
++    for (size_t i = 0; i < path_tiles.size(); ++i) {
++        const std::string pkey = "path" + std::to_string(i);
++        if (is_empty_path(pkey)) {
++            empty_paths.push_back({ pkey, path_tiles[i].point, path_tiles[i].dir });
++        }
++    }
++    if (empty_paths.empty()) {
++        return;
++    }
++
++    struct MeleeOnBoard
++    {
++        std::string key;
++        std::string name;
++        int tier = 0;
++        bool elite = false;
++        int prio = 0;
++        int front_prio = 0;
++        Point drag_pt;
++    };
++    auto collect_melee = [&](bool from_path_only) {
++        std::vector<MeleeOnBoard> list;
++        for (const auto& [key, entry] : board.occ) {
++            const bool in_path = key.starts_with("path");
++            if (in_path != from_path_only) {
++                continue;
++            }
++            if (board.unconfirmed_tiles.contains(key) || board.promotion_tiles.contains(key)) {
++                continue;
++            }
++            const auto& [name, tier] = entry;
++            const int fp = opening_front_priority(name);
++            if (fp <= 0) {
++                continue;
++            }
++            const auto pt = tile_drag_point(key);
++            if (!pt) {
++                continue;
++            }
++            list.push_back({ key, name, tier, board.elite_tiles.contains(key), StrongholdProtocol.priority(name), fp, *pt });
++        }
++        std::ranges::sort(list, [](const MeleeOnBoard& a, const MeleeOnBoard& b) {
++            return std::tuple { a.elite, a.tier, a.prio, a.front_prio } >
++                   std::tuple { b.elite, b.tier, b.prio, b.front_prio };
++        });
++        return list;
++    };
++
++    const auto move_melee = [&](const MeleeOnBoard& src, const DeployTile& dst) {
++        const Point start = board_prep_point(src.drag_pt);
++        LogInfo << "moving melee to front column:" << src.name << src.key << start << "->" << dst.key << dst.point;
++        const auto placement = drag_from_bench(start, dst.point, dst.dir);
++        if (placement == Placement::Confirmed) {
++            board.occ[dst.key] = { src.name, src.tier };
++            board.occ.erase(src.key);
++            if (board.elite_tiles.erase(src.key) > 0) {
++                board.elite_tiles.emplace(dst.key);
++            }
++            if (board.unread_level_tiles.erase(src.key) > 0) {
++                board.unread_level_tiles.emplace(dst.key);
++            }
++            sleep(350);
++            return true;
++        }
++        LogWarn << "melee front move unconfirmed:" << src.name << src.key << "->" << dst.key;
++        return false;
++    };
++
++    // 1. 先把站在非 path 列（extra/safe/rear）的近战干员依次前移填满 path0 -> path1 -> path2。
++    auto back_melees = collect_melee(false);
++    size_t src_idx = 0;
++    for (const auto& dst : empty_paths) {
++        if (need_exit() || !is_empty_path(dst.key)) {
++            continue;
++        }
++        while (src_idx < back_melees.size() && !need_exit()) {
++            const auto& src = back_melees[src_idx++];
++            if (!board.occ.contains(src.key)) {
++                continue;
++            }
++            if (move_melee(src, dst)) {
++                break;
++            }
++        }
++    }
++
++    // 2. 若右上红门正前方的 path0 仍然空着，但 path1/path2 上有近战，将最强近战上移占住 path0。
++    if (!need_exit() && is_empty_path("path0")) {
++        const auto path_melees = collect_melee(true);
++        const DeployTile path0_tile { "path0", path_tiles[0].point, path_tiles[0].dir };
++        for (const auto& src : path_melees) {
++            if (src.key == "path0" || !board.occ.contains(src.key)) {
++                continue;
++            }
++            if (move_melee(src, path0_tile)) {
++                break;
++            }
++        }
++    }
++}
++
++void StrongholdProtocolTaskPlugin::refill_ranged_frontline(BoardState& board)
++{
++    if (m_bench_shop_unconfirmed || need_exit()) {
++        return;
++    }
++    // 远程干员从前到后的完整格位优先级（严禁进入 path0~path2）：
++    // 近战前移或换人卖卡腾出前排格位后，把站在更靠后格位的远程主力往前补位，避免浪费输出射程。
++    const std::array<std::string, 10> ordered_keys {{
++        "safe0", "safe1", "rear0", "safe2", "safe3", "safe4", "safe5", "extra0", "extra1", "extra2"
++    }};
++    auto rank_of_key = [&](const std::string& key) -> int {
++        for (size_t i = 0; i < ordered_keys.size(); ++i) {
++            if (ordered_keys[i] == key) {
++                return static_cast<int>(i);
++            }
++        }
++        return -1;
++    };
++    const auto is_empty_ranged_tile = [&](const std::string& key) {
++        return !board.occ.contains(key) && !board.unconfirmed_tiles.contains(key) &&
++               !board.promotion_tiles.contains(key);
++    };
++
++    // 按从前到后检查前 7 个主力格位（safe0~safe5, rear0），若为空则从更靠后的格位挑最强远程干员前移补位。
++    for (size_t dst_rank = 0; dst_rank < 7 && !need_exit(); ++dst_rank) {
++        const std::string& dst_key = ordered_keys[dst_rank];
++        if (!is_empty_ranged_tile(dst_key)) {
++            continue;
++        }
++        const auto dst_pt = tile_drag_point(dst_key);
++        if (!dst_pt) {
++            continue;
++        }
++        struct RangedCandidate
++        {
++            std::string key;
++            std::string name;
++            int tier = 0;
++            bool elite = false;
++            bool non_medic = true;
++            int prio = 0;
++            int src_rank = 0;
++            Point drag_pt;
++        };
++        std::vector<RangedCandidate> candidates;
++        for (const auto& [src_key, entry] : board.occ) {
++            const int sr = rank_of_key(src_key);
++            if (sr <= static_cast<int>(dst_rank) || board.unconfirmed_tiles.contains(src_key) ||
++                board.promotion_tiles.contains(src_key)) {
++                continue;
++            }
++            const auto& [name, tier] = entry;
++            // 只移动远程/非近战干员（近战由 ensure_melee_frontline 负责往 path 列前移）。
++            if (opening_front_priority(name) > 0) {
++                continue;
++            }
++            const auto spt = tile_drag_point(src_key);
++            if (!spt) {
++                continue;
++            }
++            candidates.push_back({ src_key,
++                                   name,
++                                   tier,
++                                   board.elite_tiles.contains(src_key),
++                                   !is_medic(name),
++                                   StrongholdProtocol.priority(name),
++                                   sr,
++                                   *spt });
++        }
++        if (candidates.empty()) {
++            continue;
++        }
++        // 优先把靠后排的高战力非医疗输出（精二 > 高阶 > 顶级优先 > 越靠后越优先）拉到空出的前排位。
++        std::ranges::sort(candidates, [](const RangedCandidate& a, const RangedCandidate& b) {
++            return std::tuple { a.non_medic, a.elite, a.tier, a.prio, a.src_rank } >
++                   std::tuple { b.non_medic, b.elite, b.tier, b.prio, b.src_rank };
++        });
++        for (const auto& src : candidates) {
++            if (need_exit() || !board.occ.contains(src.key)) {
++                continue;
++            }
++            const Point start = board_prep_point(src.drag_pt);
++            LogInfo << "refilling empty front tile with ranged:" << src.name << src.key << start << "->" << dst_key
++                    << *dst_pt;
++            const auto placement = drag_from_bench(start, *dst_pt, StrongholdDirection::Right);
++            if (placement == Placement::Confirmed) {
++                board.occ[dst_key] = { src.name, src.tier };
++                board.occ.erase(src.key);
++                if (board.elite_tiles.erase(src.key) > 0) {
++                    board.elite_tiles.emplace(dst_key);
++                }
++                if (board.unread_level_tiles.erase(src.key) > 0) {
++                    board.unread_level_tiles.emplace(dst_key);
++                }
++                sleep(350);
++                break;
++            }
++            LogWarn << "ranged front refill unconfirmed:" << src.name << src.key << "->" << dst_key;
++        }
++    }
++}
++
++void StrongholdProtocolTaskPlugin::reposition_for_boss(BoardState& board)
++{
++    board.boss_repositioned = true;
++    // 方案 A：第 14 回合 BOSS 前，若 path1/path2 仍有空位（未被近战占满），将最靠左（Col 4 扩展位优先，其次 safe5/safe4）
++    // 的高战力非医疗干员前移至 path1 [883, 297] 与 path2 [894, 365] 集火打 BOSS。
++    const std::array<DeployTile, 2> targets {{
++        DeployTile { "path1", Point { 883, 297 }, StrongholdDirection::Right },
++        DeployTile { "path2", Point { 894, 365 }, StrongholdDirection::Right },
++    }};
++    struct BackOper
++    {
++        std::string key;
++        std::string name;
++        int tier = 0;
++        bool elite = false;
++        int prio = 0;
++        int col_priority = 0; // Col 4（extra0/1/2、safe5）最远优先前移，其次 Col 5（safe4）
++        Point drag_pt;
++    };
++    const std::array<std::pair<std::string, int>, 5> back_keys {{
++        { "extra2", 2 },
++        { "extra1", 2 },
++        { "extra0", 2 },
++        { "safe5", 2 },
++        { "safe4", 1 },
++    }};
++    std::vector<BackOper> sources;
++    for (const auto& [key, col_prio] : back_keys) {
++        const auto it = board.occ.find(key);
++        if (it == board.occ.end() || board.unconfirmed_tiles.contains(key) || board.promotion_tiles.contains(key)) {
++            continue;
++        }
++        const auto& [name, tier] = it->second;
++        if (is_medic(name)) {
++            continue;
++        }
++        const auto drag_pt = tile_drag_point(key);
++        if (!drag_pt) {
++            continue;
++        }
++        sources.push_back(
++            { key, name, tier, board.elite_tiles.contains(key), StrongholdProtocol.priority(name), col_prio, *drag_pt });
++    }
++    // 优先把 Col 4 最远格的高阶/精二主力拉到红门前输出，再顺延 Col 5。
++    std::ranges::sort(sources, [](const BackOper& a, const BackOper& b) {
++        return std::tuple { a.col_priority, a.elite, a.tier, a.prio } >
++               std::tuple { b.col_priority, b.elite, b.tier, b.prio };
++    });
++
++    size_t src_idx = 0;
++    for (const auto& dst : targets) {
++        if (need_exit() || board.occ.contains(dst.key)) {
++            continue;
++        }
++        while (src_idx < sources.size() && !need_exit()) {
++            const auto& src = sources[src_idx++];
++            const Point start = board_prep_point(src.drag_pt);
++            LogInfo << "boss forward reposition:" << src.name << src.key << start << "->" << dst.key << dst.point;
++            const auto placement = drag_from_bench(start, dst.point, dst.dir);
++            if (placement == Placement::Confirmed) {
++                board.occ[dst.key] = { src.name, src.tier };
++                board.occ.erase(src.key);
++                if (board.elite_tiles.erase(src.key) > 0) {
++                    board.elite_tiles.emplace(dst.key);
++                }
++                sleep(400);
++                break;
++            }
++            LogWarn << "boss forward reposition unconfirmed:" << src.name << src.key << "->" << dst.key;
++        }
++    }
++}
++
+ void StrongholdProtocolTaskPlugin::handle_displaced(BoardState& board, BoardDrop drop, cv::Mat before, Point bench)
+ {
+     // 补位只试空格或合成待核格。每次试放都会核实一个格位，因此不会在已知占位之间反复交换。
+@@ -2834,6 +4234,7 @@ void StrongholdProtocolTaskPlugin::handle_displaced(BoardState& board, BoardDrop
+             return;
+         }
+         const auto gold = empty ? std::optional<int> {} : read_gold(drop.after);
++        // 换下来的低阶无用干员只要没有空位可补，立刻直接卖掉回本并腾空替补席（不再局限于金币 2~3）。
+         if (!empty && !gold) {
+             return;
+         }
+@@ -2866,7 +4267,8 @@ void StrongholdProtocolTaskPlugin::handle_displaced(BoardState& board, BoardDrop
+                 }
+                 continue;
+             }
+-            const int tier = selected_bench_tier(preview, drop.after, candidate);
++            const int prts_tier = StrongholdProtocol.oper_tier(name);
++            const int tier = prts_tier > 0 ? prts_tier : selected_bench_tier(preview, drop.after, candidate);
+             const auto elite = rank.elite || may_have_bench_elite(board, name) ? panel_is_elite(preview, tier) : false;
+             if (tier != rank.tier || elite != rank.elite || need_exit()) {
+                 LogInfo << "unverified displaced operator on bench:" << name << candidate;
+@@ -2907,10 +4309,15 @@ std::optional<Point> StrongholdProtocolTaskPlugin::deploy_from_bench(
+     }
+     const auto before_deploy = ctrler()->get_image();
+     const auto slots0 = slots_left(before_deploy);
++    sync_max_slots(board, slots0);
+     const auto& tiles = StrongholdProtocol.get_tiles();
+-    if (slots0 == 0 && board.promotion_tiles.empty() && board.displaced.empty() && board.elite_tiles.empty() &&
+-        board.occ.size() == tiles.path.size() + tiles.safe.size() + tiles.rear.size() &&
+-        std::ranges::all_of(board.occ, [](const auto& entry) { return entry.second.second >= 5; }) &&
++    const size_t total_tiles =
++        tiles.path.size() + tiles.safe.size() + tiles.rear.size() + (board.max_slots > 8 ? tiles.extra_safe.size() : 0);
++    if (slots0 == 0 && board.promotion_tiles.empty() && board.displaced.empty() &&
++        board.occ.size() >= total_tiles &&
++        std::ranges::all_of(board.occ, [&](const auto& entry) {
++            return entry.second.second >= 6 && board.elite_tiles.contains(entry.first);
++        }) &&
+         std::ranges::none_of(board.purchases, [](const auto& bought) { return bought.second.promotions > 0; })) {
+         return std::nullopt;
+     }
+@@ -2941,7 +4348,8 @@ std::optional<Point> StrongholdProtocolTaskPlugin::deploy_from_bench(
+         }
+         return std::nullopt;
+     }
+-    const int observed_tier = selected_bench_tier(preview, before_deploy, bench);
++    const int prts_tier = StrongholdProtocol.oper_tier(name);
++    const int observed_tier = prts_tier > 0 ? prts_tier : selected_bench_tier(preview, before_deploy, bench);
+     auto known = std::ranges::find(board.bench_known, name, &BenchOper::name);
+     auto displaced = last;
+     if (known != board.bench_known.end()) {
+@@ -2976,7 +4384,14 @@ std::optional<Point> StrongholdProtocolTaskPlugin::deploy_from_bench(
+         return slot.name == name && slot.rank && slot.rank->tier == tier && same_bench_slot(slot.point, bench);
+     });
+     std::optional<bool> elite;
+-    if (cached != board.bench_roster.end() && !cached->level_unread) {
++    if (tier >= 5) {
++        // 5/6 阶备战席干员始终直接读面板精锐状态，避免因赠卡或漏识三连导致精二主力被误判为普通副本。
++        elite = panel_is_elite(preview, tier);
++        if (!elite && cached != board.bench_roster.end() && !cached->level_unread) {
++            elite = cached->rank->elite;
++        }
++    }
++    else if (cached != board.bench_roster.end() && !cached->level_unread) {
+         elite = cached->rank->elite;
+     }
+     else if (
+@@ -2996,9 +4411,35 @@ std::optional<Point> StrongholdProtocolTaskPlugin::deploy_from_bench(
+         return std::nullopt;
+     }
+     const DeployRank rank { tier, elite.value_or(false) };
++    // 把本次已点开读到的姓名与等阶/精锐状态写回 bench_roster，避免后续循环反复点开同一名备战席干员。
++    if (identity->verified && tier > 0) {
++        if (const auto slot_it = std::ranges::find_if(
++                board.bench_roster,
++                [&](const BenchSlot& slot) { return same_bench_slot(slot.point, bench); });
++            slot_it != board.bench_roster.end()) {
++            slot_it->name = name;
++            slot_it->rank = rank;
++            slot_it->level_unread = !elite.has_value();
++        }
++    }
+     const bool unknown_bench = board.unknown_displaced && name_hint.empty();
+     if (unknown_bench || (name_hint.empty() && first != last)) {
+         displaced = std::find_if(first, last, [&](const auto& copy) { return copy.second == rank; });
++        if (displaced == last && rank.elite && tier >= 5 && first != last) {
++            // 若面板已实测确认该 5/6 阶退场干员为精二（此前漏记合成导致 displaced 记成了非精锐），直接修正并允许立即返场。
++            const auto unelite_copy = std::find_if(first, last, [&](const auto& copy) {
++                return copy.second.tier == tier && !copy.second.elite;
++            });
++            if (unelite_copy != last) {
++                unelite_copy->second.elite = true;
++                displaced = unelite_copy;
++                auto& held = board.purchases[name];
++                if (held.promotions == 0) {
++                    held.promotions = 1;
++                }
++                LogInfo << "recovered elite status for displaced bench operator:" << name << "tier" << tier;
++            }
++        }
+         if (!identity->verified || observed_tier <= 0 ||
+             (displaced == last && known != board.bench_known.end() && known->tier > 0 &&
+              known->tier != observed_tier) ||
+@@ -3015,16 +4456,26 @@ std::optional<Point> StrongholdProtocolTaskPlugin::deploy_from_bench(
+     }
+     const int slots = slots0.value_or(-1);
+     const bool fill_vacancy = known != board.bench_known.end() && known->fill_vacancy;
++    // 实测确认为 5/6 阶精二，或新买入/赠卡获得的 7 大顶级优先干员，即便存在未知退场也允许直接替换普通干员上场。
++    const bool is_fresh_priority =
++        StrongholdProtocol.priority(name) > 0 && !from_displacement && known != board.bench_known.end();
++    const bool force_empty_only =
++        !(rank.elite && tier >= 5) && !is_fresh_priority && (from_displacement || unknown_bench || !elite);
+     const auto target =
+         fill_vacancy
+             ? known_empty_tile(board, name, rank, slots)
+-            : choose_tile(board, name, rank, opening_tile, slots, from_displacement || unknown_bench || !elite);
++            : choose_tile(board, name, rank, opening_tile, slots, force_empty_only);
+     if (!target) {
+-        // 医疗检查也可能点到待售的退场者。名额已读清且没有可补的格位时，用本次面板核验出售。
+-        if (from_displacement && slots0 && *slots0 <= MaxDeploymentSlots &&
+-            can_sell_displaced_non_medic(board, name, rank)) {
++        // 名额已读清且没有可补的格位时，立即卖掉无用的低阶/冗余替补干员，防止替补席被占满并回笼金币。
++        if (slots0 && *slots0 <= board.max_slots && can_sell_displaced_non_medic(board, name, rank)) {
+             if (const auto gold = read_gold(before_deploy)) {
+-                sell_displaced(board, displaced, bench, *gold, preview);
++                if (from_displacement) {
++                    sell_displaced(board, displaced, bench, *gold, preview);
++                }
++                else if (rank.tier < 5 && *slots0 == 0 && known == board.bench_known.end()) {
++                    const auto tmp = board.displaced.emplace(name, rank);
++                    sell_displaced(board, tmp, bench, *gold, preview);
++                }
+             }
+             return std::nullopt;
+         }
+@@ -3042,12 +4493,130 @@ std::optional<Point> StrongholdProtocolTaskPlugin::deploy_from_bench(
+     if (need_exit() || (medic_only && !is_medic(name))) {
+         return std::nullopt;
+     }
+-    auto result = place_on_board(board, *target, bench, name, rank, *slots0);
++    auto deploy_target = *target;
++    int deploy_slots = *slots0;
++    const bool new_melee = opening_front_priority(name) > 0;
++    cv::Mat before_place;
++    // 满人口部署真近战时，若右上红门前近战专属列（path0~path2）还有空位，先卖掉全局最弱可替换非核心干员腾出 1 人口，
++    // 再直接把近战放进空的 path0/path1/path2，绝不让有近战时红门前空着！
++    if (!fill_vacancy && opening_tile.empty() && deploy_slots == 0 && new_melee &&
++        !deploy_target.key.starts_with("path") && board.occ.contains(deploy_target.key) &&
++        !board.elite_tiles.contains(deploy_target.key)) {
++        const auto& path_tiles = StrongholdProtocol.get_tiles().path;
++        std::optional<DeployTile> empty_path;
++        for (size_t i = 0; i < path_tiles.size(); ++i) {
++            const std::string pkey = "path" + std::to_string(i);
++            if (!board.occ.contains(pkey) && !board.unconfirmed_tiles.contains(pkey) &&
++                !board.promotion_tiles.contains(pkey)) {
++                empty_path = DeployTile { pkey, path_tiles[i].point, path_tiles[i].dir };
++                break;
++            }
++        }
++        if (empty_path) {
++            int cur_gold = read_gold(before_deploy).value_or(0);
++            if (sell_board_oper(board, deploy_target.key, cur_gold)) {
++                before_place = ctrler()->get_image();
++                const auto refreshed_slots = slots_left(before_place);
++                LogInfo << "sold" << deploy_target.key << "so melee" << name << "takes empty front tile"
++                        << empty_path->key;
++                deploy_target = *empty_path;
++                deploy_slots = (refreshed_slots && *refreshed_slots > 0) ? *refreshed_slots : 1;
++            }
++        }
++    }
++    // 主力前移策略：当满员部署 5/6 阶核心/高阶输出、且全局最弱可换格落在后排（extra0/1/2、safe5、safe4）时，
++    // 先把后排不需要的低战力干员直接卖掉腾出名额并赚 1 费，再把新主力直接摆到前排右侧黄金位，
++    // 原前排干员自动由 handle_displaced 补到刚腾空的后排格，彻底避免 6 星主力被挤到后排浪费输出！
++    const bool is_back_target = deploy_target.key.starts_with("extra") || deploy_target.key == "safe5" ||
++                                deploy_target.key == "safe4";
++    if (!fill_vacancy && opening_tile.empty() && deploy_slots == 0 && rank.tier >= 5 && !is_medic(name) &&
++        is_back_target && board.occ.contains(deploy_target.key) && !board.elite_tiles.contains(deploy_target.key)) {
++        const int new_prio = StrongholdProtocol.priority(name);
++        const int new_eff_tier = new_prio > 0 ? std::max(rank.tier, 6) : rank.tier;
++        const int new_syn = synergy_mask_of(board.synergy_opers, name);
++        const int new_core = new_prio > 0 ? 3
++                             : (StrongholdProtocol.is_tier5_core(name) || board.squad.contains(name)
++                                    ? 2
++                                    : (new_syn > 0 ? 1 : 0));
++        const auto new_pow = std::tuple { rank.elite && rank.tier >= 5, new_eff_tier, rank.elite, new_core, new_prio, new_syn };
++
++        std::vector<std::string> front_keys;
++        if (new_melee) {
++            front_keys = { "path0", "path1", "path2", "rear0", "safe0", "safe1", "safe3" };
++        }
++        else {
++            front_keys = { "safe0", "safe1", "safe2", "safe3", "rear0" };
++        }
++        std::optional<DeployTile> best_front;
++        std::optional<std::remove_const_t<decltype(new_pow)>> weakest_front;
++        for (const auto& fkey : front_keys) {
++            const auto fit = board.occ.find(fkey);
++            if (fit == board.occ.end() || board.unconfirmed_tiles.contains(fkey) ||
++                board.promotion_tiles.contains(fkey) || board.unread_level_tiles.contains(fkey) ||
++                board.elite_tiles.contains(fkey)) {
++                continue;
++            }
++            const auto& [fname, ftier] = fit->second;
++            if (ftier <= 0 || is_medic(fname)) {
++                continue;
++            }
++            const int fprio = StrongholdProtocol.priority(fname);
++            const int feff_tier = fprio > 0 ? std::max(ftier, 6) : ftier;
++            const int fsyn = synergy_mask_of(board.synergy_opers, fname);
++            const int fcore = fprio > 0 ? 3
++                              : (StrongholdProtocol.is_tier5_core(fname) || board.squad.contains(fname)
++                                     ? 2
++                                     : (fsyn > 0 ? 1 : 0));
++            const auto fpow = std::tuple { false, feff_tier, false, fcore, fprio, fsyn };
++            if (fpow >= new_pow) {
++                continue;
++            }
++            const auto fpt = tile_drag_point(fkey);
++            if (!fpt) {
++                continue;
++            }
++            if (!best_front || fpow < *weakest_front) {
++                weakest_front = fpow;
++                best_front = DeployTile { fkey, *fpt, StrongholdDirection::Right };
++            }
++        }
++        if (best_front) {
++            int cur_gold = read_gold(before_deploy).value_or(0);
++            if (sell_board_oper(board, deploy_target.key, cur_gold)) {
++                before_place = ctrler()->get_image();
++                const auto refreshed_slots = slots_left(before_place);
++                LogInfo << "sold back-row" << deploy_target.key << "so" << name << "takes front tile"
++                        << best_front->key;
++                deploy_target = *best_front;
++                deploy_slots = (refreshed_slots && *refreshed_slots > 0) ? *refreshed_slots : 1;
++            }
++        }
++        auto result = place_on_board(board, deploy_target, bench, name, rank, deploy_slots);
++        if (!result) {
++            return std::nullopt;
++        }
++        if (!elite) {
++            board.unread_level_tiles.emplace(deploy_target.key);
++        }
++        if (from_displacement) {
++            board.displaced.erase(displaced);
++        }
++        if (!from_displacement && known != board.bench_known.end()) {
++            board.bench_known.erase(known);
++        }
++        handle_displaced(
++            board,
++            std::move(*result),
++            !before_place.empty() ? before_place : (before_purchase.empty() ? before_deploy : before_purchase),
++            bench);
++        return deploy_target.point;
++    }
++    auto result = place_on_board(board, deploy_target, bench, name, rank, deploy_slots);
+     if (!result) {
+         return std::nullopt;
+     }
+     if (!elite) {
+-        board.unread_level_tiles.emplace(target->key);
++        board.unread_level_tiles.emplace(deploy_target.key);
+     }
+     if (from_displacement) {
+         board.displaced.erase(displaced);
+@@ -3055,8 +4624,12 @@ std::optional<Point> StrongholdProtocolTaskPlugin::deploy_from_bench(
+     if (!from_displacement && known != board.bench_known.end()) {
+         board.bench_known.erase(known);
+     }
+-    handle_displaced(board, std::move(*result), before_purchase.empty() ? before_deploy : before_purchase, bench);
+-    return target->point;
++    handle_displaced(
++        board,
++        std::move(*result),
++        !before_place.empty() ? before_place : (before_purchase.empty() ? before_deploy : before_purchase),
++        bench);
++    return deploy_target.point;
+ }
+ 
+ void StrongholdProtocolTaskPlugin::update_bench_roster(BoardState& board, const std::vector<Point>& slots)
+@@ -3175,13 +4748,35 @@ bool StrongholdProtocolTaskPlugin::deploy_bench(BoardState& board)
+         const auto slots = slots_left(rest);
+         for (const auto& slot : roster) {
+             const auto& name = slot.name;
+-            if (name && (name->empty() ||
+-                         (slot.rank && !board.unknown_displaced && !board.displaced.contains(*name) &&
+-                          !choose_tile(board, *name, *slot.rank, {}, slots.value_or(-1), slot.level_unread)))) {
+-                if (auto copy = std::ranges::find(unseen, *name, &BenchOper::name); copy != unseen.end()) {
+-                    unseen.erase(copy);
++            if (name) {
++                if (name->empty()) {
++                    continue;
++                }
++                if (slot.rank) {
++                    const bool is_high_elite = slot.rank->elite && slot.rank->tier >= 5;
++                    const bool is_displaced = board.displaced.contains(*name);
++                    const bool is_fresh_priority =
++                        StrongholdProtocol.priority(*name) > 0 && !is_displaced &&
++                        std::ranges::any_of(board.bench_known, [&](const BenchOper& c) { return c.name == *name; });
++                    const bool empty_only = slot.level_unread ||
++                                            (!is_high_elite && !is_fresh_priority &&
++                                             (board.unknown_displaced || is_displaced));
++                    const bool can_deploy =
++                        choose_tile(board, *name, *slot.rank, {}, slots.value_or(-1), empty_only).has_value();
++                    const bool can_sell =
++                        slots && *slots <= board.max_slots &&
++                        ((is_displaced && (can_sell_replaced_medic(board, *name, *slot.rank) ||
++                                           can_sell_displaced_non_medic(board, *name, *slot.rank))) ||
++                         (!is_displaced && *slots == 0 && slot.rank->tier < 5 &&
++                          can_sell_displaced_non_medic(board, *name, *slot.rank)));
++                    if (!can_deploy && !can_sell) {
++                        if (auto copy = std::ranges::find(unseen, *name, &BenchOper::name); copy != unseen.end()) {
++                            unseen.erase(copy);
++                        }
++                        unseen_displaced.erase(*name);
++                        continue;
++                    }
+                 }
+-                continue;
+             }
+             candidates.emplace_back(slot.point);
+         }
+@@ -3190,7 +4785,7 @@ bool StrongholdProtocolTaskPlugin::deploy_bench(BoardState& board)
+             for (const auto& slot : roster) {
+                 const auto& pt = slot.point;
+                 const auto& name = slot.name;
+-                if (!slots || *slots > MaxDeploymentSlots || !name || is_medic(*name) ||
++                if (!slots || *slots > board.max_slots || !name || is_medic(*name) ||
+                     board.displaced.count(*name) != 1 || std::ranges::count(roster, name, &BenchSlot::name) != 1 ||
+                     std::ranges::any_of(board.bench_known, [&](const auto& copy) { return copy.name == *name; })) {
+                     continue;
+@@ -3249,12 +4844,27 @@ bool StrongholdProtocolTaskPlugin::deploy_bench(BoardState& board)
+     return board.unknown_displaced || !board.displaced.empty() || !board.bench_known.empty();
+ }
+ 
+-bool StrongholdProtocolTaskPlugin::set_facing(const Point& tile)
++bool StrongholdProtocolTaskPlugin::set_facing(const Point& tile, StrongholdDirection dir)
+ {
+     const auto swipe = Task.get("BattleSwipeOper");
+     const auto [width, height] = ctrler()->get_scale_size();
+-    const int distance = std::min(swipe->special_params.at(0) * height / 720, width - 1 - tile.x);
+-    if (distance <= 0 || !ctrler()->swipe(tile, tile + Point::right() * distance, swipe->post_delay)) {
++    const int base = swipe->special_params.at(0) * height / 720;
++    Point target = tile;
++    switch (dir) {
++    case StrongholdDirection::Right:
++        target.x = std::min(width - 1, tile.x + base);
++        break;
++    case StrongholdDirection::Left:
++        target.x = std::max(0, tile.x - base);
++        break;
++    case StrongholdDirection::Up:
++        target.y = std::max(0, tile.y - base);
++        break;
++    case StrongholdDirection::Down:
++        target.y = std::min(height - 1, tile.y + base);
++        break;
++    }
++    if (target == tile || !ctrler()->swipe(tile, target, swipe->post_delay)) {
+         return false;
+     }
+     for (int i = 0; i < 10 && !need_exit(); ++i) {
+@@ -3270,9 +4880,9 @@ bool StrongholdProtocolTaskPlugin::set_facing(const Point& tile)
+ std::optional<int> StrongholdProtocolTaskPlugin::slots_left(const cv::Mat& image) const
+ {
+     auto value = read_number(image, "StrongholdProtocol@ShopSlotsOcr");
+-    // 最多 8，只取个位
+-    if (value) {
+-        return *value % 10;
++    // 兼容部分策略/机变突破 10 人口上限的两位数显示，仅过滤明显异常读数。
++    if (value && *value >= 0 && *value <= 20) {
++        return *value;
+     }
+     return std::nullopt;
+ }
+@@ -3317,15 +4927,24 @@ std::optional<Point> StrongholdProtocolTaskPlugin::new_bench_slot(const cv::Mat&
+     if (square.width >= min_side) {
+         // 差分方块只覆盖变暗的牌面，起拖点以完整方牌的左上角为准。
+         const Point center { scan.x + square.x + square.width / 2, scan.y + square.y + square.height / 2 };
++        const auto press = task_roi("StrongholdProtocol@Roi@BenchPressOffset");
+         const auto badges = detect_bench_badges(after);
+         const auto badge =
+             std::ranges::find_if(badges, [&](const Rect& candidate) { return candidate.include(center); });
+         if (badge != badges.end()) {
+-            const auto press = task_roi("StrongholdProtocol@Roi@BenchPressOffset");
+             const Point pt { badge->x + press.x, badge->y + press.y };
+             LogTrace << "new bench slot" << *badge << "press" << pt;
+             return pt;
+         }
++        // 兜底：若 6 阶等高亮度方牌在复杂背景下未通过方牌轮廓检测，但差分方块已准确定位，则直接按差分中心推算按压点。
++        const auto scan_task = Task.get("StrongholdProtocol@Roi@BenchScan");
++        if (scan_task && scan_task->special_params.size() == 3 && square.width <= scan.height) {
++            const int bw = scan_task->special_params[0];
++            const int bh = scan_task->special_params[1];
++            const Point pt { center.x - bw / 2 + press.x, center.y - bh / 2 + press.y };
++            LogInfo << "new bench slot diff fallback" << square << "press" << pt;
++            return pt;
++        }
+     }
+ 
+     cv::Mat diff_vis;
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h
+index 53794a8..38ffb27 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h
+@@ -1,5 +1,6 @@
+ #pragma once
+ #include "Common/AsstTypes.h"
++#include "Config/StrongholdProtocol/StrongholdProtocolConfig.h"
+ #include "Task/AbstractTaskPlugin.h"
+ 
+ #include <map>
+@@ -7,6 +8,7 @@
+ #include <set>
+ #include <string>
+ #include <unordered_map>
++#include <unordered_set>
+ #include <vector>
+ 
+ namespace asst
+@@ -25,6 +27,7 @@ public:
+     StrongholdProtocolTaskPlugin& set_target(int target) noexcept;
+     StrongholdProtocolTaskPlugin& set_runs(int runs) noexcept;
+     StrongholdProtocolTaskPlugin& set_attempts(int attempts) noexcept;
++    StrongholdProtocolTaskPlugin& set_simulation_mode(StrongholdSimulationMode mode) noexcept;
+ 
+ protected:
+     virtual bool _run() override;
+@@ -32,15 +35,17 @@ protected:
+ private:
+     enum class Scene
+     {
+-        Navigate,       // 活动主界面（极速模拟入口），走 @Nav 链导航到策略选择页
++        Navigate,         // 活动主界面（极速模拟 / 独立模拟入口）
++        IndependentSetup, // 独立模拟难度选择页（需滚动确认规程等级 1 后点击开始模拟）
+         StartSimulation,
+-        StrategySelect, // 策略网格页（歌利亚环节，@Nav 链停在此页）
+-        ConfirmInfo,    // 确认本局信息页（与编队页同款准备就绪按钮，按页面文字区分）
+-        CustomSquad,    // 自选编队页（CustomOpersConfirm 模板命中；选人/确认同一场景）
+-        BountySelect,   // 悬赏决策页（三选一应征目标）
+-        RoundPrepare,   // 回合休整（商店与准备就绪）
+-        ConfirmPopup,   // 确认准备吗（有剩余资金/指令时的进入战斗确认弹窗）
+-        Settlement,     // 结算（返回主页）
++        StrategySelect,   // 策略网格页（歌利亚环节，@Nav 链停在此页）
++        ConfirmInfo,      // 确认本局信息页（与编队页同款准备就绪按钮，按页面文字区分）
++        CustomSquad,      // 自选编队页（CustomOpersConfirm 模板命中；选人/确认同一场景）
++        BountySelect,     // 悬赏决策页（三选一应征目标）
++        TacticalChoice,   // 战术决策页（独立模拟回合三选一增益/驰援/补给）
++        RoundPrepare,     // 回合休整（商店与准备就绪）
++        ConfirmPopup,     // 确认准备吗（有剩余资金/指令时的进入战斗确认弹窗）
++        Settlement,       // 结算（返回主页）
+         Reconnect,
+         BattleTimeout,
+         Battle,
+@@ -56,6 +61,7 @@ private:
+         int tier = 0;         // 等阶（罗马数字），0 未知
+         bool empty = false;   // 空位
+         bool is_oper = false; // 是干员（非装备）
++        int synergy_mask = 0; // 目标盟约位权（灵巧=8, 精准=4, 奥术=2, 迅捷=1）
+         std::string name;     // 干员名（可能为空）
+         int name_left = -1;   // 卡面全名的左边界，用于比对同一架上的卡槽
+     };
+@@ -103,8 +109,11 @@ private:
+     struct BoardState
+     {
+         int round_done = -1;                        // 已处理完的回合号
++        int max_slots = 8;                          // 动态部署上限（开局及每回合根据实测自动同步）
++        int shop_level = 1;                         // 当前持久化商店等级（1~6）
+         bool pending_deploy = false;                // 备战席上还有干员待部署
+         bool squad_picked = false;                  // 名牌已处理，再次进入编队页时只补点确认
++        bool boss_repositioned = false;             // 第 14 回合 BOSS 前已执行阵型前移
+         std::unordered_map<std::string, int> squad; // 本局选入的干员及其编队行等阶
+         std::optional<int> maxed_shop_x;            // 满级后本局商店等级和按钮位置固定
+         // 已确认持有且待部署的干员名与等阶，回合末重扫时据此恢复等阶。
+@@ -122,6 +131,7 @@ private:
+         // 两个素材格只腾出一个名额，第一次试放即可从名额变化确定精锐在哪一格。
+         std::map<std::string, std::string> promotion_partners;
+         std::map<std::string, std::pair<std::string, int>> occ; // 格位键（组名+序号）-> (干员名, 等阶)
++        std::unordered_map<std::string, int> synergy_opers;     // 干员名 -> 目标盟约位权（灵巧=8, 精准=4, 奥术=2, 迅捷=1）
+     };
+ 
+     static Scene detect_scene(const cv::Mat& image);
+@@ -131,9 +141,13 @@ private:
+     {
+         Selected,
+         AllCompleted,
++        NeedAlternateCovenant,
+         IncompleteScan,
+     };
+     StrategyResult pick_strategy(Scene& next_scene);
++    bool handle_independent_setup();
++    bool handle_confirm_info();
++    bool exit_strategy_for_reroll();
+     bool pick_squad(BoardState& board);
+     bool prep_phase(BoardState& board);
+     bool handle_settlement(BoardState& board);
+@@ -162,13 +176,33 @@ private:
+     static void resolve_promotion_tile(BoardState& board, const std::string& key, bool occupied);
+     cv::Mat inspect_bench(const Point& bench, const cv::Mat& shop);
+     static std::optional<bool> panel_is_elite(const cv::Mat& preview, int tier);
+-    std::vector<Point> ordered_bench(const BoardState& board, const cv::Mat& rest, const std::vector<Point>& slots);
++    std::vector<Point> ordered_bench(BoardState& board, const cv::Mat& rest, const std::vector<Point>& slots);
+     static bool may_have_bench_elite(const BoardState& board, const std::string& name);
+     static std::optional<ShopCard>
+         shop_pick(const std::vector<ShopCard>& cards, const BoardState& board, int gold, int slots);
++    static std::optional<ShopCard> early_pick(
++        const std::vector<ShopCard>& cards,
++        const BoardState& board,
++        int gold,
++        int slots,
++        int round,
++        bool prefer_refresh_for_jla = false);
+     static std::optional<ShopCard>
+-        vacancy_pick(const std::vector<ShopCard>& cards, const BoardState& board, int gold, int slots);
++        vacancy_pick(const std::vector<ShopCard>& cards, const BoardState& board, int gold, int slots, int min_gold_to_refresh);
+     static std::optional<ShopCard> promotion_reward(const std::vector<ShopCard>& cards, const BoardState& board);
++    bool should_upgrade_shop(
++        const BoardState& board,
++        const ShopInfo& shop,
++        const std::vector<ShopCard>& cards,
++        int round,
++        int slots) const;
++    bool try_sell_displaced_for_upgrade(BoardState& board, const cv::Mat& image, int gold);
++    bool sell_board_oper(BoardState& board, const std::string& key, int& cur_gold);
++    bool try_sell_board_for_upgrade(BoardState& board, int gold, int deficit);
++    void ensure_melee_frontline(BoardState& board);
++    void refill_ranged_frontline(BoardState& board);
++    void reposition_for_boss(BoardState& board);
++    static void sync_max_slots(BoardState& board, std::optional<int> slots);
+     enum class ShopPhase
+     {
+         Opening,
+@@ -218,6 +252,7 @@ private:
+     {
+         std::string key;
+         Point point;
++        StrongholdDirection dir = StrongholdDirection::Right;
+     };
+ 
+     enum class Placement
+@@ -226,7 +261,7 @@ private:
+         FacingPending,
+         Confirmed,
+     };
+-    Placement drag_from_bench(const Point& bench, const Point& tile);
++    Placement drag_from_bench(const Point& bench, const Point& tile, StrongholdDirection dir);
+ 
+     struct BoardDrop
+     {
+@@ -258,7 +293,8 @@ private:
+         DeployRank rank,
+         const std::string& opening_tile,
+         int slots,
+-        bool empty_only = false);
++        bool empty_only = false,
++        int card_synergy_mask = 0);
+     static std::optional<DeployTile>
+         known_empty_tile(const BoardState& board, const std::string& name, DeployRank rank, int slots);
+     static std::optional<DeployTile> vacancy_purchase_tile(const BoardState& board, const ShopCard& card, int slots);
+@@ -266,7 +302,7 @@ private:
+     bool deploy_bench_medic(BoardState& board, const cv::Mat& image);
+     // 若本轮仍有未辨认的方牌可能属于已买入的干员，下回合再按当前棋盘选格。
+     bool deploy_bench(BoardState& board);
+-    bool set_facing(const Point& tile);
++    bool set_facing(const Point& tile, StrongholdDirection dir);
+     void handle_popups();
+ 
+     std::optional<int> slots_left(const cv::Mat& image) const;
+@@ -282,12 +318,17 @@ private:
+     int m_target = 3;   // 3 = 金色角标，6 = 彩色角标
+     int m_runs = 60;    // 目标通关局数
+     int m_attempts = 0; // 总局数上限（胜负都算），0 = 不限
++    StrongholdSimulationMode m_simulation_mode = StrongholdSimulationMode::Quick;
+     int m_cleared = 0;
+     int m_attempted = 0;
+     std::string m_current_strategy;
+-    bool m_bench_shop_unconfirmed = false; // 点选备战席后，商店恢复前不能按原布局操作。
+-    std::optional<Point> m_last_tile;      // 最近部署的格子，朝向设置卡住时补设用
+-    bool m_settlement_counted = false;     // 当前结算页已计数，离开结算页后复位
+-    std::optional<int> m_upgrade_x;        // 最近一次读到的升级按钮中心 x，商店卡牌识别据此剔除按钮区
++    bool m_bench_shop_unconfirmed = false;      // 点选备战席后，商店恢复前不能按原布局操作。
++    std::optional<StrongholdTile> m_last_tile;  // 最近部署的格子及朝向，朝向设置卡住时补设用
++    bool m_settlement_counted = false;          // 当前结算页已计数，离开结算页后复位
++    std::optional<int> m_upgrade_x;             // 最近一次读到的升级按钮中心 x，商店卡牌识别据此剔除按钮区
++    std::vector<std::string> m_active_covenants; // 本局 1/3 确认本局信息时选中的核心盟约名称
++    std::set<std::string> m_exhausted_covenants; // 已确认无未完成可选策略的核心盟约，下局自动避开
++    bool m_prefer_right_covenant = false;        // OCR 评分持平时交替选择左右核心盟约组
++    int m_covenant_rerolls = 0;                  // 连续因盟约禁用退出重进的次数上限保护
+ };
+ }
+diff --git a/src/MaaWpfGui/Configuration/Single/Settings/MiniGame.cs b/src/MaaWpfGui/Configuration/Single/Settings/MiniGame.cs
+index 29e16ca..66ac385 100644
+--- a/src/MaaWpfGui/Configuration/Single/Settings/MiniGame.cs
++++ b/src/MaaWpfGui/Configuration/Single/Settings/MiniGame.cs
+@@ -53,6 +53,11 @@ public class MiniGame : NotifyPropertyChangedWithValue
+     /// </summary>
+     public string StrongholdProtocolMode { get; set; } = "badge";
+ 
++    /// <summary>
++    /// 卫戍协议刷角标模拟入口：independent_lv1 = 独立模拟·规程等级1（全策略），quick = 极速模拟。
++    /// </summary>
++    public string StrongholdProtocolSimulation { get; set; } = "independent_lv1";
++
+     /// <summary>
+     /// 卫戍协议角标目标通关次数：3 = 金色角标，6 = 彩色角标。
+     /// </summary>
+diff --git a/src/MaaWpfGui/Main/AsstProxy.cs b/src/MaaWpfGui/Main/AsstProxy.cs
+index 148ca86..9def3a8 100644
+--- a/src/MaaWpfGui/Main/AsstProxy.cs
++++ b/src/MaaWpfGui/Main/AsstProxy.cs
+@@ -4048,12 +4048,20 @@ public class AsstProxy
+     /// <param name="target">角标目标通关次数（3 金 / 6 彩，仅 badge）。</param>
+     /// <param name="runs">目标通关局数。</param>
+     /// <param name="attempts">总局数上限，0 不限（仅 badge）。</param>
++    /// <param name="simulation">模拟模式（independent_lv1 / quick，仅 badge）。</param>
+     /// <returns>是否成功启动。</returns>
+-    public bool AsstStrongholdProtocol(string mode, StrongholdProtocolSeason season, int target, int runs, int attempts = 0)
++    public bool AsstStrongholdProtocol(
++        string mode,
++        StrongholdProtocolSeason season,
++        int target,
++        int runs,
++        int attempts = 0,
++        string simulation = "independent_lv1")
+     {
+         var task = new AsstStrongholdProtocolTask {
+             Mode = mode,
+             Season = season,
++            Simulation = simulation,
+             Target = target,
+             Runs = runs,
+             Attempts = attempts,
+diff --git a/src/MaaWpfGui/Models/AsstTasks/AsstStrongholdProtocolTask.cs b/src/MaaWpfGui/Models/AsstTasks/AsstStrongholdProtocolTask.cs
+index 86d06e7..63868da 100644
+--- a/src/MaaWpfGui/Models/AsstTasks/AsstStrongholdProtocolTask.cs
++++ b/src/MaaWpfGui/Models/AsstTasks/AsstStrongholdProtocolTask.cs
+@@ -45,6 +45,11 @@ public class AsstStrongholdProtocolTask : AsstBaseTask
+     /// </summary>
+     public int Runs { get; set; } = 60;
+ 
++    /// <summary>
++    /// Gets or sets 模拟入口：quick（极速模拟）或 independent_lv1（独立模拟·规程等级1）。
++    /// </summary>
++    public string Simulation { get; set; } = "independent_lv1";
++
+     /// <summary>
+     /// Gets or sets 总局数上限，0 不限
+     /// </summary>
+@@ -56,6 +61,7 @@ public class AsstStrongholdProtocolTask : AsstBaseTask
+         if (Mode == "badge")
+         {
+             data["theme"] = Season.ToString();
++            data["simulation"] = Simulation;
+             data["target"] = Target;
+             data["runs"] = Runs;
+             data["attempts"] = Attempts;
+diff --git a/src/MaaWpfGui/Res/Localizations/en-us.xaml b/src/MaaWpfGui/Res/Localizations/en-us.xaml
+index 14c695e..073cd6e 100644
+--- a/src/MaaWpfGui/Res/Localizations/en-us.xaml
++++ b/src/MaaWpfGui/Res/Localizations/en-us.xaml
+@@ -2570,6 +2570,9 @@ Only level rewards can be farmed; to get the Engraved Medal, all ｢Key Objectiv
+     <system:String x:Key="Toolbox.MiniGame.StrongholdProtocol.Mode">Mode</system:String>
+     <system:String x:Key="Toolbox.MiniGame.StrongholdProtocol.Mode.Badge">Farm badges (full clear)</system:String>
+     <system:String x:Key="Toolbox.MiniGame.StrongholdProtocol.Mode.Score">Farm score (idle rush)</system:String>
++    <system:String x:Key="Toolbox.MiniGame.StrongholdProtocol.Simulation">Simulation</system:String>
++    <system:String x:Key="Toolbox.MiniGame.StrongholdProtocol.Simulation.IndependentLv1">Independent · Regulation Lv.1 (All Strategies)</system:String>
++    <system:String x:Key="Toolbox.MiniGame.StrongholdProtocol.Simulation.Quick">Express Simulation (Quick)</system:String>
+     <system:String x:Key="Toolbox.MiniGame.StrongholdProtocol.Regulation.PC.Tip">On PC, also go to ｢Keys｣ in the game settings and turn off shortcut key display for ｢Special Gameplay Keys｣ (name TBD).</system:String>
+     <system:String x:Key="Toolbox.MiniGame.StrongholdProtocol.Regulation.Tip.Badge" xml:space="preserve">Use the default Stronghold Protocol theme UI and start from the main event screen with the ｢Express Simulation｣ option (name TBD). Manually abandon any saved run first.
+ MAA picks a strategy that still needs clears (excluding strategies unavailable in ｢Express Simulation｣) and plays each run to the end.
+diff --git a/src/MaaWpfGui/Res/Localizations/zh-cn.xaml b/src/MaaWpfGui/Res/Localizations/zh-cn.xaml
+index 36fd2af..ae02d86 100644
+--- a/src/MaaWpfGui/Res/Localizations/zh-cn.xaml
++++ b/src/MaaWpfGui/Res/Localizations/zh-cn.xaml
+@@ -2569,6 +2569,9 @@ HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Notifications\Settin
+     <system:String x:Key="Toolbox.MiniGame.StrongholdProtocol.Mode">模式</system:String>
+     <system:String x:Key="Toolbox.MiniGame.StrongholdProtocol.Mode.Badge">刷角标（完整通关）</system:String>
+     <system:String x:Key="Toolbox.MiniGame.StrongholdProtocol.Mode.Score">刷分（放生速通）</system:String>
++    <system:String x:Key="Toolbox.MiniGame.StrongholdProtocol.Simulation">模拟模式</system:String>
++    <system:String x:Key="Toolbox.MiniGame.StrongholdProtocol.Simulation.IndependentLv1">独立模拟 · 规程等级1（全策略）</system:String>
++    <system:String x:Key="Toolbox.MiniGame.StrongholdProtocol.Simulation.Quick">极速模拟（快速）</system:String>
+     <system:String x:Key="Toolbox.MiniGame.StrongholdProtocol.Regulation.PC.Tip">PC 端需额外在游戏设置 ｢按键｣ 中关闭 ｢特殊玩法键位｣ 的快捷键显示。</system:String>
+     <system:String x:Key="Toolbox.MiniGame.StrongholdProtocol.Regulation.Tip.Badge" xml:space="preserve">请使用卫戍默认主题 UI，在有 ｢极速模拟｣ 的活动主界面启动任务。已有存档时，请先手动放弃。
+ MAA 会选择未达标的策略（不包含 ｢极速模拟｣ 无法使用的策略），并打完每一局。
+diff --git a/src/MaaWpfGui/ViewModels/UI/ToolboxViewModel.cs b/src/MaaWpfGui/ViewModels/UI/ToolboxViewModel.cs
+index 77db1f9..f0dcf0e 100644
+--- a/src/MaaWpfGui/ViewModels/UI/ToolboxViewModel.cs
++++ b/src/MaaWpfGui/ViewModels/UI/ToolboxViewModel.cs
+@@ -92,6 +92,7 @@ public class ToolboxViewModel : Screen
+             EventShopBlackListItems.RefreshLocalization();
+             StrongholdProtocolSeasonList.RefreshLocalization();
+             StrongholdProtocolModeList.RefreshLocalization();
++            StrongholdProtocolSimulationList.RefreshLocalization();
+             StrongholdProtocolTargetList.RefreshLocalization();
+             if (SelectedMiniGameItem?.IsStrongholdProtocol == true && IsStrongholdProtocolParamsVisible)
+             {
+@@ -3095,6 +3096,20 @@ public class ToolboxViewModel : Screen
+         }
+     } = ConfigFactory.CurrentConfig.Toolbox.MiniGame.StrongholdProtocolMode;
+ 
++    /// <summary>卫戍协议模拟入口（独立模拟规程等级1 / 极速模拟）。</summary>
++    public LocalizedObservableList<string> StrongholdProtocolSimulationList { get; } = new(
++        ("independent_lv1", "Toolbox.MiniGame.StrongholdProtocol.Simulation.IndependentLv1"),
++        ("quick", "Toolbox.MiniGame.StrongholdProtocol.Simulation.Quick"));
++
++    public string StrongholdProtocolSimulation
++    {
++        get;
++        set {
++            SetAndNotify(ref field, value);
++            ConfigFactory.CurrentConfig.Toolbox.MiniGame.StrongholdProtocolSimulation = value;
++        }
++    } = ConfigFactory.CurrentConfig.Toolbox.MiniGame.StrongholdProtocolSimulation;
++
+     /// <summary>卫戍协议角标目标。</summary>
+     public LocalizedObservableList<int> StrongholdProtocolTargetList { get; } = new(
+         (3, "Toolbox.MiniGame.StrongholdProtocol.Target.Gold"),
+@@ -3810,7 +3825,13 @@ public class ToolboxViewModel : Screen
+     /// <returns>任务是否成功提交。</returns>
+     private bool StartStrongholdProtocol()
+     {
+-        return Instances.AsstProxy.AsstStrongholdProtocol(StrongholdProtocolMode, StrongholdProtocolSeason, StrongholdProtocolTarget, StrongholdProtocolRuns);
++        return Instances.AsstProxy.AsstStrongholdProtocol(
++            StrongholdProtocolMode,
++            StrongholdProtocolSeason,
++            StrongholdProtocolTarget,
++            StrongholdProtocolRuns,
++            0,
++            StrongholdProtocolSimulation);
+     }
+ 
+     /// <summary>活动商店启动：提交自定义及游戏客户端语言下的预设黑名单关键词。</summary>
+diff --git a/src/MaaWpfGui/Views/UI/ToolboxView.xaml b/src/MaaWpfGui/Views/UI/ToolboxView.xaml
+index 94bc93d..e407736 100644
+--- a/src/MaaWpfGui/Views/UI/ToolboxView.xaml
++++ b/src/MaaWpfGui/Views/UI/ToolboxView.xaml
+@@ -1473,6 +1473,14 @@
+                                     SelectedValue="{Binding StrongholdProtocolMode}"
+                                     SelectedValuePath="Value"
+                                     Visibility="{c:Binding '!IsStrongholdProtocolAlliance'}" />
++                                <ComboBox
++                                    Margin="0,10,0,0"
++                                    hc:TitleElement.Title="{DynamicResource Toolbox.MiniGame.StrongholdProtocol.Simulation}"
++                                    DisplayMemberPath="Display"
++                                    ItemsSource="{Binding StrongholdProtocolSimulationList}"
++                                    SelectedValue="{Binding StrongholdProtocolSimulation}"
++                                    SelectedValuePath="Value"
++                                    Visibility="{c:Binding IsStrongholdProtocolParamsVisible}" />
+                                 <ComboBox
+                                     Margin="0,10,0,0"
+                                     hc:TitleElement.Title="{DynamicResource Toolbox.MiniGame.StrongholdProtocol.Target}"

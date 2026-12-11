@@ -1,0 +1,19 @@
+{
+    "doc": "卫戍协议经济与升本决策配置（支持 economy_custom.json 覆写）。两个模式均以「保底 2 人后优先升 6 本」为核心主轴；独立模拟规程 1 在未凑齐精准/灵巧/奥术任一羁绊前允许止损刷新找羁绊，凑齐后停刷速冲 6 本，且支持差 1~2 费时卖低阶不破羁绊干员升本。",
+    "quick": {
+        "min_board_by_round": [2, 2, 2, 2, 2, 2],
+        "max_early_refresh": 0,
+        "max_lv5_refresh": 0,
+        "lv5_to_lv6_min_board": 2,
+        "sell_displaced_for_upgrade": false,
+        "min_gold_to_refresh": 4
+    },
+    "independent_lv1": {
+        "min_board_by_round": [2, 2, 2, 2, 2, 2],
+        "max_early_refresh": 3,
+        "max_lv5_refresh": 2,
+        "lv5_to_lv6_min_board": 2,
+        "sell_displaced_for_upgrade": true,
+        "min_gold_to_refresh": 4
+    }
+}

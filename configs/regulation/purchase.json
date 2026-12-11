@@ -1,0 +1,37 @@
+{
+    "doc": "卫戍协议·规程。priority 按购买优先级从高到低排列（塔露拉→赤刃明霄陈→维什戴尔→斩业星熊→逻各斯→蕾缪安→圣聆初雪），不分 5/6 阶均稳居最高档；squad 表示编队时优先选入。tier5_core 为 5 阶主力白名单（仅买主力 5 阶与 6 阶，避免杂鱼占格）。自选编队跳过 squad_blacklist，商店购卡跳过 buy_blacklist。substitutes 中的替补同档。forms 指定本赛季采用的同名干员形态。干员 ID 取自 battle_data.json。",
+    "squad_blacklist": ["char_2027_wang", "char_4179_monstr", "char_4134_cetsyr"],
+    "buy_blacklist": ["char_4179_monstr", "char_4134_cetsyr", "char_492_quercu"],
+    "tier5_core": [
+        "char_1050_chen3",
+        "char_1035_wisdel",
+        "char_4244_tocka",
+        "char_4055_bgsnow",
+        "char_4228_closur",
+        "char_4010_etlchi",
+        "char_391_rosmon",
+        "char_1045_svash2",
+        "char_1046_sbell2",
+        "char_4058_pepe"
+    ],
+    "priority": [
+        { "id": "char_4247_oxi" },
+        { "id": "char_1050_chen3", "squad": true },
+        { "id": "char_1035_wisdel", "squad": true },
+        { "id": "char_1044_hsgma2", "squad": true },
+        { "id": "char_4133_logos" },
+        { "id": "char_4193_lemuen" },
+        { "id": "char_1046_sbell2", "squad": true }
+    ],
+    "substitutes": [
+        "char_609_acguad",
+        "char_612_accast",
+        "char_611_acnipe",
+        "char_617_sharp2",
+        "char_608_acpion",
+        "char_614_acsupo",
+        "char_615_acspec",
+        "char_613_acmedc"
+    ],
+    "forms": ["char_1037_amiya3", "char_4228_closur", "char_4058_pepe"]
+}

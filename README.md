@@ -1,0 +1,65 @@
+# MAA 卫戍协议·独立模拟（规程等级1）全策略刷角标优化版
+
+> 因为 MAA 自带的刷角标小工具只能极速模式刷限定的策略，所以拿 Gemini 优化了去**独立模拟 · 规程等级 1** 刷所有策略。
+> 本插件基于官方 **[MAA (MaaAssistantArknights)](https://github.com/MaaAssistantArknights/MaaAssistantArknights)** 制作——如果你还没有安装 MAA 本体，或想了解模拟器连接、基础配置等说明，请先前往 **[MAA 官方仓库](https://github.com/MaaAssistantArknights/MaaAssistantArknights)** / **[MAA 官网](https://maa.plus/)**。
+
+---
+
+## 核心优化亮点
+
+| 对比项 | MAA 原版卫戍协议小工具 | 本插件优化版 |
+| --- | --- | --- |
+| 刷取模式 | 仅支持「极速模拟」（只能刷限定策略） | 新增 **「独立模拟 · 规程等级 1」**，覆盖全部策略角标（含禁用盟约自动切核心盟约） |
+| 干员羁绊与阶级识别 | 依赖截图抠商店小图标，易漏识/误判 | 内置 **PRTS《卫戍协议·规程》全 144 名干员静态表**（`operators.json`），直接查表 100% 精准识别阶级与盟约 |
+| 羁绊与构筑思路 | 无定向羁绊 | **优先三精准**（精准 > 奥术 > 迅捷），成型后卖卡/换人死保不拆；**只抓聚合奶**；魔王 / Mon3tr / 夏栎进黑名单 |
+| 经济与买卡逻辑 | 偏极速盲买 | 适配独立模拟 13 回合 + BOSS 经济：优先升 6 本、差 1~2 费智能卖弱卡升本、未满人口自动用余钱上满、满本主抓 7 大核心主力 |
+| 站位与动态调位 | 放上去不管，前排易空或远程站前排送头 | **右上红门前整列设为近战专属列**（远程禁入），满人口自动卖弱卡腾格保前排；每回合开战前自动**前移后排近战堵门 + 远程往前补位**；第 14 回合 BOSS 自动前移集火 |
+| 局内弹窗兼容 | 部分独立模拟特有弹窗会卡住 | 完整兼容二选一 / 三选一（战术决策、道具/装备补给、追随者们「更换指令」等） |
+| 安装与卸载 | — | **~5 MB 即插即用补丁**，不动你的原版 `config/`，**点一下卸载 100% 还原官方原版、零残留** |
+
+---
+
+## 即插即用（3 步安装 · 1 步卸载）
+
+### 安装步骤
+> 适配基于 `.NET 10`（`dev-v2` 架构）的最新版官方 MAA。
+
+1. 点击右侧 **[Releases](https://github.com/HoolheyalkRay/MAA-Stronghold-Independent-Lv1/releases)**，下载最新的 **`MAA-Stronghold-Lv1-Patch-v*.zip`**（约 5 MB）并完整解压。
+2. 先**完全关闭正在运行的 MAA**，双击补丁里的 **`一键安装补丁.bat`**，在弹出的窗口里选中你的 MAA 根目录（包含 `MAA.exe` 的那个文件夹）。
+3. 打开 MAA → 左侧 **小工具** → **卫戍协议** → 选择 **「独立模拟 · 规程等级 1」** 即可全自动开刷！
+
+> **小提示**：刷角标期间建议在 MAA 设置里暂时关闭「自动更新」，防止重启后被官方版本自动覆盖回去。
+
+### 一键卸载（点一下就弄干净）
+刷完角标不想用了？**先关闭 MAA**，双击下面任意一个脚本即可 **100% 字节级还原回你的官方原版 MAA（不留任何多余文件）**：
+- 直接双击你的 MAA 目录里的 **`一键卸载卫戍补丁.bat`**（还原完后连脚本和备份目录都会自动清理干净）；
+- 或双击补丁包里的 **`一键卸载还原.bat`** 并选择你的 MAA 目录。
+
+---
+
+## 仓库目录说明
+
+- [`configs/`](./configs)：可直接浏览和自定义的所有策略配置文件
+  - `regulation/purchase.json`：7 大优先核心（塔露拉 → 赤刃明霄陈 → 维什戴尔 → 斩业星熊 → 逻各斯 → 蕾缪安 → 圣聆初雪）、5 阶主力白名单与黑名单
+  - `regulation/economy.json`：独立模拟刷新与卖卡升本策略参数
+  - `regulation/tiles.json`：#01 地图站位表（`path` 为右上红门近战专属列）
+  - `regulation/operators.json`：PRTS《卫戍协议·规程》全 144 名干员阶级与盟约静态表
+  - `tasks/StrongholdProtocol.json`：独立模拟入口与弹窗识别任务配置
+- [`tools/`](./tools)：即插即用安装器、一键卸载还原脚本与补丁打包脚本
+- [`source/stronghold-independent-lv1.patch`](./source/stronghold-independent-lv1.patch)：全部 C++ / C# / 资源改动的完整源码补丁（方便逐行审计）
+
+---
+
+## 常见问题
+
+- **分辨率要求**：与官方 MAA 一致，推荐使用 **1280×720（16:9）**。
+- **会不会改内存 / 封号？**：不会。与官方 MAA 一样，纯截图识别（OCR/模板匹配）+ 模拟触控操作。
+- **卡在某个新策略弹窗怎么办？**：把 MAA 目录 `debug\stronghold\` 里的最新截图和 `debug\asst.log` 提 Issue，很快就能补适配。
+
+---
+
+## 开源协议与源码说明
+
+- 本插件基于 [MaaAssistantArknights](https://github.com/MaaAssistantArknights/MaaAssistantArknights) 二次开发，遵循原项目 **AGPL-3.0** 开源协议（详见 [`LICENSE`](./LICENSE)）。
+- 完整可编译源码分支见：[HoolheyalkRay/MaaAssistantArknights (stronghold-independent-lv1)](https://github.com/HoolheyalkRay/MaaAssistantArknights/tree/stronghold-independent-lv1)，纯改动补丁见 [`source/stronghold-independent-lv1.patch`](./source/stronghold-independent-lv1.patch)。
+- 干员阶级与盟约静态数据整理自 [PRTS Wiki](https://prts.wiki/)，感谢 MAA 开发团队与 PRTS 维护者。
