@@ -50,11 +50,12 @@
 
 ---
 
-## 常见问题
+## 常见问题与反馈
 
 - **分辨率要求**：与官方 MAA 一致，推荐使用 **1280×720（16:9）**。
 - **会不会改内存 / 封号？**：不会。与官方 MAA 一样，纯截图识别（OCR/模板匹配）+ 模拟触控操作。
-- **卡在某个新策略弹窗怎么办？**：把 MAA 目录 `debug\stronghold\` 里的最新截图和 `debug\asst.log` 提 Issue，很快就能补适配。
+- **卡在某个新策略弹窗怎么办？**：请直接到**本仓库的 [Issues 页面](https://github.com/HoolheyalkRay/MAA-Stronghold-Independent-Lv1/issues)** 反馈（请勿去 MAA 官方仓库反馈本插件问题，我在那边看不到），发帖时把 MAA 目录 `debug\stronghold\` 里的最新截图和 `debug\asst.log` 一并贴上来，很快就能补适配。
+- **有优化建议怎么办？**：无论是运营逻辑、站位思路、干员黑名单/优先级还是新功能想法，都欢迎直接到**本仓库的 [Issues 页面](https://github.com/HoolheyalkRay/MAA-Stronghold-Independent-Lv1/issues)** 留言反馈！
 
 ---
 
