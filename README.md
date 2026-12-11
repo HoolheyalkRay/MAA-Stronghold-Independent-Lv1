@@ -60,6 +60,6 @@
 
 ## 开源协议与源码说明
 
-- 本插件基于 [MaaAssistantArknights](https://github.com/MaaAssistantArknights/MaaAssistantArknights) 二次开发，遵循原项目 **AGPL-3.0** 开源协议（详见 [`LICENSE`](./LICENSE)）。
-- 完整可编译源码分支见：[HoolheyalkRay/MaaAssistantArknights (stronghold-independent-lv1)](https://github.com/HoolheyalkRay/MaaAssistantArknights/tree/stronghold-independent-lv1)，纯改动补丁见 [`source/stronghold-independent-lv1.patch`](./source/stronghold-independent-lv1.patch)。
+- 本插件基于 [MaaAssistantArknights](https://github.com/MaaAssistantArknights/MaaAssistantArknights)（基准提交 `41c8724`）二次开发，遵循原项目 **AGPL-3.0** 开源协议（详见 [`LICENSE`](./LICENSE)）。
+- 本次对官方 MAA 的全部 C++ / C# / JSON 源码改动均完整公开在 [`source/stronghold-independent-lv1.patch`](./source/stronghold-independent-lv1.patch)，可基于官方 `dev-v2` 直接 `git apply` 复现编译。
 - 干员阶级与盟约静态数据整理自 [PRTS Wiki](https://prts.wiki/)，感谢 MAA 开发团队与 PRTS 维护者。
