@@ -294,12 +294,12 @@
         "ocrReplace": [["[^\\d]", ""]]
     },
     "StrongholdProtocol@ShopSlotsOcr": {
-        "doc": "剩余可放置角色数（加宽兼容策略突破 10 人口的两位数显示）。确认朝向后若读数不符合一次部署的变化，按重试次数和间隔重新取图。",
+        "doc": "剩余可放置角色数（左边界右移避开「色：」防止误识为 3:8->38，同时保留两位数宽度）。确认朝向后若读数不符合一次部署的变化，按重试次数和间隔重新取图。",
         "baseTask": "NumberOcrReplace",
         "specialParams": [3],
         "postDelay": 150,
-        "roi": [1232, 376, 40, 30],
-        "ocrReplace": [["[^\\d]", ""]]
+        "roi": [1244, 376, 34, 30],
+        "ocrReplace": [["^.*[:：]", ""], ["[^\\d]", ""]]
     },
     "StrongholdProtocol@ShopUpgradeCostOcr": {
         "doc": "升级按钮随商店等级横移。找不到 ｢升级｣ 文字时，在此区域读取费用。",

@@ -278,7 +278,7 @@ index 546e846..dc78471 100644
 +    ]
  }
 diff --git a/resource/tasks/StrongholdProtocol/StrongholdProtocol.json b/resource/tasks/StrongholdProtocol/StrongholdProtocol.json
-index 99a2809..d2c8a22 100644
+index 99a2809..6397a8b 100644
 --- a/resource/tasks/StrongholdProtocol/StrongholdProtocol.json
 +++ b/resource/tasks/StrongholdProtocol/StrongholdProtocol.json
 @@ -17,6 +17,49 @@
@@ -416,7 +416,7 @@ index 99a2809..d2c8a22 100644
      "StrongholdProtocol@CustomSquadTitle": {
          "baseTask": "StrongholdProtocol@ConfirmInfo",
          "text": ["确定自选编队"]
-@@ -179,17 +288,17 @@
+@@ -179,18 +288,18 @@
          "ocrReplace": [["[^\\d]", ""]]
      },
      "StrongholdProtocol@ShopRoundOcr": {
@@ -429,15 +429,17 @@ index 99a2809..d2c8a22 100644
      },
      "StrongholdProtocol@ShopSlotsOcr": {
 -        "doc": "剩余可放置角色数。确认朝向后若读数不符合一次部署的变化，按重试次数和间隔重新取图。",
-+        "doc": "剩余可放置角色数（加宽兼容策略突破 10 人口的两位数显示）。确认朝向后若读数不符合一次部署的变化，按重试次数和间隔重新取图。",
++        "doc": "剩余可放置角色数（左边界右移避开「色：」防止误识为 3:8->38，同时保留两位数宽度）。确认朝向后若读数不符合一次部署的变化，按重试次数和间隔重新取图。",
          "baseTask": "NumberOcrReplace",
          "specialParams": [3],
          "postDelay": 150,
 -        "roi": [1241, 377, 24, 28],
-+        "roi": [1232, 376, 40, 30],
-         "ocrReplace": [["[^\\d]", ""]]
+-        "ocrReplace": [["[^\\d]", ""]]
++        "roi": [1244, 376, 34, 30],
++        "ocrReplace": [["^.*[:：]", ""], ["[^\\d]", ""]]
      },
      "StrongholdProtocol@ShopUpgradeCostOcr": {
+         "doc": "升级按钮随商店等级横移。找不到 ｢升级｣ 文字时，在此区域读取费用。",
 @@ -217,6 +326,10 @@
          "ocrReplace": [
              ["^[oO]$", "0"],
