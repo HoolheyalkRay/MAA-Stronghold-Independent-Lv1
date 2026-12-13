@@ -25,10 +25,10 @@ index 0000000..d731464
 +}
 diff --git a/resource/stronghold_protocol/regulation/operators.json b/resource/stronghold_protocol/regulation/operators.json
 new file mode 100644
-index 0000000..09fff7b
+index 0000000..74fe080
 --- /dev/null
 +++ b/resource/stronghold_protocol/regulation/operators.json
-@@ -0,0 +1,149 @@
+@@ -0,0 +1,168 @@
 +{
 +    "doc": "卫戍协议·规程全干员静态数据（来源：PRTS 卫戍协议·规程/PRTS盟约记录/干员数据库）。用于直接查表获取干员卫戍阶级(1-6)与盟约(含灵巧/精准/奥术/迅捷)，图标识别仅作自选干员兜底。",
 +    "operators": {
@@ -176,6 +176,25 @@ index 0000000..09fff7b
 +        "蕾缪安": { "tier": 6, "covenants": ["精准", "迅捷"] },
 +        "缪尔赛思": { "tier": 6, "covenants": ["协防干员"] },
 +        "帕拉斯": { "tier": 6, "covenants": ["灵巧", "助力"] }
++    },
++    "strategy_covenants": {
++        "望": "炎",
++        "杜遥夜": "炎",
++        "娜仁图亚": "萨尔贡",
++        "佩佩": "萨尔贡",
++        "洛洛": "维多利亚",
++        "哈洛德": "维多利亚",
++        "歌蕾蒂娅": "阿戈尔",
++        "克莱门莎": "阿戈尔",
++        "焰尾": "卡西米尔",
++        "玛恩纳": "卡西米尔",
++        "耶拉": "谢拉格",
++        "休露丝": "谢拉格",
++        "裁度": "叙拉古",
++        "贾维": "叙拉古",
++        "车尔尼": "莱塔尼亚",
++        "怒潮凛冬": "乌萨斯",
++        "引星棘刺": "伊比利亚"
 +    }
 +}
 diff --git a/resource/stronghold_protocol/regulation/purchase.json b/resource/stronghold_protocol/regulation/purchase.json
@@ -484,10 +503,10 @@ index 3413565..6361e9b 100644
                  regulation_dir / file,
                  "StrongholdProtocolConfig")) {
 diff --git a/src/MaaCore/Config/StrongholdProtocol/StrongholdProtocolConfig.cpp b/src/MaaCore/Config/StrongholdProtocol/StrongholdProtocolConfig.cpp
-index 3db5172..f04b349 100644
+index 3db5172..1dbdd55 100644
 --- a/src/MaaCore/Config/StrongholdProtocol/StrongholdProtocolConfig.cpp
 +++ b/src/MaaCore/Config/StrongholdProtocol/StrongholdProtocolConfig.cpp
-@@ -56,6 +56,30 @@ bool asst::StrongholdProtocolConfig::is_six_star(const std::string& name) const
+@@ -56,6 +56,38 @@ bool asst::StrongholdProtocolConfig::is_six_star(const std::string& name) const
      return !opers.empty() && std::ranges::all_of(opers, [](const auto& oper) { return oper->rarity == 6; });
  }
  
@@ -515,10 +534,18 @@ index 3db5172..f04b349 100644
 +    return false;
 +}
 +
++std::string asst::StrongholdProtocolConfig::strategy_covenant(const std::string& name) const
++{
++    if (const auto it = m_strategy_covenants.find(name); it != m_strategy_covenants.end()) {
++        return it->second;
++    }
++    return {};
++}
++
  bool asst::StrongholdProtocolConfig::parse_purchase(const json::value& json, bool custom)
  {
      if (!json.is_object()) {
-@@ -63,7 +87,7 @@ bool asst::StrongholdProtocolConfig::parse_purchase(const json::value& json, boo
+@@ -63,7 +95,7 @@ bool asst::StrongholdProtocolConfig::parse_purchase(const json::value& json, boo
          return false;
      }
      Purchase purchase = custom ? m_purchase : Purchase {};
@@ -527,7 +554,7 @@ index 3db5172..f04b349 100644
          const auto entries = json.find(key);
          if (!entries) {
              continue;
-@@ -112,6 +136,26 @@ bool asst::StrongholdProtocolConfig::parse_purchase(const json::value& json, boo
+@@ -112,6 +144,26 @@ bool asst::StrongholdProtocolConfig::parse_purchase(const json::value& json, boo
          if (key == "squad_blacklist") {
              purchase.squad_blacklist = std::move(names);
          }
@@ -554,7 +581,7 @@ index 3db5172..f04b349 100644
      }
      m_purchase = std::move(purchase);
      return true;
-@@ -186,6 +230,114 @@ bool asst::StrongholdTierBadgeConfig::check_json(const json::value& json) const
+@@ -186,6 +238,128 @@ bool asst::StrongholdTierBadgeConfig::check_json(const json::value& json) const
             cfg.min_contrast <= 255 && cfg.max_background_value >= 0 && cfg.max_background_value <= 255;
  }
  
@@ -662,14 +689,28 @@ index 3db5172..f04b349 100644
 +        table[name] = std::move(parsed);
 +    }
 +    m_operators = std::move(table);
-+    LogInfo << __FUNCTION__ << "loaded PRTS stronghold operators:" << m_operators.size();
++    if (const auto strat_covs = json.find("strategy_covenants")) {
++        if (!strat_covs->is_object()) {
++            LogError << __FUNCTION__ << "expected an object for strategy_covenants";
++            return false;
++        }
++        auto smap = custom ? m_strategy_covenants : std::unordered_map<std::string, std::string> {};
++        for (const auto& [sname, cov] : strat_covs->as_object()) {
++            if (!sname.empty() && cov.is_string() && !cov.as_string().empty()) {
++                smap[sname] = cov.as_string();
++            }
++        }
++        m_strategy_covenants = std::move(smap);
++    }
++    LogInfo << __FUNCTION__ << "loaded PRTS stronghold operators:" << m_operators.size()
++            << "strategy_covenants:" << m_strategy_covenants.size();
 +    return true;
 +}
 +
  bool asst::StrongholdProtocolConfig::parse(const json::value& json)
  {
      LogTraceFunction;
-@@ -205,6 +357,16 @@ bool asst::StrongholdProtocolConfig::parse(const json::value& json)
+@@ -205,6 +379,16 @@ bool asst::StrongholdProtocolConfig::parse(const json::value& json)
          return parse_purchase(json, custom);
      }
  
@@ -686,7 +727,7 @@ index 3db5172..f04b349 100644
      if (m_path.filename() == utils::path("strategy_grid.json") ||
          m_path.filename() == utils::path("strategy_grid_custom.json")) {
          if (!json.is<StrongholdStrategyGrid>()) {
-@@ -226,7 +388,25 @@ bool asst::StrongholdProtocolConfig::parse(const json::value& json)
+@@ -226,7 +410,25 @@ bool asst::StrongholdProtocolConfig::parse(const json::value& json)
          out = Point { item.as_array()[0].as_integer(), item.as_array()[1].as_integer() };
          return true;
      };
@@ -713,7 +754,7 @@ index 3db5172..f04b349 100644
          const auto arr = json.find(key);
          if (!arr) {
              return true;
-@@ -236,18 +416,41 @@ bool asst::StrongholdProtocolConfig::parse(const json::value& json)
+@@ -236,18 +438,41 @@ bool asst::StrongholdProtocolConfig::parse(const json::value& json)
              return false;
          }
          for (const auto& item : arr->as_array()) {
@@ -762,7 +803,7 @@ index 3db5172..f04b349 100644
      }
      m_tiles = std::move(tiles);
 diff --git a/src/MaaCore/Config/StrongholdProtocol/StrongholdProtocolConfig.h b/src/MaaCore/Config/StrongholdProtocol/StrongholdProtocolConfig.h
-index d93a77a..1dc6b68 100644
+index d93a77a..6ef752c 100644
 --- a/src/MaaCore/Config/StrongholdProtocol/StrongholdProtocolConfig.h
 +++ b/src/MaaCore/Config/StrongholdProtocol/StrongholdProtocolConfig.h
 @@ -3,6 +3,7 @@
@@ -865,7 +906,7 @@ index d93a77a..1dc6b68 100644
      bool is_six_star(const std::string& name) const;
  
      // 同名干员有多个职业时取赛季指定的职业，无法确定时返回 Unknown。
-@@ -45,6 +114,22 @@ public:
+@@ -45,6 +114,25 @@ public:
  
      const StrongholdStrategyGrid& get_strategy_grid() const { return m_strategy_grid; }
  
@@ -885,10 +926,13 @@ index d93a77a..1dc6b68 100644
 +
 +    bool has_oper_data(const std::string& name) const { return m_operators.contains(name); }
 +
++    // 查 PRTS 阵营限定策略所需的核心盟约（泛用策略返回空串）。
++    std::string strategy_covenant(const std::string& name) const;
++
  protected:
      virtual bool parse(const json::value& json) override;
  
-@@ -57,14 +142,21 @@ private:
+@@ -57,14 +145,22 @@ private:
          NamedOpers substitutes;
          NamedOpers forms;
          std::unordered_set<std::string> squad_blacklist;
@@ -907,6 +951,7 @@ index d93a77a..1dc6b68 100644
      StrongholdStrategyGrid m_strategy_grid {};
 +    StrongholdEconomyConfig m_economy {};
 +    std::unordered_map<std::string, StrongholdOperEntry> m_operators;
++    std::unordered_map<std::string, std::string> m_strategy_covenants;
  };
  
  inline static auto& StrongholdProtocol = StrongholdProtocolConfig::get_instance();
@@ -945,7 +990,7 @@ index 89c0d1d..7c08ba7 100644
      return true;
  }
 diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
-index a7c2196..77905ae 100644
+index a7c2196..44e2f31 100644
 --- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
 +++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
 @@ -20,6 +20,7 @@
@@ -970,18 +1015,21 @@ index a7c2196..77905ae 100644
  bool StrongholdProtocolTaskPlugin::_run()
  {
      LogTraceFunction;
-@@ -85,6 +93,10 @@ bool StrongholdProtocolTaskPlugin::_run()
+@@ -85,6 +93,13 @@ bool StrongholdProtocolTaskPlugin::_run()
      BoardState board;
      m_bench_shop_unconfirmed = false;
      m_last_tile.reset();
 +    m_active_covenants.clear();
++    m_inactive_covenants.clear();
++    m_required_covenant.clear();
++    m_candidate_covenants.clear();
 +    m_exhausted_covenants.clear();
 +    m_prefer_right_covenant = false;
 +    m_covenant_rerolls = 0;
      // 选定策略、推进到新回合或结算时刷新进度，战斗和过场保留原来的计时。
      constexpr auto stall_timeout = std::chrono::minutes(10);
      // 连续看不到活动界面时提前停止。
-@@ -100,8 +112,8 @@ bool StrongholdProtocolTaskPlugin::_run()
+@@ -100,8 +115,8 @@ bool StrongholdProtocolTaskPlugin::_run()
  
          bool progressed = false;
          const auto image = ctrler()->get_image();
@@ -992,7 +1040,7 @@ index a7c2196..77905ae 100644
                  m_last_tile.reset();
              }
              last_in_garrison = std::chrono::steady_clock::now();
-@@ -126,19 +138,41 @@ bool StrongholdProtocolTaskPlugin::_run()
+@@ -126,19 +141,41 @@ bool StrongholdProtocolTaskPlugin::_run()
                  callback(AsstMsg::SubTaskExtraInfo, info);
                  return true;
              }
@@ -1037,7 +1085,7 @@ index a7c2196..77905ae 100644
          case Scene::Reconnect:
              ProcessTask(*this, { "StrongholdProtocol@ReconnectAvailable" }).set_retry_times(0).run();
              break;
-@@ -146,7 +180,7 @@ bool StrongholdProtocolTaskPlugin::_run()
+@@ -146,7 +183,7 @@ bool StrongholdProtocolTaskPlugin::_run()
              ProcessTask(*this, { "StrongholdProtocol@BattleTimeout" }).set_retry_times(0).run();
              break;
          case Scene::ConfirmInfo:
@@ -1046,7 +1094,7 @@ index a7c2196..77905ae 100644
              break;
          case Scene::CustomSquad:
              // 自选编队页：pick_squad 按权重选人后自行点确认
-@@ -206,10 +240,13 @@ StrongholdProtocolTaskPlugin::Scene StrongholdProtocolTaskPlugin::detect_scene(c
+@@ -206,10 +243,13 @@ StrongholdProtocolTaskPlugin::Scene StrongholdProtocolTaskPlugin::detect_scene(c
      if (has("ReturnHome")) {
          return Scene::Settlement;
      }
@@ -1061,7 +1109,7 @@ index a7c2196..77905ae 100644
      if (has("ConfirmReadyOcr")) {
          return Scene::ConfirmPopup;
      }
-@@ -233,10 +270,13 @@ StrongholdProtocolTaskPlugin::Scene StrongholdProtocolTaskPlugin::detect_scene(c
+@@ -233,10 +273,13 @@ StrongholdProtocolTaskPlugin::Scene StrongholdProtocolTaskPlugin::detect_scene(c
      if (has("ReconnectAvailable")) {
          return has("Reconnect") ? Scene::Reconnect : Scene::Unknown;
      }
@@ -1077,7 +1125,7 @@ index a7c2196..77905ae 100644
          return Scene::StartSimulation;
      }
      if (has("SimulationHud")) {
-@@ -261,17 +301,24 @@ bool StrongholdProtocolTaskPlugin::click_template(const std::string& task_name)
+@@ -261,17 +304,24 @@ bool StrongholdProtocolTaskPlugin::click_template(const std::string& task_name)
  
  static int opening_front_priority(const std::string& name)
  {
@@ -1110,7 +1158,7 @@ index a7c2196..77905ae 100644
      default:
          return 0;
      }
-@@ -282,6 +329,11 @@ bool StrongholdProtocolTaskPlugin::is_medic(const std::string& name)
+@@ -282,6 +332,11 @@ bool StrongholdProtocolTaskPlugin::is_medic(const std::string& name)
      return StrongholdProtocol.get_role(name) == battle::Role::Medic;
  }
  
@@ -1122,7 +1170,7 @@ index a7c2196..77905ae 100644
  std::optional<int> StrongholdProtocolTaskPlugin::measure_grid_shift(const cv::Mat& before, const cv::Mat& after)
  {
      // 用滚动前的一条横带（Roi@StrategyGridStrip）在滚动后的网格可见区（Roi@StrategyGrid）里找位置，
-@@ -306,6 +358,113 @@ std::optional<int> StrongholdProtocolTaskPlugin::measure_grid_shift(const cv::Ma
+@@ -306,6 +361,124 @@ std::optional<int> StrongholdProtocolTaskPlugin::measure_grid_shift(const cv::Ma
      return strip_cv.y - (grid_cv.y + max_loc.y);
  }
  
@@ -1167,8 +1215,8 @@ index a7c2196..77905ae 100644
 +    LogTraceFunction;
 +
 +    if (m_simulation_mode == StrongholdSimulationMode::IndependentLv1) {
-+        static constexpr std::array<std::string_view, 8> kKnownCovenants = {
-+            "叙拉古", "伊比利亚", "炎", "谢拉格", "乌萨斯", "维多利亚", "莱塔尼亚", "萨尔贡",
++        static constexpr std::array<std::string_view, 10> kKnownCovenants = {
++            "叙拉古", "伊比利亚", "炎", "谢拉格", "乌萨斯", "维多利亚", "莱塔尼亚", "萨尔贡", "阿戈尔", "卡西米尔",
 +        };
 +        const auto image = ctrler()->get_image();
 +        auto read_group = [&](const char* task_name) {
@@ -1195,8 +1243,16 @@ index a7c2196..77905ae 100644
 +        auto score_group = [&](const std::vector<std::string>& group) {
 +            int score = 0;
 +            for (const auto& cov : group) {
-+                if (std::ranges::find(preferred, cov) != preferred.end()) {
++                // 最高优先级：命中当前按顺序要刷策略的精确所需核心盟约（如 娜仁图亚 -> 萨尔贡）
++                if (!m_required_covenant.empty() && cov == m_required_covenant) {
++                    score += 1000;
++                }
++                // 次高优先级：命中因被禁用策略锁定的候选核心盟约集合（上一把未选中的另一侧盟约交集）
++                if (m_candidate_covenants.contains(cov)) {
 +                    score += 100;
++                }
++                if (std::ranges::find(preferred, cov) != preferred.end()) {
++                    score += 50;
 +                }
 +                if (!m_exhausted_covenants.contains(cov)) {
 +                    score += 10;
@@ -1209,15 +1265,18 @@ index a7c2196..77905ae 100644
 +        const int right_score = score_group(right_covenants);
 +        const bool choose_right = right_score > left_score || (right_score == left_score && m_prefer_right_covenant);
 +
-+        LogInfo << __FUNCTION__ << "covenants left_count" << left_covenants.size() << "score" << left_score
-+                << "right_count" << right_covenants.size() << "score" << right_score << "choose_right" << choose_right;
++        LogInfo << __FUNCTION__ << "required" << m_required_covenant << "candidates" << m_candidate_covenants.size()
++                << "left_count" << left_covenants.size() << "score" << left_score << "right_count"
++                << right_covenants.size() << "score" << right_score << "choose_right" << choose_right;
 +
 +        if (choose_right) {
 +            ProcessTask(*this, { "StrongholdProtocol@ConfirmSelectRightGroup" }).set_retry_times(0).run();
 +            m_active_covenants = right_covenants;
++            m_inactive_covenants = left_covenants;
 +        }
 +        else {
 +            m_active_covenants = left_covenants;
++            m_inactive_covenants = right_covenants;
 +        }
 +    }
 +    return click_template("StrongholdProtocol@Nav@ReadyScreen");
@@ -1236,7 +1295,7 @@ index a7c2196..77905ae 100644
  // ---------------- 局外：选策略 / 自选编队 ----------------
  
  static std::optional<int> read_strategy_passed(const cv::Mat& panel)
-@@ -461,7 +620,7 @@ StrongholdProtocolTaskPlugin::StrategyResult StrongholdProtocolTaskPlugin::pick_
+@@ -461,7 +634,7 @@ StrongholdProtocolTaskPlugin::StrategyResult StrongholdProtocolTaskPlugin::pick_
      };
  
      // 按立绘和角标定位可选卡，即使卡框或滑块识别不全也能继续选策略。
@@ -1245,7 +1304,7 @@ index a7c2196..77905ae 100644
          const cv::Rect grid_cv = make_rect<cv::Rect>(task_roi("StrongholdProtocol@Roi@StrategyGrid"));
          if (grid_cv.empty() || (grid_cv & cv::Rect(0, 0, img.cols, img.rows)) != grid_cv) {
              return std::vector<Point> {};
-@@ -495,7 +654,7 @@ StrongholdProtocolTaskPlugin::StrategyResult StrongholdProtocolTaskPlugin::pick_
+@@ -495,7 +668,7 @@ StrongholdProtocolTaskPlugin::StrategyResult StrongholdProtocolTaskPlugin::pick_
              evidence.emplace_back(grid_cv.x + rc.x + rc.width / 2.0, grid_cv.y + rc.y + rc.height / 2.0);
          }
  
@@ -1254,7 +1313,7 @@ index a7c2196..77905ae 100644
              const auto task = Task.get<MatchTaskInfo>(name);
              if (!task || task->roi.empty() || task->rect_move.empty()) {
                  return;
-@@ -506,16 +665,16 @@ StrongholdProtocolTaskPlugin::StrategyResult StrongholdProtocolTaskPlugin::pick_
+@@ -506,16 +679,16 @@ StrongholdProtocolTaskPlugin::StrategyResult StrongholdProtocolTaskPlugin::pick_
                  for (const auto& hit : *hits) {
                      const Rect cell = hit.rect.move(task->rect_move);
                      evidence.emplace_back(cell.x + cell.width / 2.0, cell.y + cell.height / 2.0);
@@ -1277,7 +1336,7 @@ index a7c2196..77905ae 100644
  
          // 列心吸附过滤杂散（顶栏图标/左栏暗红横幅/详情面板亮块的证据落不到列心附近），再按卡去重
          std::ranges::sort(evidence, [](const Ev& a, const Ev& b) { return a.y != b.y ? a.y < b.y : a.x < b.x; });
-@@ -610,7 +769,7 @@ StrongholdProtocolTaskPlugin::StrategyResult StrongholdProtocolTaskPlugin::pick_
+@@ -610,7 +783,7 @@ StrongholdProtocolTaskPlugin::StrategyResult StrongholdProtocolTaskPlugin::pick_
                 sleep(scroll_task->post_delay);
      };
  
@@ -1286,7 +1345,7 @@ index a7c2196..77905ae 100644
      auto image = ctrler()->get_image();
      auto thumb = scrollbar(image);
      for (int page = 0; thumb && thumb->y > track_top + 2 && page < max_pages; ++page) {
-@@ -624,6 +783,7 @@ StrongholdProtocolTaskPlugin::StrategyResult StrongholdProtocolTaskPlugin::pick_
+@@ -624,6 +797,7 @@ StrongholdProtocolTaskPlugin::StrategyResult StrongholdProtocolTaskPlugin::pick_
          }
      }
      bool verified = thumb && std::abs(thumb->y - track_top) <= 2;
@@ -1294,7 +1353,7 @@ index a7c2196..77905ae 100644
      std::vector<std::string> tried;
      std::vector<Point> covered_top;
      for (int page = 0; page < max_pages && !need_exit(); ++page) {
-@@ -632,7 +792,8 @@ StrongholdProtocolTaskPlugin::StrategyResult StrongholdProtocolTaskPlugin::pick_
+@@ -632,7 +806,8 @@ StrongholdProtocolTaskPlugin::StrategyResult StrongholdProtocolTaskPlugin::pick_
              return StrategyResult::IncompleteScan;
          }
          std::vector<Rect> completed;
@@ -1304,7 +1363,7 @@ index a7c2196..77905ae 100644
          if (thumb) {
              auto frames = detect_card_frames(image, *thumb, verified);
              verified &= !frames.empty();
-@@ -663,7 +824,14 @@ StrongholdProtocolTaskPlugin::StrategyResult StrongholdProtocolTaskPlugin::pick_
+@@ -663,7 +838,78 @@ StrongholdProtocolTaskPlugin::StrategyResult StrongholdProtocolTaskPlugin::pick_
              if (need_exit()) {
                  return StrategyResult::IncompleteScan;
              }
@@ -1317,10 +1376,74 @@ index a7c2196..77905ae 100644
 +            }
 +            if (is_disabled) {
 +                has_uncompleted_disabled = true;
++                // 优先按策略列表顺序刷完：当遇到排在最前面的未完成策略因核心盟约被禁而无法选择时，
++                // 不跳过它去刷后面的策略，而是直接锁定其所需核心盟约并退出重选有对应盟约的阵容！
++                if (m_simulation_mode == StrongholdSimulationMode::IndependentLv1 && m_covenant_rerolls < 3) {
++                    // 尝试点击被禁用卡片读出策略名，查 PRTS 表直接锁定精确核心盟约（如 娜仁图亚 -> 萨尔贡）。
++                    std::string before_name;
++                    {
++                        OCRer before_ocr(ctrler()->get_image());
++                        before_ocr.set_task_info("StrongholdProtocol@StrategyName");
++                        if (const auto rows = before_ocr.analyze(); rows && !rows->front().text.empty()) {
++                            before_name = rows->front().text;
++                        }
++                    }
++                    std::string exact_cov;
++                    if (ctrler()->click(Point { pt.x + grid_offset, pt.y }) && sleep(350)) {
++                        OCRer after_ocr(ctrler()->get_image());
++                        after_ocr.set_task_info("StrongholdProtocol@StrategyName");
++                        if (const auto rows = after_ocr.analyze(); rows && !rows->front().text.empty()) {
++                            const std::string& dname = rows->front().text;
++                            const std::string cov = StrongholdProtocol.strategy_covenant(dname);
++                            if (!cov.empty() && (dname != before_name ||
++                                                 std::ranges::find(m_active_covenants, cov) == m_active_covenants.end())) {
++                                exact_cov = cov;
++                                LogInfo << __FUNCTION__ << "first uncompleted strategy disabled:" << dname
++                                        << "requires covenant:" << exact_cov;
++                            }
++                        }
++                    }
++                    if (!exact_cov.empty()) {
++                        m_required_covenant = exact_cov;
++                        m_candidate_covenants.clear();
++                    }
++                    else if (!m_inactive_covenants.empty()) {
++                        // 若无法直接点开红标卡读名，则所需盟约必在本次未选中的另一侧 4 个盟约里；
++                        // 多次取交集最多 2 次即可精准缩窄到目标盟约。
++                        if (m_candidate_covenants.empty()) {
++                            m_candidate_covenants.insert(m_inactive_covenants.begin(), m_inactive_covenants.end());
++                        }
++                        else {
++                            std::set<std::string> narrowed;
++                            for (const auto& c : m_inactive_covenants) {
++                                if (m_candidate_covenants.contains(c)) {
++                                    narrowed.emplace(c);
++                                }
++                            }
++                            if (!narrowed.empty()) {
++                                m_candidate_covenants = std::move(narrowed);
++                            }
++                            else {
++                                m_candidate_covenants.clear();
++                                m_candidate_covenants.insert(m_inactive_covenants.begin(), m_inactive_covenants.end());
++                            }
++                        }
++                    }
++                    for (const auto& cov : m_active_covenants) {
++                        m_exhausted_covenants.emplace(cov);
++                    }
++                    m_prefer_right_covenant = !m_prefer_right_covenant;
++                    ++m_covenant_rerolls;
++                    LogInfo << __FUNCTION__
++                            << "encountered disabled priority strategy in order, exiting to switch covenant (reroll"
++                            << m_covenant_rerolls << "/3, required:" << m_required_covenant
++                            << ", candidates:" << m_candidate_covenants.size() << ")";
++                    return StrategyResult::NeedAlternateCovenant;
++                }
                  continue;
              }
  
-@@ -729,11 +897,12 @@ StrongholdProtocolTaskPlugin::StrategyResult StrongholdProtocolTaskPlugin::pick_
+@@ -729,12 +975,25 @@ StrongholdProtocolTaskPlugin::StrategyResult StrongholdProtocolTaskPlugin::pick_
                      return StrategyResult::IncompleteScan;
                  }
                  scene = detect_scene(ctrler()->get_image());
@@ -1331,11 +1454,25 @@ index a7c2196..77905ae 100644
                      !need_exit()) {
                      next_scene = scene;
                      m_current_strategy = strategy_name;
+-                    LogInfo << "select strategy:" << strategy_name << "passed" << passed << "target" << m_target;
 +                    m_covenant_rerolls = 0;
-                     LogInfo << "select strategy:" << strategy_name << "passed" << passed << "target" << m_target;
++                    m_candidate_covenants.clear();
++                    m_exhausted_covenants.clear();
++                    // 若当前策略本局打完仍未达目标（如 2/6 -> 3/6），记住它所需的核心盟约，
++                    // 下局在 1/3 直接选中有该盟约的一侧，免去退出重进，一口气按顺序刷满！
++                    const std::string req_cov = StrongholdProtocol.strategy_covenant(strategy_name);
++                    if (!req_cov.empty() && passed + 1 < m_target) {
++                        m_required_covenant = req_cov;
++                    }
++                    else {
++                        m_required_covenant.clear();
++                    }
++                    LogInfo << "select strategy:" << strategy_name << "passed" << passed << "target" << m_target
++                            << "next_required_covenant" << m_required_covenant;
                      auto info = basic_info_with_what("StrongholdStrategy");
                      info["details"]["name"] = strategy_name;
-@@ -749,6 +918,23 @@ StrongholdProtocolTaskPlugin::StrategyResult StrongholdProtocolTaskPlugin::pick_
+                     info["details"]["passed"] = passed;
+@@ -749,6 +1008,23 @@ StrongholdProtocolTaskPlugin::StrategyResult StrongholdProtocolTaskPlugin::pick_
              }
          }
          if (thumb && std::abs(thumb->br().y - track_bottom) <= 2) {
@@ -1359,7 +1496,7 @@ index a7c2196..77905ae 100644
              if (!verified) {
                  LogWarn << "reached the end of the strategy list with unverified cards";
              }
-@@ -910,10 +1096,10 @@ bool StrongholdProtocolTaskPlugin::pick_squad(BoardState& board)
+@@ -910,10 +1186,10 @@ bool StrongholdProtocolTaskPlugin::pick_squad(BoardState& board)
  
  // ---------------- 局内：商店读取与操作 ----------------
  
@@ -1372,7 +1509,7 @@ index a7c2196..77905ae 100644
  {
      // 任务自身的 [^\d] 剔除表会整体覆盖 baseTask NumberOcrReplace 的纠错表（baseTask 不合并数组），
      // 串联回纠错表让 O→0、l→1 等误识别先纠正再剔除，而不是被删掉
-@@ -939,7 +1125,41 @@ std::optional<int> StrongholdProtocolTaskPlugin::read_number(
+@@ -939,7 +1215,41 @@ std::optional<int> StrongholdProtocolTaskPlugin::read_number(
      if (!ocr.analyze() || !utils::chars_to_number(ocr.get_result().text, value)) {
          return std::nullopt;
      }
@@ -1415,7 +1552,7 @@ index a7c2196..77905ae 100644
  }
  
  std::optional<int> StrongholdProtocolTaskPlugin::read_gold(const cv::Mat& image)
-@@ -948,11 +1168,7 @@ std::optional<int> StrongholdProtocolTaskPlugin::read_gold(const cv::Mat& image)
+@@ -948,11 +1258,7 @@ std::optional<int> StrongholdProtocolTaskPlugin::read_gold(const cv::Mat& image)
      constexpr int tries = 3;
      for (int attempt = 0; attempt < tries && !need_exit(); ++attempt) {
          const cv::Mat img = attempt == 0 ? image : ctrler()->get_image();
@@ -1428,7 +1565,7 @@ index a7c2196..77905ae 100644
              return gold;
          }
          if (attempt + 1 < tries) {
-@@ -971,6 +1187,7 @@ StrongholdProtocolTaskPlugin::ShopInfo StrongholdProtocolTaskPlugin::read_shop(c
+@@ -971,6 +1277,7 @@ StrongholdProtocolTaskPlugin::ShopInfo StrongholdProtocolTaskPlugin::read_shop(c
      if (board.maxed_shop_x) {
          info.maxed = true;
          info.upgrade_x = board.maxed_shop_x;
@@ -1436,7 +1573,7 @@ index a7c2196..77905ae 100644
          m_upgrade_x = info.upgrade_x;
          return info;
      }
-@@ -986,6 +1203,7 @@ StrongholdProtocolTaskPlugin::ShopInfo StrongholdProtocolTaskPlugin::read_shop(c
+@@ -986,6 +1293,7 @@ StrongholdProtocolTaskPlugin::ShopInfo StrongholdProtocolTaskPlugin::read_shop(c
                  info.maxed = true;
                  info.upgrade_x = tr.rect.x + tr.rect.width / 2;
                  board.maxed_shop_x = info.upgrade_x;
@@ -1444,7 +1581,7 @@ index a7c2196..77905ae 100644
                  break;
              }
          }
-@@ -1023,37 +1241,45 @@ static std::vector<Rect> locate_tier_badges(const cv::Mat& image, const Rect& sc
+@@ -1023,37 +1331,45 @@ static std::vector<Rect> locate_tier_badges(const cv::Mat& image, const Rect& sc
          return {};
      }
  
@@ -1518,7 +1655,7 @@ index a7c2196..77905ae 100644
          }
      }
      return badges;
-@@ -1072,6 +1298,38 @@ std::vector<StrongholdProtocolTaskPlugin::ShopCard>
+@@ -1072,6 +1388,38 @@ std::vector<StrongholdProtocolTaskPlugin::ShopCard>
      }
  
      const auto& oper_names = BattleData.get_all_oper_names();
@@ -1557,7 +1694,7 @@ index a7c2196..77905ae 100644
      const auto parse_cost = [](std::string_view text) -> std::optional<int> {
          unsigned value = 0;
          if (text.size() <= 2 && utils::chars_to_number<unsigned, true>(text, value)) {
-@@ -1141,7 +1399,8 @@ std::vector<StrongholdProtocolTaskPlugin::ShopCard>
+@@ -1141,7 +1489,8 @@ std::vector<StrongholdProtocolTaskPlugin::ShopCard>
              for (const auto& tr : results) {
                  const int dx = tr.rect.x - old.name_left;
                  const int cy = center_y(tr.rect);
@@ -1567,7 +1704,7 @@ index a7c2196..77905ae 100644
                      continue;
                  }
                  const int x = old.x + dx;
-@@ -1180,14 +1439,41 @@ std::vector<StrongholdProtocolTaskPlugin::ShopCard>
+@@ -1180,14 +1529,41 @@ std::vector<StrongholdProtocolTaskPlugin::ShopCard>
                  card.empty = true;
                  continue;
              }
@@ -1616,7 +1753,7 @@ index a7c2196..77905ae 100644
              }
          }
          if (const auto it = recovered.find(x); it != recovered.end()) {
-@@ -1204,12 +1490,13 @@ std::vector<StrongholdProtocolTaskPlugin::ShopCard>
+@@ -1204,12 +1580,13 @@ std::vector<StrongholdProtocolTaskPlugin::ShopCard>
              card.cost = read_card_cost(x);
          }
          if (!card.empty) {
@@ -1632,7 +1769,7 @@ index a7c2196..77905ae 100644
      }
      // 普通商店的费用徽章可能只读出一小段像 0 的笔画；混有付费卡时，单独的 0 需要补读。
      if (std::ranges::any_of(cards, [](const ShopCard& c) { return !c.empty && c.cost > 0; }) &&
-@@ -1248,6 +1535,56 @@ static bool improves_field_medic(std::optional<int> field, int tier)
+@@ -1248,6 +1625,56 @@ static bool improves_field_medic(std::optional<int> field, int tier)
      return !field || (*field > 0 && *field < 5 && tier > *field);
  }
  
@@ -1689,7 +1826,7 @@ index a7c2196..77905ae 100644
  bool StrongholdProtocolTaskPlugin::can_buy_card(
      const BoardState& board,
      const ShopCard& card,
-@@ -1260,18 +1597,19 @@ bool StrongholdProtocolTaskPlugin::can_buy_card(
+@@ -1260,18 +1687,19 @@ bool StrongholdProtocolTaskPlugin::can_buy_card(
      if (phase == ShopPhase::FillVacancy) {
          return vacancy_purchase_tile(board, card, slots).has_value();
      }
@@ -1715,7 +1852,7 @@ index a7c2196..77905ae 100644
          const auto field = field_medic_tier(board);
          if (!improves_field_medic(field, card.tier) || std::ranges::any_of(board.bench_known, [&](const auto& copy) {
                  return is_medic(copy.name) && improves_field_medic(field, copy.tier);
-@@ -1279,8 +1617,25 @@ bool StrongholdProtocolTaskPlugin::can_buy_card(
+@@ -1279,8 +1707,25 @@ bool StrongholdProtocolTaskPlugin::can_buy_card(
              return false;
          }
      }
@@ -1742,7 +1879,7 @@ index a7c2196..77905ae 100644
  }
  
  bool StrongholdProtocolTaskPlugin::is_reward_shop(const std::vector<ShopCard>& cards)
-@@ -1412,52 +1767,106 @@ std::optional<StrongholdProtocolTaskPlugin::ShopCard> StrongholdProtocolTaskPlug
+@@ -1412,52 +1857,106 @@ std::optional<StrongholdProtocolTaskPlugin::ShopCard> StrongholdProtocolTaskPlug
  {
      enum class Group
      {
@@ -1862,7 +1999,7 @@ index a7c2196..77905ae 100644
          if (!best || score > best_score) {
              best = card;
              best_score = score;
-@@ -1466,56 +1875,106 @@ std::optional<StrongholdProtocolTaskPlugin::ShopCard> StrongholdProtocolTaskPlug
+@@ -1466,59 +1965,244 @@ std::optional<StrongholdProtocolTaskPlugin::ShopCard> StrongholdProtocolTaskPlug
      return best;
  }
  
@@ -1935,6 +2072,11 @@ index a7c2196..77905ae 100644
 -        const auto score = std::tuple { melee && tile->key.starts_with("path"),
 -                                        !melee && tile->key.starts_with("safe"),
 -                                        tile->key.starts_with("rear"),
+-                                        card.tier,
+-                                        -card.cost };
+-        if (!best || score > best_score) {
+-            best = card;
+-            best_score = score;
 +        const auto copies = board.purchases.find(card.name);
 +        const int unmerged = copies == board.purchases.end() ? 0 : copies->second.unmerged;
 +        const int prio = StrongholdProtocol.priority(card.name);
@@ -2000,20 +2142,19 @@ index a7c2196..77905ae 100644
 +                                        prio > 0 || in_squad,
 +                                        activates_now,
 +                                        fresh_syn,
-                                         card.tier,
--                                        -card.cost };
++                                        card.tier,
 +                                        has_pair,
 +                                        syn,
 +                                        knapsack_fit,
 +                                        prio };
-         if (!best || score > best_score) {
-             best = card;
-             best_score = score;
-@@ -1524,7 +1983,142 @@ std::optional<StrongholdProtocolTaskPlugin::ShopCard> StrongholdProtocolTaskPlug
-     return best;
- }
- 
--static int panel_tier(const cv::Mat& preview)
++        if (!best || score > best_score) {
++            best = card;
++            best_score = score;
++        }
++    }
++    return best;
++}
++
 +bool StrongholdProtocolTaskPlugin::should_upgrade_shop(
 +    const BoardState& board,
 +    const ShopInfo& shop,
@@ -2144,16 +2285,10 @@ index a7c2196..77905ae 100644
 +        if (!best || score > best_score) {
 +            best = card;
 +            best_score = score;
-+        }
-+    }
-+    return best;
-+}
-+
-+static int panel_tier(const cv::Mat& preview)
- {
-     return stronghold::match_tier_badge(preview, task_roi("StrongholdProtocol@Roi@DragTierFrame"));
- }
-@@ -1543,7 +2137,8 @@ StrongholdProtocolTaskPlugin::PurchaseResult StrongholdProtocolTaskPlugin::buy_o
+         }
+     }
+     return best;
+@@ -1543,7 +2227,8 @@ StrongholdProtocolTaskPlugin::PurchaseResult StrongholdProtocolTaskPlugin::buy_o
          return PurchaseResult::Skipped;
      }
      const auto gold0 = card.cost == 0 ? std::nullopt : read_gold(before);
@@ -2163,7 +2298,7 @@ index a7c2196..77905ae 100644
          return PurchaseResult::Skipped;
      }
      const auto selected_name = card.name;
-@@ -1566,9 +2161,6 @@ StrongholdProtocolTaskPlugin::PurchaseResult StrongholdProtocolTaskPlugin::buy_o
+@@ -1566,9 +2251,6 @@ StrongholdProtocolTaskPlugin::PurchaseResult StrongholdProtocolTaskPlugin::buy_o
          trait.set_task_info("StrongholdProtocol@ShopTraitOcr");
          if (trait.analyze()) {
              saw_trait = true;
@@ -2173,7 +2308,7 @@ index a7c2196..77905ae 100644
              if (const auto task = Task.get<OcrTaskInfo>("StrongholdProtocol@DragNameOcr");
                  task && !task->special_params.empty()) {
                  OCRer name(img);
-@@ -1579,6 +2171,15 @@ StrongholdProtocolTaskPlugin::PurchaseResult StrongholdProtocolTaskPlugin::buy_o
+@@ -1579,6 +2261,15 @@ StrongholdProtocolTaskPlugin::PurchaseResult StrongholdProtocolTaskPlugin::buy_o
                      card.name = rows->front().text;
                  }
              }
@@ -2189,7 +2324,7 @@ index a7c2196..77905ae 100644
              if (card.name.empty() && !reward) {
                  continue;
              }
-@@ -1625,7 +2226,7 @@ StrongholdProtocolTaskPlugin::PurchaseResult StrongholdProtocolTaskPlugin::buy_o
+@@ -1625,7 +2316,7 @@ StrongholdProtocolTaskPlugin::PurchaseResult StrongholdProtocolTaskPlugin::buy_o
          if (card.cost == 0) {
              break; // 免费晋升赠送不走资金比对
          }
@@ -2198,7 +2333,7 @@ index a7c2196..77905ae 100644
          if (gold0 && gold1 && *gold1 < *gold0) {
              break; // 降价即成交
          }
-@@ -1659,7 +2260,7 @@ std::optional<StrongholdProtocolTaskPlugin::ShopCard> StrongholdProtocolTaskPlug
+@@ -1659,7 +2350,7 @@ std::optional<StrongholdProtocolTaskPlugin::ShopCard> StrongholdProtocolTaskPlug
      const BoardState& board)
  {
      std::optional<ShopCard> best;
@@ -2207,7 +2342,7 @@ index a7c2196..77905ae 100644
      const auto eligible = [&](const ShopCard& c) {
          return c.is_oper && !c.empty && c.cost > 0 &&
                 (c.name.empty() || can_buy_card(board, c, ShopPhase::Opening, -1));
-@@ -1677,9 +2278,14 @@ std::optional<StrongholdProtocolTaskPlugin::ShopCard> StrongholdProtocolTaskPlug
+@@ -1677,9 +2368,14 @@ std::optional<StrongholdProtocolTaskPlugin::ShopCard> StrongholdProtocolTaskPlug
              }
              const int melee =
                  (opening_front_priority(first.name) > 0) + (second && opening_front_priority(second->name) > 0);
@@ -2223,7 +2358,7 @@ index a7c2196..77905ae 100644
              if (!best || score > best_score) {
                  best = first;
                  best_score = score;
-@@ -1734,8 +2340,12 @@ StrongholdProtocolTaskPlugin::PurchaseResult StrongholdProtocolTaskPlugin::buy_a
+@@ -1734,8 +2430,12 @@ StrongholdProtocolTaskPlugin::PurchaseResult StrongholdProtocolTaskPlugin::buy_a
              auto& copies = board.purchases[card.name];
              count = ++copies.total;
              ++copies.unmerged;
@@ -2237,7 +2372,7 @@ index a7c2196..77905ae 100644
          if (!is_reward_shop(cards_after)) {
              break;
          }
-@@ -1819,10 +2429,25 @@ void StrongholdProtocolTaskPlugin::assign_opening_tiles(std::vector<OpeningOper>
+@@ -1819,10 +2519,25 @@ void StrongholdProtocolTaskPlugin::assign_opening_tiles(std::vector<OpeningOper>
      std::stable_sort(opening.begin(), opening.end(), [](const OpeningOper& a, const OpeningOper& b) {
          return opening_front_priority(a.name) > opening_front_priority(b.name);
      });
@@ -2265,7 +2400,7 @@ index a7c2196..77905ae 100644
          }
      }
  }
-@@ -1873,12 +2498,11 @@ void StrongholdProtocolTaskPlugin::deploy_opening(BoardState& board, std::vector
+@@ -1873,12 +2588,11 @@ void StrongholdProtocolTaskPlugin::deploy_opening(BoardState& board, std::vector
      board.pending_deploy |= !opening.empty();
  }
  
@@ -2281,7 +2416,7 @@ index a7c2196..77905ae 100644
             board.promotion_tiles.empty() && !board.unknown_displaced && board.displaced.empty();
  }
  
-@@ -1902,6 +2526,13 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+@@ -1902,9 +2616,21 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
      }
  
      LogInfo << "round" << round << "gold" << shop.gold.value_or(-1) << "maxed" << shop.maxed;
@@ -2295,7 +2430,15 @@ index a7c2196..77905ae 100644
  
      std::vector<OpeningOper> opening;
      auto slots = slots_left(image);
-@@ -1963,8 +2594,13 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
++    if (!slots && round == 1 && !board.opening_finished && board.occ.empty() && board.unconfirmed_tiles.empty() &&
++        board.promotion_tiles.empty() && !board.unknown_displaced && board.displaced.empty()) {
++        LogWarn << "round 1 slots_left unreadable on empty board, fallback to max_slots" << board.max_slots;
++        slots = board.max_slots;
++    }
+     const bool empty_field = is_opening(board, slots);
+     bool shop_changed = inspect_new_bench(board, image);
+     if (m_bench_shop_unconfirmed) {
+@@ -1963,8 +2689,13 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
          }
      }
      if (opening.empty() && std::ranges::any_of(board.bench_roster, [&](const BenchSlot& slot) {
@@ -2311,7 +2454,7 @@ index a7c2196..77905ae 100644
          })) {
          board.pending_deploy = deploy_bench(board);
          shop_changed = true;
-@@ -2019,15 +2655,83 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+@@ -2019,15 +2750,83 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
              }
              return 0;
          };
@@ -2397,7 +2540,7 @@ index a7c2196..77905ae 100644
              ProcessTask confirm(*this, { "StrongholdProtocol@UpgradeConfirmClick" });
              if (button->text == "confirm") {
                  confirm.set_reusable_image(image);
-@@ -2043,13 +2747,25 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+@@ -2043,13 +2842,25 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
                  button = settled_button(true);
                  shop = read_shop(image, board);
                  if (!button || shop.maxed) {
@@ -2425,7 +2568,7 @@ index a7c2196..77905ae 100644
                      break;
                  }
              }
-@@ -2057,26 +2773,114 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+@@ -2057,26 +2868,117 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
                  break;
              }
          }
@@ -2475,8 +2618,11 @@ index a7c2196..77905ae 100644
 +                    });
 +                }
 +
-+                const auto cur_slots = slots_left(image);
++                auto cur_slots = slots_left(image);
 +                sync_max_slots(board, cur_slots);
++                if (!cur_slots && round == 1 && !board.opening_finished && board.occ.empty()) {
++                    cur_slots = board.max_slots;
++                }
 +                const int available = cur_slots.value_or(-1);
 +                const bool jla_active = has_jla_synergy(board.occ, board.synergy_opers);
 +                const int effective_max_refresh = jla_active ? 0 : max_refreshes;
@@ -2547,7 +2693,7 @@ index a7c2196..77905ae 100644
          // 满级先领赠卡，再按本局偏好购买 V/VI 阶干员。
          std::string last_signature;
          std::vector<int> skipped_slots;
-@@ -2110,12 +2914,14 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+@@ -2110,12 +3012,14 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
                      return std::ranges::any_of(skipped_slots, [&](int x) { return std::abs(c.x - x) < 30; });
                  });
              }
@@ -2564,7 +2710,7 @@ index a7c2196..77905ae 100644
              }
              if (pick) {
                  LogInfo << (phase == ShopPhase::FillVacancy ? "buy to fill vacancy:" : "buy V/VI:") << pick->name
-@@ -2134,7 +2940,7 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+@@ -2134,7 +3038,7 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
                  last_signature.clear();
                  continue;
              }
@@ -2573,7 +2719,7 @@ index a7c2196..77905ae 100644
                  break;
              }
              ProcessTask(*this, { "StrongholdProtocol@RefreshClick" }).run();
-@@ -2153,6 +2959,16 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+@@ -2153,6 +3057,16 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
      if (m_bench_shop_unconfirmed) {
          return false;
      }
@@ -2590,7 +2736,7 @@ index a7c2196..77905ae 100644
      board.round_done = round;
      // 等 ｢资金不足｣ 等提示消散，避免挡住准备按钮（≤1.5s）
      for (int i = 0; i < 8 && !need_exit(); ++i) {
-@@ -2337,7 +3153,7 @@ static std::optional<BenchIdentity> read_bench_identity(const cv::Mat& image, bo
+@@ -2337,7 +3251,7 @@ static std::optional<BenchIdentity> read_bench_identity(const cv::Mat& image, bo
  }
  
  std::vector<Point> StrongholdProtocolTaskPlugin::ordered_bench(
@@ -2599,7 +2745,7 @@ index a7c2196..77905ae 100644
      const cv::Mat& rest,
      const std::vector<Point>& slots)
  {
-@@ -2346,23 +3162,53 @@ std::vector<Point> StrongholdProtocolTaskPlugin::ordered_bench(
+@@ -2346,23 +3260,53 @@ std::vector<Point> StrongholdProtocolTaskPlugin::ordered_bench(
          })) {
          return slots;
      }
@@ -2656,7 +2802,7 @@ index a7c2196..77905ae 100644
      }
      std::stable_sort(ranked.begin(), ranked.end(), [](const auto& a, const auto& b) { return a.first > b.first; });
      std::vector<Point> ordered;
-@@ -2487,11 +3333,12 @@ std::optional<StrongholdProtocolTaskPlugin::DeployTile> StrongholdProtocolTaskPl
+@@ -2487,11 +3431,12 @@ std::optional<StrongholdProtocolTaskPlugin::DeployTile> StrongholdProtocolTaskPl
      DeployRank rank,
      const std::string& opening_tile,
      int slots,
@@ -2671,7 +2817,7 @@ index a7c2196..77905ae 100644
          return std::nullopt;
      }
      const bool medic = role == battle::Role::Medic;
-@@ -2506,32 +3353,73 @@ std::optional<StrongholdProtocolTaskPlugin::DeployTile> StrongholdProtocolTaskPl
+@@ -2506,32 +3451,73 @@ std::optional<StrongholdProtocolTaskPlugin::DeployTile> StrongholdProtocolTaskPl
      std::optional<DeployTile> promotion_fallback;
      std::optional<DeployTile> medic_swap;
      DeployRank medic_swap_rank { 5, false };
@@ -2756,7 +2902,7 @@ index a7c2196..77905ae 100644
                      }
                  }
                  continue;
-@@ -2548,9 +3436,7 @@ std::optional<StrongholdProtocolTaskPlugin::DeployTile> StrongholdProtocolTaskPl
+@@ -2548,9 +3534,7 @@ std::optional<StrongholdProtocolTaskPlugin::DeployTile> StrongholdProtocolTaskPl
              const auto& [old_name, old_tier] = occupant->second;
              const auto old_role = StrongholdProtocol.get_role(old_name);
              const DeployRank old_rank { old_tier, board.elite_tiles.contains(tile.key) };
@@ -2767,7 +2913,7 @@ index a7c2196..77905ae 100644
                  continue;
              }
              if (old_role == battle::Role::Medic) {
-@@ -2568,38 +3454,61 @@ std::optional<StrongholdProtocolTaskPlugin::DeployTile> StrongholdProtocolTaskPl
+@@ -2568,38 +3552,61 @@ std::optional<StrongholdProtocolTaskPlugin::DeployTile> StrongholdProtocolTaskPl
                  }
                  continue;
              }
@@ -2848,7 +2994,7 @@ index a7c2196..77905ae 100644
  }
  
  std::optional<StrongholdProtocolTaskPlugin::DeployTile> StrongholdProtocolTaskPlugin::known_empty_tile(
-@@ -2608,7 +3517,7 @@ std::optional<StrongholdProtocolTaskPlugin::DeployTile> StrongholdProtocolTaskPl
+@@ -2608,7 +3615,7 @@ std::optional<StrongholdProtocolTaskPlugin::DeployTile> StrongholdProtocolTaskPl
      DeployRank rank,
      int slots)
  {
@@ -2857,7 +3003,7 @@ index a7c2196..77905ae 100644
          return std::nullopt;
      }
      const auto tile = choose_tile(board, name, rank, {}, slots, true);
-@@ -2616,8 +3525,10 @@ std::optional<StrongholdProtocolTaskPlugin::DeployTile> StrongholdProtocolTaskPl
+@@ -2616,8 +3623,10 @@ std::optional<StrongholdProtocolTaskPlugin::DeployTile> StrongholdProtocolTaskPl
      return tile && !board.promotion_tiles.contains(tile->key) ? tile : std::nullopt;
  }
  
@@ -2870,7 +3016,7 @@ index a7c2196..77905ae 100644
  {
      if (!swipe_from_bench(bench, tile)) {
          return Placement::Unconfirmed;
-@@ -2625,11 +3536,11 @@ StrongholdProtocolTaskPlugin::Placement
+@@ -2625,11 +3634,11 @@ StrongholdProtocolTaskPlugin::Placement
      for (int i = 0; i < 10 && !need_exit(); ++i) {
          sleep(200);
          if (has_facing_cancel(ctrler()->get_image(), tile)) {
@@ -2884,7 +3030,7 @@ index a7c2196..77905ae 100644
              return Placement::FacingPending;
          }
      }
-@@ -2651,7 +3562,7 @@ std::optional<StrongholdProtocolTaskPlugin::BoardDrop> StrongholdProtocolTaskPlu
+@@ -2651,7 +3660,7 @@ std::optional<StrongholdProtocolTaskPlugin::BoardDrop> StrongholdProtocolTaskPlu
              slot = { slot.point, std::nullopt, std::nullopt };
          }
      }
@@ -2893,7 +3039,7 @@ index a7c2196..77905ae 100644
      auto after = ctrler()->get_image();
      auto remaining = slots_left(after);
      const auto valid_capacity = [&] {
-@@ -2668,7 +3579,7 @@ std::optional<StrongholdProtocolTaskPlugin::BoardDrop> StrongholdProtocolTaskPlu
+@@ -2668,7 +3677,7 @@ std::optional<StrongholdProtocolTaskPlugin::BoardDrop> StrongholdProtocolTaskPlu
          }
      }
      if (placement == Placement::Unconfirmed && slots > 0 && remaining == slots &&
@@ -2902,7 +3048,7 @@ index a7c2196..77905ae 100644
          board.unconfirmed_tiles.empty() && board.promotion_tiles.empty() && !board.unknown_displaced && !need_exit() &&
          is_bench_shop(after) && bench_badge_at(after, bench)) {
          // 已知空格没有消耗名额，原席仍是同一干员时，回合内可重新尝试这个格子。
-@@ -2740,13 +3651,24 @@ bool StrongholdProtocolTaskPlugin::can_sell_displaced_non_medic(
+@@ -2740,13 +3749,24 @@ bool StrongholdProtocolTaskPlugin::can_sell_displaced_non_medic(
      const std::string& name,
      DeployRank rank)
  {
@@ -2934,7 +3080,7 @@ index a7c2196..77905ae 100644
             std::ranges::none_of(board.occ, [&](const auto& entry) { return entry.second.first == name; });
  }
  
-@@ -2759,7 +3681,8 @@ bool StrongholdProtocolTaskPlugin::sell_displaced(
+@@ -2759,7 +3779,8 @@ bool StrongholdProtocolTaskPlugin::sell_displaced(
  {
      const auto [name, rank] = *copy;
      const bool replaced_medic = can_sell_replaced_medic(board, name, rank);
@@ -2944,7 +3090,7 @@ index a7c2196..77905ae 100644
      if ((tier && rank.tier && tier != rank.tier) || (!replaced_medic && (!tier || !rank.tier))) {
          return false;
      }
-@@ -2787,14 +3710,17 @@ bool StrongholdProtocolTaskPlugin::sell_displaced(
+@@ -2787,14 +3808,17 @@ bool StrongholdProtocolTaskPlugin::sell_displaced(
      OCRer drawer(shop);
      drawer.set_task_info("StrongholdProtocol@ShopExpanded");
      const auto buttons = drawer.analyze();
@@ -2964,7 +3110,7 @@ index a7c2196..77905ae 100644
      for (auto& slot : board.bench_roster) {
          if (same_bench_slot(slot.point, bench)) {
              slot = { slot.point, std::nullopt, std::nullopt };
-@@ -2818,6 +3744,480 @@ bool StrongholdProtocolTaskPlugin::sell_displaced(
+@@ -2818,6 +3842,480 @@ bool StrongholdProtocolTaskPlugin::sell_displaced(
      return true;
  }
  
@@ -3445,7 +3591,7 @@ index a7c2196..77905ae 100644
  void StrongholdProtocolTaskPlugin::handle_displaced(BoardState& board, BoardDrop drop, cv::Mat before, Point bench)
  {
      // 补位只试空格或合成待核格。每次试放都会核实一个格位，因此不会在已知占位之间反复交换。
-@@ -2834,6 +4234,7 @@ void StrongholdProtocolTaskPlugin::handle_displaced(BoardState& board, BoardDrop
+@@ -2834,6 +4332,7 @@ void StrongholdProtocolTaskPlugin::handle_displaced(BoardState& board, BoardDrop
              return;
          }
          const auto gold = empty ? std::optional<int> {} : read_gold(drop.after);
@@ -3453,7 +3599,7 @@ index a7c2196..77905ae 100644
          if (!empty && !gold) {
              return;
          }
-@@ -2866,7 +4267,8 @@ void StrongholdProtocolTaskPlugin::handle_displaced(BoardState& board, BoardDrop
+@@ -2866,7 +4365,8 @@ void StrongholdProtocolTaskPlugin::handle_displaced(BoardState& board, BoardDrop
                  }
                  continue;
              }
@@ -3463,7 +3609,7 @@ index a7c2196..77905ae 100644
              const auto elite = rank.elite || may_have_bench_elite(board, name) ? panel_is_elite(preview, tier) : false;
              if (tier != rank.tier || elite != rank.elite || need_exit()) {
                  LogInfo << "unverified displaced operator on bench:" << name << candidate;
-@@ -2907,10 +4309,15 @@ std::optional<Point> StrongholdProtocolTaskPlugin::deploy_from_bench(
+@@ -2907,10 +4407,15 @@ std::optional<Point> StrongholdProtocolTaskPlugin::deploy_from_bench(
      }
      const auto before_deploy = ctrler()->get_image();
      const auto slots0 = slots_left(before_deploy);
@@ -3482,7 +3628,7 @@ index a7c2196..77905ae 100644
          std::ranges::none_of(board.purchases, [](const auto& bought) { return bought.second.promotions > 0; })) {
          return std::nullopt;
      }
-@@ -2941,7 +4348,8 @@ std::optional<Point> StrongholdProtocolTaskPlugin::deploy_from_bench(
+@@ -2941,7 +4446,8 @@ std::optional<Point> StrongholdProtocolTaskPlugin::deploy_from_bench(
          }
          return std::nullopt;
      }
@@ -3492,7 +3638,7 @@ index a7c2196..77905ae 100644
      auto known = std::ranges::find(board.bench_known, name, &BenchOper::name);
      auto displaced = last;
      if (known != board.bench_known.end()) {
-@@ -2976,7 +4384,14 @@ std::optional<Point> StrongholdProtocolTaskPlugin::deploy_from_bench(
+@@ -2976,7 +4482,14 @@ std::optional<Point> StrongholdProtocolTaskPlugin::deploy_from_bench(
          return slot.name == name && slot.rank && slot.rank->tier == tier && same_bench_slot(slot.point, bench);
      });
      std::optional<bool> elite;
@@ -3508,7 +3654,7 @@ index a7c2196..77905ae 100644
          elite = cached->rank->elite;
      }
      else if (
-@@ -2996,9 +4411,35 @@ std::optional<Point> StrongholdProtocolTaskPlugin::deploy_from_bench(
+@@ -2996,9 +4509,35 @@ std::optional<Point> StrongholdProtocolTaskPlugin::deploy_from_bench(
          return std::nullopt;
      }
      const DeployRank rank { tier, elite.value_or(false) };
@@ -3544,9 +3690,16 @@ index a7c2196..77905ae 100644
          if (!identity->verified || observed_tier <= 0 ||
              (displaced == last && known != board.bench_known.end() && known->tier > 0 &&
               known->tier != observed_tier) ||
-@@ -3015,16 +4456,26 @@ std::optional<Point> StrongholdProtocolTaskPlugin::deploy_from_bench(
+@@ -3013,18 +4552,32 @@ std::optional<Point> StrongholdProtocolTaskPlugin::deploy_from_bench(
+     if (medic_only && !is_medic(name) && !from_displacement) {
+         return std::nullopt;
      }
-     const int slots = slots0.value_or(-1);
+-    const int slots = slots0.value_or(-1);
++    const int fallback_opening_slots =
++        (!opening_tile.empty() && !board.opening_finished && board.occ.size() < static_cast<size_t>(board.max_slots))
++            ? (board.max_slots - static_cast<int>(board.occ.size()))
++            : -1;
++    const int slots = slots0.value_or(fallback_opening_slots);
      const bool fill_vacancy = known != board.bench_known.end() && known->fill_vacancy;
 +    // 实测确认为 5/6 阶精二，或新买入/赠卡获得的 7 大顶级优先干员，即便存在未知退场也允许直接替换普通干员上场。
 +    const bool is_fresh_priority =
@@ -3576,13 +3729,13 @@ index a7c2196..77905ae 100644
              }
              return std::nullopt;
          }
-@@ -3042,12 +4493,130 @@ std::optional<Point> StrongholdProtocolTaskPlugin::deploy_from_bench(
+@@ -3042,12 +4595,130 @@ std::optional<Point> StrongholdProtocolTaskPlugin::deploy_from_bench(
      if (need_exit() || (medic_only && !is_medic(name))) {
          return std::nullopt;
      }
 -    auto result = place_on_board(board, *target, bench, name, rank, *slots0);
 +    auto deploy_target = *target;
-+    int deploy_slots = *slots0;
++    int deploy_slots = slots;
 +    const bool new_melee = opening_front_priority(name) > 0;
 +    cv::Mat before_place;
 +    // 满人口部署真近战时，若右上红门前近战专属列（path0~path2）还有空位，先卖掉全局最弱可替换非核心干员腾出 1 人口，
@@ -3709,7 +3862,7 @@ index a7c2196..77905ae 100644
      }
      if (from_displacement) {
          board.displaced.erase(displaced);
-@@ -3055,8 +4624,12 @@ std::optional<Point> StrongholdProtocolTaskPlugin::deploy_from_bench(
+@@ -3055,8 +4726,12 @@ std::optional<Point> StrongholdProtocolTaskPlugin::deploy_from_bench(
      if (!from_displacement && known != board.bench_known.end()) {
          board.bench_known.erase(known);
      }
@@ -3724,7 +3877,7 @@ index a7c2196..77905ae 100644
  }
  
  void StrongholdProtocolTaskPlugin::update_bench_roster(BoardState& board, const std::vector<Point>& slots)
-@@ -3175,13 +4748,35 @@ bool StrongholdProtocolTaskPlugin::deploy_bench(BoardState& board)
+@@ -3175,13 +4850,35 @@ bool StrongholdProtocolTaskPlugin::deploy_bench(BoardState& board)
          const auto slots = slots_left(rest);
          for (const auto& slot : roster) {
              const auto& name = slot.name;
@@ -3766,7 +3919,7 @@ index a7c2196..77905ae 100644
              }
              candidates.emplace_back(slot.point);
          }
-@@ -3190,7 +4785,7 @@ bool StrongholdProtocolTaskPlugin::deploy_bench(BoardState& board)
+@@ -3190,7 +4887,7 @@ bool StrongholdProtocolTaskPlugin::deploy_bench(BoardState& board)
              for (const auto& slot : roster) {
                  const auto& pt = slot.point;
                  const auto& name = slot.name;
@@ -3775,7 +3928,7 @@ index a7c2196..77905ae 100644
                      board.displaced.count(*name) != 1 || std::ranges::count(roster, name, &BenchSlot::name) != 1 ||
                      std::ranges::any_of(board.bench_known, [&](const auto& copy) { return copy.name == *name; })) {
                      continue;
-@@ -3249,12 +4844,27 @@ bool StrongholdProtocolTaskPlugin::deploy_bench(BoardState& board)
+@@ -3249,12 +4946,27 @@ bool StrongholdProtocolTaskPlugin::deploy_bench(BoardState& board)
      return board.unknown_displaced || !board.displaced.empty() || !board.bench_known.empty();
  }
  
@@ -3806,7 +3959,7 @@ index a7c2196..77905ae 100644
          return false;
      }
      for (int i = 0; i < 10 && !need_exit(); ++i) {
-@@ -3270,9 +4880,9 @@ bool StrongholdProtocolTaskPlugin::set_facing(const Point& tile)
+@@ -3270,9 +4982,9 @@ bool StrongholdProtocolTaskPlugin::set_facing(const Point& tile)
  std::optional<int> StrongholdProtocolTaskPlugin::slots_left(const cv::Mat& image) const
  {
      auto value = read_number(image, "StrongholdProtocol@ShopSlotsOcr");
@@ -3819,7 +3972,7 @@ index a7c2196..77905ae 100644
      }
      return std::nullopt;
  }
-@@ -3317,15 +4927,24 @@ std::optional<Point> StrongholdProtocolTaskPlugin::new_bench_slot(const cv::Mat&
+@@ -3317,15 +5029,24 @@ std::optional<Point> StrongholdProtocolTaskPlugin::new_bench_slot(const cv::Mat&
      if (square.width >= min_side) {
          // 差分方块只覆盖变暗的牌面，起拖点以完整方牌的左上角为准。
          const Point center { scan.x + square.x + square.width / 2, scan.y + square.y + square.height / 2 };
@@ -3846,7 +3999,7 @@ index a7c2196..77905ae 100644
  
      cv::Mat diff_vis;
 diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h
-index 53794a8..38ffb27 100644
+index 53794a8..6d1d291 100644
 --- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h
 +++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h
 @@ -1,5 +1,6 @@
@@ -4012,7 +4165,7 @@ index 53794a8..38ffb27 100644
      void handle_popups();
  
      std::optional<int> slots_left(const cv::Mat& image) const;
-@@ -282,12 +318,17 @@ private:
+@@ -282,12 +318,20 @@ private:
      int m_target = 3;   // 3 = 金色角标，6 = 彩色角标
      int m_runs = 60;    // 目标通关局数
      int m_attempts = 0; // 总局数上限（胜负都算），0 = 不限
@@ -4028,10 +4181,13 @@ index 53794a8..38ffb27 100644
 +    std::optional<StrongholdTile> m_last_tile;  // 最近部署的格子及朝向，朝向设置卡住时补设用
 +    bool m_settlement_counted = false;          // 当前结算页已计数，离开结算页后复位
 +    std::optional<int> m_upgrade_x;             // 最近一次读到的升级按钮中心 x，商店卡牌识别据此剔除按钮区
-+    std::vector<std::string> m_active_covenants; // 本局 1/3 确认本局信息时选中的核心盟约名称
-+    std::set<std::string> m_exhausted_covenants; // 已确认无未完成可选策略的核心盟约，下局自动避开
-+    bool m_prefer_right_covenant = false;        // OCR 评分持平时交替选择左右核心盟约组
-+    int m_covenant_rerolls = 0;                  // 连续因盟约禁用退出重进的次数上限保护
++    std::vector<std::string> m_active_covenants;   // 本局 1/3 确认本局信息时选中的核心盟约名称
++    std::vector<std::string> m_inactive_covenants; // 本局 1/3 确认本局信息时未选中的另一组核心盟约
++    std::string m_required_covenant;               // 当前按顺序优先刷取的策略所需核心盟约（如 娜仁图亚 -> 萨尔贡）
++    std::set<std::string> m_candidate_covenants;   // 遇到被禁用优先策略时，通过未选中组交集锁定的候选核心盟约
++    std::set<std::string> m_exhausted_covenants;   // 已确认无未完成可选策略的核心盟约，下局自动避开
++    bool m_prefer_right_covenant = false;          // OCR 评分持平时交替选择左右核心盟约组
++    int m_covenant_rerolls = 0;                    // 连续因盟约禁用退出重进的次数上限保护
  };
  }
 diff --git a/src/MaaWpfGui/Configuration/Single/Settings/MiniGame.cs b/src/MaaWpfGui/Configuration/Single/Settings/MiniGame.cs
